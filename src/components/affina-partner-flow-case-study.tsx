@@ -38,7 +38,7 @@ const sections = [
 
 const nextProjects = getNextProjects(
   DATA.projects as readonly CaseProject[],
-  "/blog/affina-partner-flow"
+  "/blog/affina-product-design"
 );
 
 type FlowScreen = {

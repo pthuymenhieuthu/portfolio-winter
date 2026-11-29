@@ -6,7 +6,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import ClientBlog from "@/components/client-blog";
 import { PasswordGate } from "@/components/password-gate";
 import { AffinaBrandCaseStudy } from "@/components/affina-brand-case-study";
-import { AffinaProductCaseStudy } from "@/components/affina-product-case-study";
+import { AffinaPartnerFlowCaseStudy } from "@/components/affina-partner-flow-case-study";
 import { redirect } from "next/navigation";
 import { FourOrangesCaseStudy } from "@/components/four-oranges-case-study";
 import { ZoanCaseStudy } from "@/components/zoan-case-study";
@@ -40,11 +40,11 @@ export default async function BlogPage({
   }
 
   if (params.slug === "affina-partner-flow") {
-    redirect("/blog/affina-product-design#affina-family");
+    redirect("/blog/affina-product-design");
   }
 
   if (params.slug === "affina-product-design") {
-    return <AffinaProductCaseStudy />;
+    return <AffinaPartnerFlowCaseStudy />;
   }
 
   if (params.slug === "4oranges") {
