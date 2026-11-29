@@ -15,7 +15,8 @@
 .paper { background:white; border-radius:26px; padding:40px; box-shadow:0 20px 45px -35px #22304b55; }
 .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:48px; margin:64px 0 56px; }
 .flowStep { position:relative; border-top:1px solid #bfc5cf; padding-top:20px; }
-.flowStep:not(:last-child)::after { content:'↗'; position:absolute; right:-31px; top:-23px; font:34px var(--font-krub),sans-serif; }
+.flowStep:not(:last-child)::before { content:''; position:absolute; top:-1px; left:100%; width:32px; border-top:1px solid #bfc5cf; }
+.flowStep:not(:last-child)::after { content:''; position:absolute; top:-5px; right:-32px; width:8px; height:8px; border-top:1px solid #bfc5cf; border-right:1px solid #bfc5cf; transform:rotate(45deg); }
 .flowStep span { font:italic 20px var(--font-krub),sans-serif; color:#6b6f77; }
 .flowStep h3 { font:400 22px var(--font-heading),sans-serif; margin:12px 0; }
 .flowStep p { font-size:15px; line-height:1.7; color:#737373; }
@@ -145,3 +146,4 @@
 @media(max-width:600px) { .audienceNumbers,.contextNumbers { gap:24px; flex-wrap:wrap; }.contextNumbers dd { font-size:36px; }.contextNumbers { justify-content:space-between; } }
 .tokenExcerpt { margin:0; min-height:280px; box-sizing:border-box; padding:30px 24px; border-radius:24px; background:#fff; color:#354145; font:12px/2 ui-monospace,SFMono-Regular,Consolas,monospace; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
 .tokenLine mark { background:#fbe0fa; color:#592254; border-radius:3px; padding:2px; }
+@media(max-width:600px) { .flowStep:not(:last-child)::before { display:none; } }
