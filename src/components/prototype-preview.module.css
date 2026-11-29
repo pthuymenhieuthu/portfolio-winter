@@ -1,0 +1,7 @@
+.preview { position:relative; min-width:0; overflow:hidden; border-radius:20px; }
+.overlay { position:absolute; z-index:2; inset:0; display:grid; place-items:center; width:100%; padding:20px; border:0; background:rgb(238 247 255 / 28%); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); color:#173b4b; text-decoration:none; cursor:pointer; opacity:0; transition:opacity 200ms ease; }
+.overlay span { display:inline-block; max-width:100%; padding:12px 20px; border:1px solid rgb(255 255 255 / 80%); border-radius:999px; background:rgb(255 255 255 / 82%); box-shadow:0 12px 28px -16px #173b4b80; font:600 15px/1.4 var(--font-affina-body),sans-serif; }
+.preview:hover .overlay,.preview:focus-within .overlay { opacity:1; }
+.overlay:focus-visible { outline:3px solid #2c86ff; outline-offset:-5px; }
+@media(hover:none) { .overlay { align-items:end; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; opacity:1; }.overlay span { background:rgb(255 255 255 / 92%); } }
+@media(prefers-reduced-motion:reduce) { .overlay { transition:none; } }

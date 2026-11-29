@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./medhunt-prototype.module.css";
+import { PrototypePreview } from "./prototype-preview";
+import { AffinaPrototypeModal } from "./affina-prototype-modal";
 
 export function MedhuntPrototype() {
   const container = useRef<HTMLDivElement>(null);
@@ -9,6 +11,7 @@ export function MedhuntPrototype() {
   const iframe = useRef<HTMLIFrameElement>(null);
   const pointer = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const area = section.current;
@@ -118,10 +121,10 @@ export function MedhuntPrototype() {
     <div ref={container} className={styles.container}>
       <div className={styles.computer} style={{ transform: `scale(${scale})` }}>
         <div className={styles.frame}>
-          <div className={styles.screen} data-lenis-prevent>
+          <PrototypePreview className={styles.screen} onOpen={()=>setOpen(true)}>
             <iframe ref={iframe} src="/assets/medhunt/prototype/Main.dc.html" title="MedHunt interactive prototype"
-              loading="lazy" className={styles.prototype} />
-          </div>
+              loading="lazy" tabIndex={-1} aria-hidden="true" className={`${styles.prototype} ${styles.previewFrame}`} />
+          </PrototypePreview>
         </div>
         <div className={styles.stand} aria-hidden="true" />
         <div className={styles.foot} aria-hidden="true" />
@@ -136,5 +139,8 @@ export function MedhuntPrototype() {
         <span className={styles.pointerLabel}>You</span>
       </div>
     </div>
+    <AffinaPrototypeModal open={open} title="MedHunt" onClose={()=>setOpen(false)}>
+      {open && <iframe src="/assets/medhunt/prototype/Main.dc.html" title="MedHunt interactive prototype" className={styles.modalFrame}/>}
+    </AffinaPrototypeModal>
   </section>;
 }

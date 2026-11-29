@@ -14,7 +14,6 @@ import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { PartnerJourneyDiagram } from "@/components/partner-journey-diagram";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { ScreenFocusCarousel } from "@/components/screen-focus-carousel";
-import { AffinaProductCaseStudy } from "@/components/affina-product-case-study";
 
 const PROJECT_HERO_DELAY = 0.36;
 
@@ -48,13 +47,15 @@ type FlowScreen = {
   description: string;
   width: number;
   height: number;
+  stickyFooterHeight?: number;
 };
 
-const salesAssistedFlow: FlowScreen[] = [
+export const salesAssistedFlow: FlowScreen[] = [
   {
     src: "/assets/affina-partner-flow/flows/mobile-01-home.png",
     width: 780,
     height: 1870,
+    stickyFooterHeight: 170,
     title: "Sales dashboard",
     description: "Start from the partner workspace and product catalogue.",
   },
@@ -69,6 +70,7 @@ const salesAssistedFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/mobile-03-family.png",
     width: 1170,
     height: 2937,
+    stickyFooterHeight: 340,
     title: "Family assessment",
     description: "Capture the household structure and insurance needs.",
   },
@@ -83,6 +85,7 @@ const salesAssistedFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/mobile-05-benefits.png",
     width: 414,
     height: 1696,
+    stickyFooterHeight: 195,
     title: "Benefit setup",
     description: "Configure coverage and benefits for the selected plan.",
   },
@@ -90,6 +93,7 @@ const salesAssistedFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/mobile-06-buyer.png",
     width: 1242,
     height: 4500,
+    stickyFooterHeight: 260,
     title: "Buyer details",
     description: "Add the buyer and connect each insured family member.",
   },
@@ -97,6 +101,7 @@ const salesAssistedFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/mobile-07-summary.png",
     width: 1242,
     height: 2937,
+    stickyFooterHeight: 320,
     title: "Family review",
     description: "Check every person, relationship and required detail together.",
   },
@@ -104,12 +109,13 @@ const salesAssistedFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/mobile-08-payment.png",
     width: 390,
     height: 4607,
+    stickyFooterHeight: 170,
     title: "Payment",
     description: "Complete the purchase with a consolidated family premium.",
   },
 ];
 
-const selfServiceFlow: FlowScreen[] = [
+export const selfServiceFlow: FlowScreen[] = [
   {
     src: "/assets/affina-partner-flow/flows/web-01-list.png",
     width: 1280,
@@ -135,6 +141,7 @@ const selfServiceFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/web-04-buyer.png",
     width: 1280,
     height: 1544,
+    stickyFooterHeight: 250,
     title: "Add the buyer",
     description: "Capture individual or business policyholder information.",
   },
@@ -142,6 +149,7 @@ const selfServiceFlow: FlowScreen[] = [
     src: "/assets/affina-partner-flow/flows/web-05-insured.png",
     width: 1280,
     height: 1664,
+    stickyFooterHeight: 250,
     title: "Add insured members",
     description: "Build the family group one insured person at a time.",
   },
@@ -1231,7 +1239,6 @@ This flow expanded the insurance journey from one insured person to{" "}
         </div>
       </section>
 
-      <AffinaProductCaseStudy embedded />
 
       <section className="mx-auto max-w-[1100px] px-5 py-24 sm:px-8 lg:py-36">
         <Eyebrow>Next projects</Eyebrow>

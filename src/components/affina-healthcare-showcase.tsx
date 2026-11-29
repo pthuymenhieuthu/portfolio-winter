@@ -17,7 +17,7 @@ const navigation = [
 ];
 const moods = [{emoji:"🥺",label:"Bad"},{emoji:"☹️",label:"Not good"},{emoji:"😐",label:"Okay"},{emoji:"😊",label:"Good"},{emoji:"😆",label:"Great"}];
 
-export function AffinaHealthcareShowcase({referenceDevice}:{referenceDevice?:{width:number;height:number}}) {
+export function AffinaHealthcareShowcase({referenceDevice,interactive=false,modal=false}:{referenceDevice?:{width:number;height:number};interactive?:boolean;modal?:boolean}) {
   const root = useRef<HTMLDivElement>(null);
   const [fittedScreens, setFittedScreens] = useState(screens);
   useEffect(() => {
@@ -54,11 +54,11 @@ export function AffinaHealthcareShowcase({referenceDevice}:{referenceDevice?:{wi
     });
     return () => { cancelled = true; };
   }, []);
-  return <div className={styles.pair} ref={root} style={referenceDevice?{"--reference-phone-width":`${referenceDevice.width}px`,"--reference-phone-height":`${referenceDevice.height}px`} as CSSProperties:undefined}>
+  return <div className={`${styles.pair} ${modal ? styles.pairModal : ""}`} ref={root} style={referenceDevice?{"--reference-phone-width":`${referenceDevice.width}px`,"--reference-phone-height":`${referenceDevice.height}px`} as CSSProperties:undefined}>
     {fittedScreens.map((screen,index)=><figure key={screen.id}>
       <figcaption className={styles.caption}><span>{screenInfo[index].title}</span><small>{screenInfo[index].note ?? "\u00a0"}</small></figcaption>
       <div className={`${device.phone} ${styles.deviceFrame}`}>
-        <div className={styles.viewport} role="region" tabIndex={0} aria-label={screenInfo[index].label} data-healthcare-screen={index} data-lenis-prevent>
+        <div className={`${styles.viewport} ${interactive ? "" : styles.viewportStatic}`} role={interactive?"region":undefined} tabIndex={interactive?0:undefined} aria-label={interactive?screenInfo[index].label:undefined} data-healthcare-screen={index} {...(interactive?{"data-lenis-prevent":true}:{})}>
           <div className={styles.artwork} style={{aspectRatio:`${screen.width}/${index===0?5590:10100}`}}>
             <img src={`/assets/affina/product-review/${screenInfo[index].image}`} width={Math.round(screen.width)} height={Math.round(screen.height)} alt={`${screenInfo[index].title} from the selected Figma design`} loading="lazy"/>
             {screen.texts.map((label,i)=>((index===0&&i>=33)||(index===1&&(i>=60||(i>=8&&i<=13))))?null:<span key={i} data-screen-label aria-hidden="true" className={styles.translation} style={{left:`${label.x/screen.width*100}%`,top:`${label.y/screen.width*100}cqw`,width:`${label.w/screen.width*100}%`,height:`${label.h/screen.width*100}cqw`,fontSize:`${label.size/screen.width*100}cqw`,background:label.bg,color:label.color,textAlign:label.align as "left"|"center"}}>{label.text}</span>)}

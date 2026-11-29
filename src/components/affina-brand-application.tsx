@@ -5,6 +5,15 @@ import type { ReactNode } from "react";
 import styles from "./affina-brand-application.module.css";
 import device from "./medhunt-prototype.module.css";
 import { AffinaLegacyWebPreview } from "./affina-legacy-web-preview";
+import { PrototypePreview } from "./prototype-preview";
+import { AffinaPrototypeModal } from "./affina-prototype-modal";
+import { ScreenFocusCarousel } from "./screen-focus-carousel";
+
+const brandScreens = [
+  {src:"/assets/affina/ai-journey/00-intro.webp",width:1533,height:3317,title:"Welcome",description:""},
+  {src:"/assets/affina/ai-journey/01-insurance-type.webp",width:1533,height:3317,title:"Insurance type",description:""},
+  {src:"/assets/affina/ai-journey/06-recommendations.webp",width:1533,height:3317,title:"Recommendations",description:""},
+];
 
 export function SilverDesktop({children,className=""}:{children?:ReactNode;className?:string}) {
   const container = useRef<HTMLDivElement>(null);
@@ -39,17 +48,23 @@ export function SilverPhone({src,alt="",className="",children}:{src?:string;alt?
 }
 
 export function AffinaBrandApplication() {
+  const [activePrototype,setActivePrototype] = useState<"app"|null>(null);
+  const [selectedScreen,setSelectedScreen] = useState(0);
+  const openApp = (index:number) => { setSelectedScreen(index); setActivePrototype("app"); };
   return <div className={styles.showcase}>
     <div className={styles.intro}>
       <h2 id="affina-application-title">Bringing the new brand into the app and website</h2>
       <p>I carried the new colors, typography, and visual elements into the app and website, adapting the layouts for mobile and desktop.</p>
     </div>
-    <SilverPhone className={styles.left} src="/assets/affina/ai-journey/00-intro.webp" alt="Affina mobile welcome screen with the pink heart and shield"/>
-    <SilverPhone className={styles.right} src="/assets/affina/ai-journey/06-recommendations.webp" alt="Affina mobile insurance recommendations"/>
+    <PrototypePreview className={`${styles.left} ${styles.phoneTrigger}`} onOpen={()=>openApp(0)}><SilverPhone src="/assets/affina/ai-journey/00-intro.webp" alt="Affina mobile welcome screen with the pink heart and shield"/></PrototypePreview>
+    <PrototypePreview className={`${styles.right} ${styles.phoneTrigger}`} onOpen={()=>openApp(2)}><SilverPhone src="/assets/affina/ai-journey/06-recommendations.webp" alt="Affina mobile insurance recommendations"/></PrototypePreview>
     <div className={styles.lower}>
-      <SilverPhone src="/assets/affina/ai-journey/01-insurance-type.webp" alt="Affina mobile insurance consultation"/>
+      <PrototypePreview className={styles.phoneTrigger} onOpen={()=>openApp(1)}><SilverPhone src="/assets/affina/ai-journey/01-insurance-type.webp" alt="Affina mobile insurance consultation"/></PrototypePreview>
       <img className={styles.mascot} src="/assets/affina/brand-rebuild/mascot-nova.png" alt="" width={1500} height={1800} loading="lazy"/>
     </div>
-    <SilverDesktop/>
+    <PrototypePreview className={styles.desktopTrigger} href="https://www.affina.com.vn/" label="Explore Affina website"><SilverDesktop/></PrototypePreview>
+    <AffinaPrototypeModal open={activePrototype!==null} title="Affina app" onClose={()=>setActivePrototype(null)}>
+      {activePrototype==="app" && <ScreenFocusCarousel key={selectedScreen} initialIndex={selectedScreen} screens={brandScreens} device="mobile" fit="contain" autoplay={false} label="Affina app screens"/>}
+    </AffinaPrototypeModal>
   </div>;
 }

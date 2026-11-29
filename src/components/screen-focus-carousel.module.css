@@ -1,5 +1,7 @@
 .previewViewport { outline: none; }
 .previewViewport:focus-visible { outline: 2px solid #2979b5; outline-offset: -4px; }
+.stickyFooter { position:absolute; z-index:2; right:0; bottom:0; left:0; overflow:hidden; width:100%; pointer-events:none; box-shadow:0 -7px 18px -16px #23446c44; }
+.stickyFooter img { position:absolute; right:0; bottom:0; left:0; display:block; width:100%; height:auto; }
 .softEdges::after {
   content: "";
   position: absolute;

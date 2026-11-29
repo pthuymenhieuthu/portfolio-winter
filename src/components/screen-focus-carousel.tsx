@@ -15,6 +15,7 @@ export type FocusScreen = {
   width: number;
   height: number;
   softenEdges?: boolean;
+  stickyFooterHeight?: number;
 };
 
 function screenTitle(title: string) {
@@ -24,15 +25,15 @@ function screenTitle(title: string) {
 function ScreenPreview({ screen, active, fit, onImageSize }: {
   screen: FocusScreen;
   active: boolean;
-  fit: "scroll" | "contain";
+  fit: "scroll" | "contain" | "crop";
   onImageSize: (src: string, width: number, height: number) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const id = useId();
   return <>
     <div className={`relative h-full w-full overflow-hidden rounded-[20px] border border-white/80 bg-white shadow-[0_12px_40px_-24px_rgba(40,76,106,0.25)] ${screen.softenEdges ? styles.softEdges : ""}`}>
-      <div ref={scroller} id={id} data-app-screen-preview data-lenis-prevent-wheel
-        className={`${styles.previewViewport} ${fit === "contain" ? "h-full overflow-hidden" : "h-full overflow-x-hidden overflow-y-auto overscroll-y-contain"}`}
+      <div ref={scroller} id={id} data-app-screen-preview data-lenis-prevent-wheel={fit === "scroll" ? "" : undefined}
+        className={`${styles.previewViewport} ${fit === "scroll" ? "h-full overflow-x-hidden overflow-y-auto overscroll-y-contain" : "h-full overflow-hidden"}`}
         tabIndex={active ? 0 : -1} aria-label={active ? `${screenTitle(screen.title)} preview` : undefined}
         aria-hidden={!active || undefined}>
         <Image src={screen.src} alt={screenTitle(screen.title)} width={screen.width} height={screen.height}
@@ -41,17 +42,23 @@ function ScreenPreview({ screen, active, fit, onImageSize }: {
           className={`pointer-events-none block w-full select-none ${fit === "contain" ? "h-full object-contain" : "h-auto"}`}
           sizes="(max-width: 640px) 76vw, 500px" />
       </div>
+      {active && fit === "scroll" && screen.stickyFooterHeight && <div className={styles.stickyFooter}
+        style={{aspectRatio:`${screen.width}/${screen.stickyFooterHeight}`}} aria-hidden="true">
+        <Image src={screen.src} alt="" width={screen.width} height={screen.height} unoptimized draggable={false}/>
+      </div>}
     </div>
     {active && fit === "scroll" && <PortfolioBubbleScrollbar scrollRef={scroller} controls={id}
       label={`Scroll ${screenTitle(screen.title)} preview`} className={styles.previewScrollbar} />}
   </>;
 }
 
-export function ScreenFocusCarousel({ screens, label, device = "mobile", fit = "scroll", className = "", id }: {
+export function ScreenFocusCarousel({ screens, label, device = "mobile", fit = "scroll", autoplay = true, initialIndex = 0, className = "", id }: {
   screens: readonly FocusScreen[];
   label: string;
   device?: "mobile" | "web";
-  fit?: "scroll" | "contain";
+  fit?: "scroll" | "contain" | "crop";
+  autoplay?: boolean;
+  initialIndex?: number;
   className?: string;
   id?: string;
 }) {
@@ -59,10 +66,10 @@ export function ScreenFocusCarousel({ screens, label, device = "mobile", fit = "
   const dragged = useRef(false);
   const inView = useInView(root, { amount: 0.35 });
   const reducedMotion = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(initialIndex);
   const [imageSizes, setImageSizes] = useState<Record<string, { width: number; height: number }>>({});
   const [available, setAvailable] = useState(900);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(!autoplay);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
