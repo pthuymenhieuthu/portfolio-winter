@@ -39,7 +39,7 @@ export function AffinaPlayground() {
   </section>;
 }
 
-export function AffinaProductCaseStudy() {
+export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolean } = {}) {
   const familyDesktop = useRef<HTMLDivElement>(null);
   const consultationGrid = useRef<HTMLDivElement>(null);
   const [consultationDevice, setConsultationDevice] = useState<{width:number;height:number}>();
@@ -62,8 +62,9 @@ export function AffinaProductCaseStudy() {
     observer.observe(phone);
     return () => observer.disconnect();
   }, []);
-  return <main className={styles.page}>
-    <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} background={<AffinaMockupHero/>} appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]}/>
+  const Container = embedded ? "div" : "main";
+  return <Container className={styles.page}>
+    {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} background={<AffinaMockupHero/>} appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]}/>}
     <div className={styles.body}>
       <div className={styles.stack}>
         <section className={styles.context} aria-labelledby="affina-context-title"><h2 className={styles.heading} id="affina-context-title">Customer experience context</h2><dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl><p className={styles.source}>{affinaCaseContext.experience.source} · {affinaCaseContext.experience.period}<br/>{affinaCaseContext.experience.collection}. App-wide feedback; these figures do not measure the consultation screens below.</p></section>
@@ -99,8 +100,8 @@ export function AffinaProductCaseStudy() {
         </section>
       </div>
       <AffinaPlayground/>
-      <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>
+      {!embedded && <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>}
     </div>
-    <AffinaCaseStudyContact/>
-  </main>;
+    {!embedded && <AffinaCaseStudyContact/>}
+  </Container>;
 }

@@ -14,6 +14,7 @@ import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { PartnerJourneyDiagram } from "@/components/partner-journey-diagram";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { ScreenFocusCarousel } from "@/components/screen-focus-carousel";
+import { AffinaProductCaseStudy } from "@/components/affina-product-case-study";
 
 const PROJECT_HERO_DELAY = 0.36;
 
@@ -1229,6 +1230,8 @@ This flow expanded the insurance journey from one insured person to{" "}
           </div>
         </div>
       </section>
+
+      <AffinaProductCaseStudy embedded />
 
       <section className="mx-auto max-w-[1100px] px-5 py-24 sm:px-8 lg:py-36">
         <Eyebrow>Next projects</Eyebrow>
