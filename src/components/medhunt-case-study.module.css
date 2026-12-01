@@ -7,7 +7,6 @@
 .container { width: min(100% - 112px, 1320px); margin-inline: auto; padding-top: 120px; }
 .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; width: 100%; height: 100dvh; min-height: 640px; overflow: hidden; background: #fff; }
 .heroImage { z-index: -2; object-fit: cover; object-position: center; }
-/* Same light reading overlay as the portfolio's shared project hero. */
 .heroOverlay { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.28) 36%,transparent 68%), radial-gradient(ellipse 75% 48% at 0% 85%,rgba(255,255,255,.82),transparent), linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.18) 34%,rgba(255,255,255,.38) 58%,rgba(255,255,255,.95) 100%); }
 .heroContent { position: relative; width: 100%; padding: 128px 48px; }
 .hero h1 { max-width: 1050px; font-family: var(--font-heading), sans-serif; font-size: 52px; font-weight: 500; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
@@ -20,8 +19,11 @@
 .showcase h2, .learning h2 { font-family: var(--font-heading), sans-serif; font-weight: 400; font-size: 32px; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
 .copy { margin-top: 22px; color: #5b677c; font-size: 17px; line-height: 1.7; }
 .visual { width: 100%; min-width: 0; margin: 0; }
-.productFrame { padding: 12px; }
-.crop { position: relative; overflow: hidden; border-radius: 14px; background: #fff; }
+.productFrame { overflow: hidden; padding: clamp(32px, 7vw, 96px); border-color: rgba(222, 238, 251, .28); background: linear-gradient(135deg, rgba(2, 15, 32, .20), rgba(2, 15, 32, .44)), url('/assets/medhunt/medhunt-blur-backdrop.png') center / cover; box-shadow: 0 24px 52px -34px rgba(9, 31, 61, .44); }
+.productFrame::before { display: none; }
+.productFrame.productFrameCut { padding-bottom: 0; }
+.productFrameCut .crop { border-bottom: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
+.crop { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.76); border-radius: 14px; background: #fff; box-shadow: 0 22px 46px -22px rgba(2, 12, 30, .72), 0 4px 12px rgba(2, 12, 30, .16); }
 .sourceImage { position: absolute; display: block; max-width: none; height: auto; user-select: none; }
 .visual figcaption { margin-top: 15px; color: #728097; font-size: 13px; line-height: 1.6; }
 .visualFirst { grid-template-columns: minmax(0, 1fr) minmax(260px, .37fr); }
@@ -71,7 +73,7 @@
   .showcase, .visualFirst { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .visualFirst > div, .visualFirst > figure { grid-column: auto; grid-row: auto; }
   .showcaseCopy { max-width: 100%; }
-  .productFrame { padding: 7px; }
+  .productFrame { padding: clamp(28px, 8vw, 48px); }
   .crop { border-radius: 16px; }
   .learning { margin-top: 88px; padding-top: 40px; }
   .learning h2 { font-size: 32px; }

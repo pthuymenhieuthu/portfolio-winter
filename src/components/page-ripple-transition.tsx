@@ -20,7 +20,7 @@ async function destinationReady() {
     if (image.closest("[data-page-snapshot]")) return false;
     const rect = image.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
-  }).slice(0, 6);
+  }).slice(0, 3);
   const cleanups: (() => void)[] = [];
   const loaded = images.map(image => new Promise<void>(resolve => {
     const decode = () => { void image.decode().catch(() => {}).then(resolve); };
@@ -39,7 +39,8 @@ async function destinationReady() {
   let timer = 0;
   await Promise.race([
     Promise.all([...loaded, document.fonts.ready]),
-    new Promise<void>(resolve => { timer = window.setTimeout(resolve, 1200); }),
+    // A slow hero image should not hold the entire navigation in a frozen frame.
+    new Promise<void>(resolve => { timer = window.setTimeout(resolve, 450); }),
   ]);
   clearTimeout(timer);
   cleanups.forEach(cleanup => cleanup());
@@ -167,8 +168,11 @@ export function PageRippleTransition() {
           native.ready.then(() => {
             if (finished) return;
             animation = document.documentElement.animate(
-              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-              { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" } as KeyframeAnimationOptions & { pseudoElement: string },
+              {
+                clipPath: [`circle(12px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
+                opacity: [0.86, 1],
+              },
+              { duration: 620, easing: "cubic-bezier(0.33, 0, 0.2, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" } as KeyframeAnimationOptions & { pseudoElement: string },
             );
           }).catch(() => { if (!pushed) navigate(); finish(); });
           native.finished.then(finish, finish);
@@ -181,7 +185,7 @@ export function PageRippleTransition() {
         if (finished || !snapshot) return;
         // Animate a fixed mask in the browser, rather than rebuilding a gradient on every JS frame.
         const diameter = radius * 2;
-        snapshot.style.maskImage = "linear-gradient(#000,#000),radial-gradient(closest-side,#000 calc(100% - 20px),transparent 100%)";
+        snapshot.style.maskImage = "linear-gradient(#000,#000),radial-gradient(closest-side,#000 calc(100% - 28px),transparent 100%)";
         snapshot.style.webkitMaskImage = snapshot.style.maskImage;
         snapshot.style.maskComposite = "exclude";
         snapshot.style.webkitMaskComposite = "xor";
@@ -192,7 +196,7 @@ export function PageRippleTransition() {
           maskPosition: [`0 0,${x - 0.5}px ${y - 0.5}px`, `0 0,${x - radius}px ${y - radius}px`],
           webkitMaskSize: ["100% 100%,1px 1px", `100% 100%,${diameter}px ${diameter}px`],
           webkitMaskPosition: [`0 0,${x - 0.5}px ${y - 0.5}px`, `0 0,${x - radius}px ${y - radius}px`],
-        }, { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+        }, { duration: 620, easing: "cubic-bezier(0.33, 0, 0.2, 1)", fill: "forwards" });
         animation.finished.then(finish, finish);
       }, finish); };
       navigate();

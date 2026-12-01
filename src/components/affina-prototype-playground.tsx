@@ -98,7 +98,7 @@ export function AffinaPrototypePlayground({ children, id, className = "" }: { ch
 
   return <section ref={area} id={id} className={`${styles.section} ${className}`} aria-label="Prototype Playground">
     <h3 className={styles.title}>Prototype Playground</h3>
-    {children}
+    <div className={styles.stage}>{children}</div>
     <div ref={pointer} className={styles.pointer} aria-hidden="true">
       <div className={styles.pointerBody}>
         <svg className={styles.pointerArrow} viewBox="0 0 24 24" width="28" height="28">

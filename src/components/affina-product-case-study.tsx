@@ -11,8 +11,7 @@ import { AffinaHealthcareShowcase } from "./affina-healthcare-showcase";
 import { AffinaPrototypePlayground } from "./affina-prototype-playground";
 import { AffinaPrototypeModal } from "./affina-prototype-modal";
 import { PrototypePreview } from "./prototype-preview";
-import { CaseStudyBubbleLink } from "./case-study-bubble-card";
-import { SilverPhone } from "./affina-brand-application";
+import { SilverDesktop, SilverPhone } from "./affina-brand-application";
 import { ScreenFocusCarousel } from "./screen-focus-carousel";
 import { salesAssistedFlow, selfServiceFlow } from "./affina-partner-flow-case-study";
 import styles from "./affina-showcase.module.css";
@@ -44,12 +43,13 @@ export function AffinaCaseStudyContact() {
 export function AffinaPlayground({onOpen}:{onOpen:()=>void}) {
   return <div className={styles.playgroundSection}>
     <AffinaPrototypePlayground id="affina-playground">
-    <PrototypePreview onOpen={onOpen} className={styles.liveDevice}>
-      <div className={styles.deviceBar} aria-hidden="true"><i/><i/><i/></div>
-      <iframe className={`${styles.liveFrame} ${styles.previewFrame}`} src="/api/affina-preview/goi-y-bao-hiem/buoc-1/?platform=webview" title="Affina AI insurance consultation preview" loading="lazy" tabIndex={-1} aria-hidden="true" />
+    <PrototypePreview onOpen={onOpen} className={styles.desktopPreview}>
+      <SilverDesktop screenLabel="Affina AI consultation preview">
+        <iframe className={`${styles.desktopIframe} ${styles.previewFrame}`} src="/api/affina-preview/goi-y-bao-hiem/buoc-1/?platform=webview" title="Affina AI insurance consultation preview" loading="lazy" tabIndex={-1} aria-hidden="true" />
+      </SilverDesktop>
     </PrototypePreview>
     </AffinaPrototypePlayground>
-    <CaseStudyBubbleLink className={styles.projectCta} href={consultationUrl} target="_blank" rel="noopener noreferrer">Open Affina AI →</CaseStudyBubbleLink>
+    <a className={styles.projectCta} href={consultationUrl} target="_blank" rel="noopener noreferrer">Open Affina AI →</a>
   </div>;
 }
 
@@ -59,7 +59,7 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
   const [activePrototype, setActivePrototype] = useState<"ai"|"healthcare"|"pro"|"web"|null>(null);
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   useLayoutEffect(() => {
-    const phone = consultationGrid.current?.firstElementChild?.firstElementChild;
+    const phone = consultationGrid.current?.querySelector("figure > div:nth-of-type(2)");
     if (!phone) return;
     const resize = () => { const {width,height}=phone.getBoundingClientRect(); setConsultationDevice({width,height}); };
     resize();
@@ -79,28 +79,28 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
         </section>
         <section id="affina-ai" aria-labelledby="affina-ai-title">
           <div className={styles.row}>
-            <div className={styles.copy}><h2 id="affina-ai-title">AI-assisted insurance consultation</h2><p>I mapped the consultation flow with Product, AI and IT, designed the screens, and refined the UI in code.</p></div>
+            <div className={styles.copy}><span className={styles.chapterNumber}>01 / 03</span><h2 id="affina-ai-title">AI-assisted insurance consultation</h2><p>I mapped the consultation flow with Product, AI and IT, designed the screens, and refined the UI in code.</p></div>
           </div>
-          <div className={styles.flow} aria-label="Consultation flow">{consultation.map(step=><div className={styles.flowStep} key={step.title}><h3>{step.title}</h3></div>)}</div>
-          <div className={styles.screenGrid} ref={consultationGrid}>{consultation.map(step=><figure key={step.image}>
+          <div className={styles.screenGrid} ref={consultationGrid} aria-label="Consultation flow">{consultation.map(step=><figure key={step.image}>
+            <div className={styles.flowStep}><h3>{step.title}</h3></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <SilverPhone src={`/assets/affina/ai-journey/${step.image}.webp`} alt={`Affina ${step.title.toLowerCase()} screen`}/><figcaption>{step.caption}</figcaption>
           </figure>)}</div>
           <AffinaPlayground onOpen={() => setActivePrototype("ai")}/>
         </section>
         <section id="affina-healthcare" aria-labelledby="affina-healthcare-title">
-          <div className={styles.sectionIntro}><h2 className={styles.heading} id="affina-healthcare-title">Healthcare e-commerce</h2><p>I explored how to organise Affina’s healthcare services using familiar shopping patterns.</p></div>
-          <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("healthcare")}><AffinaHealthcareShowcase referenceDevice={consultationDevice}/></PrototypePreview></AffinaPrototypePlayground>
+          <div className={styles.sectionIntro}><span className={styles.chapterNumber}>02 / 03</span><h2 className={styles.heading} id="affina-healthcare-title">Healthcare e-commerce</h2><p>I explored how to organise Affina’s healthcare services using familiar shopping patterns.</p></div>
+          <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("healthcare")} className={styles.healthcarePreview}><AffinaHealthcareShowcase referenceDevice={consultationDevice}/></PrototypePreview></AffinaPrototypePlayground>
         </section>
         <section id="affina-family" aria-labelledby="affina-family-title">
-          <div className={styles.copy}><h2 id="affina-family-title">Family insurance purchase</h2><p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p></div>
+          <div className={styles.copy}><span className={styles.chapterNumber}>03 / 03</span><h2 id="affina-family-title">Family insurance purchase</h2><p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p></div>
           <FamilyJourney />
           <div className={styles.familySolutions}>
-            <div><h3>Affina Pro</h3><p>Sales can build a family application while keeping every insured member visible and editable.</p>
+            <div><h3><span className={styles.subchapterNumber}>03.1</span>Affina Pro</h3><p>Sales can build a family application while keeping every insured member visible and editable.</p>
               <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("pro")} className={styles.proPreview}><SilverPhone src={salesAssistedFlow[6].src} alt="Affina Pro family review screen"/></PrototypePreview></AffinaPrototypePlayground>
             </div>
-            <div><h3>Web App</h3><p>Customers can choose a plan, add family members, and review the policy themselves.</p>
-              <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("web")} className={styles.webPreview}><div className={styles.deviceBar} aria-hidden="true"><i/><i/><i/></div>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={selfServiceFlow[5].src} alt="Web App family review screen" width={selfServiceFlow[5].width} height={selfServiceFlow[5].height}/></PrototypePreview></AffinaPrototypePlayground>
+            <div><h3><span className={styles.subchapterNumber}>03.2</span>Web App</h3><p>Customers can choose a plan, add family members, and review the policy themselves.</p>
+              <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("web")} className={styles.desktopPreview}><SilverDesktop>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={selfServiceFlow[5].src} alt="Web App family review screen" width={selfServiceFlow[5].width} height={selfServiceFlow[5].height}/></SilverDesktop></PrototypePreview></AffinaPrototypePlayground>
             </div>
           </div>
         </section>

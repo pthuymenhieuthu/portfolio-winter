@@ -15,7 +15,7 @@ const brandScreens = [
   {src:"/assets/affina/ai-journey/06-recommendations.webp",width:1533,height:3317,title:"Recommendations",description:""},
 ];
 
-export function SilverDesktop({children,className=""}:{children?:ReactNode;className?:string}) {
+export function SilverDesktop({children,className="",screenLabel="Scroll the Web App review"}:{children?:ReactNode;className?:string;screenLabel?:string}) {
   const container = useRef<HTMLDivElement>(null);
   const [scale,setScale] = useState(0);
   useLayoutEffect(()=>{
@@ -30,7 +30,7 @@ export function SilverDesktop({children,className=""}:{children?:ReactNode;class
   return <div id={children?undefined:"affina-desktop-showcase"} ref={container} className={`${styles.desktop} ${className}`}>
     <div className={device.computer} style={{transform:`scale(${scale})`}}>
       <div className={device.frame}>
-        <div className={device.screen}>{children?<div className={styles.desktopContent} data-lenis-prevent tabIndex={0} role="region" aria-label="Scroll the Web App review">{children}</div>:<AffinaLegacyWebPreview/>}</div>
+        <div className={device.screen}>{children?<div className={styles.desktopContent} data-lenis-prevent tabIndex={0} role="region" aria-label={screenLabel}>{children}</div>:<AffinaLegacyWebPreview/>}</div>
       </div>
       <div className={device.stand}/><div className={device.foot}/>
     </div>

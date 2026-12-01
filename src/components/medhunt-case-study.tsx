@@ -123,10 +123,10 @@ export function MedhuntCaseStudy() {
             <p>We decided which numbers belonged at the top of the overview and how to present them in cards. I used the same table and filter patterns across the workspace so recruiters could recognize the controls from screen to screen.</p>
           </ShowcaseCopy></div>
           <figure className={styles.visual} data-medhunt-visual="overview">
-            <CaseStudyBubbleCard staticFilm className={styles.productFrame}>
+            <CaseStudyBubbleCard staticFilm className={`${styles.productFrame} ${styles.productFrameCut}`}>
               <ProductCrop src="/assets/medhunt/screens/dashboard.png"
                 alt="MedHunt overview with open requests, active cases and outstanding fees above today’s work and new recruitment requests."
-                crop={{ x: 292, y: 264, width: 1120, height: 574 }} />
+                crop={{ x: 264, y: 90, width: 1148, height: 700 }} />
             </CaseStudyBubbleCard>
           </figure>
         </section>

@@ -52,7 +52,7 @@ async function preview(request: NextRequest, { params }: RouteContext) {
         try { body = JSON.stringify(translateAffinaCatalogue(JSON.parse(body))); } catch { /* Preserve non-JSON upstream errors. */ }
       } else if (type.includes("text/html")) {
         body = affinaPreviewEnglish(body);
-        body = body.replace(/<\/head>/i, '<style>.affina-chatbot-floating,.js-affina-chatbot-floating,.affina-chatbot-popup,.js-affina-chatbot-popup{display:none!important}</style></head>');
+        body = body.replace(/<\/head>/i, '<style>.affina-chatbot-floating,.js-affina-chatbot-floating,.affina-chatbot-popup,.js-affina-chatbot-popup{display:none!important}.quizp-page-next-btn{width:min(320px,100%)!important;max-width:320px!important;margin-inline:auto!important}</style></head>');
       }
       if (type.includes("text/html")) body = body.replace(/<title>[^<]*<\/title>/i, "<title>Affina AI — Insurance consultation</title>");
       for (const remote of [origin, origin.replace("www.", ""), origin.replaceAll("/", "\\/"), origin.replace("www.", "").replaceAll("/", "\\/")]) {

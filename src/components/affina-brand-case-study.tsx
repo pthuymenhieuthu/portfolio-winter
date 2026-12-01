@@ -9,7 +9,7 @@ import { LeadScene, SystemUpdateScene } from "./affina-showcase-scenes";
 import styles from "./affina-showcase.module.css";
 import { AffinaTokenComparison } from "./affina-token-comparison";
 import { AffinaBrandApplication } from "./affina-brand-application";
-import { CaseStudyBubbleLink } from "./case-study-bubble-card";
+import Link from "next/link";
 
 export function AffinaBrandCaseStudy() {
   return <main className={styles.page}>
@@ -58,7 +58,7 @@ export function AffinaBrandCaseStudy() {
         </section>
         <section aria-labelledby="affina-application-title">
           <AffinaBrandApplication/>
-          <div className={styles.nextPart}><CaseStudyBubbleLink className={styles.projectCta} href="/blog/affina-product-design">Next part: Affina — Product Design [P2] →</CaseStudyBubbleLink></div>
+          <div className={styles.nextPart}><Link className={styles.projectCta} href="/blog/affina-product-design">Next part: Affina — Product Design [P2] →</Link></div>
         </section>
       </div>
       <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina" id="affina-brand-next"/></div>

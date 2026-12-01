@@ -69,7 +69,7 @@ export function FounderVisionScene() {
         <path d="M373 118l238 12-8 145-238-12zM373 143l236 12M385 131l7 0m6 1l7 0M392 166l39 2-3 66-39-2zM453 169l39 2-3 66-39-2zM514 172l61 3-3 66-61-3zM527 194l11 12 21-26M397 180l22 1m-23 10l17 1m38-9l22 1m-22 10l15 1M466 283l67 3m-31-13l-1 13"/>
         <path d="M262 342q125 34 251-13" strokeDasharray="5 10"/>
         <path d="M502 324l14 4-9 11"/>
-        <path d="M602 58l3 10m-16-3l10 5m17-11l-6 9"/>
+        <path d="M666 44l3 10m-16-3l10 5m17-11l-6 9"/>
       </g>
       <g fill="#192022" fontFamily="var(--font-krub),sans-serif" fontSize="24"><text x="50" y="67" transform="rotate(-4 50 67)">Affina founder</text><text x="366" y="70" transform="rotate(3 366 70)">AI-assisted selection</text></g>
     </svg>
@@ -92,7 +92,7 @@ export function LeadScene() {
       </defs>
       <g fill="none" stroke="#192022" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path fill="white" stroke="none" d="M348 105l177-20 19 171-177 20z"/>
-        <path d="M377 137l93-10m-96 17l66-7"/>
+        <path d="M377 150l93-10m-96 17l66-7"/>
         <path fill="white" d="M412 258l175 3-2 34-174-2zM425 302l175-2 1 34-176 2zM414 345l175 3-1 34-175-2z"/>
         <path d="M222 58C264 59 291 88 279 116m-3-16l3 16 14-7M316 223q13-20 43-20m-9-8l11 8-11 8"/>
       </g>
