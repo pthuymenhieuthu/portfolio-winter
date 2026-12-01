@@ -26,7 +26,7 @@ const stages = [
 ];
 
 function SectionHeading({ index, title }: { index: string; title: string }) {
-  return <div className="mb-8 flex items-baseline gap-4"><span className="text-sm tabular-nums text-[#737373]">{index}</span><h2 className={styles.sectionTitle}>{title}</h2></div>;
+  return <div className="mb-8 flex flex-col items-start gap-5"><span className="project-section-marker">{index}</span><h2 className={styles.sectionTitle}>{title}</h2></div>;
 }
 
 export function KioskCaseStudy() {

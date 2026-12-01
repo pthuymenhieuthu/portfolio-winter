@@ -1,7 +1,7 @@
 "use client";
 
 import { Star } from "lucide-react";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { AffinaMockupHero } from "@/components/affina-mockup-hero";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
@@ -55,33 +55,68 @@ export function AffinaPlayground({onOpen}:{onOpen:()=>void}) {
 
 export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolean } = {}) {
   const consultationGrid = useRef<HTMLDivElement>(null);
+  const [consultationStep, setConsultationStep] = useState(0);
   const [consultationDevice, setConsultationDevice] = useState<{width:number;height:number}>();
   const [activePrototype, setActivePrototype] = useState<"ai"|"healthcare"|"pro"|"web"|null>(null);
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   useLayoutEffect(() => {
-    const phone = consultationGrid.current?.querySelector("figure > div:nth-of-type(2)");
+    const phone = consultationGrid.current?.querySelector("figure[data-active='true'] > div:nth-of-type(2)");
     if (!phone) return;
     const resize = () => { const {width,height}=phone.getBoundingClientRect(); setConsultationDevice({width,height}); };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(phone);
     return () => observer.disconnect();
+  }, [consultationStep]);
+  useEffect(() => {
+    const grid = consultationGrid.current;
+    if (!grid) return;
+    const mobile = window.matchMedia("(max-width: 900px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const updateAutoplay = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+      if (visible && mobile.matches && !reducedMotion.matches && !document.hidden) {
+        timer = setInterval(() => setConsultationStep(step => (step + 1) % consultation.length), 1000);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateAutoplay();
+    }, { threshold: 0.25 });
+    observer.observe(grid);
+    mobile.addEventListener("change", updateAutoplay);
+    reducedMotion.addEventListener("change", updateAutoplay);
+    document.addEventListener("visibilitychange", updateAutoplay);
+    return () => {
+      if (timer) clearInterval(timer);
+      observer.disconnect();
+      mobile.removeEventListener("change", updateAutoplay);
+      reducedMotion.removeEventListener("change", updateAutoplay);
+      document.removeEventListener("visibilitychange", updateAutoplay);
+    };
   }, []);
   const Container = embedded ? "div" : "main";
   return <Container className={styles.page}>
-    {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} background={<AffinaMockupHero/>} appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]}/>}
+    {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} background={<AffinaMockupHero/>} appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]} verticalMetadata/>}
     <div className={styles.body}>
       <div className={styles.stack}>
-        <section className={styles.context} aria-labelledby="affina-context-title"><h2 className={styles.heading} id="affina-context-title">Customer experience context</h2><dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl><p className={styles.source}>{affinaCaseContext.experience.source} · {affinaCaseContext.experience.period}<br/>{affinaCaseContext.experience.collection}. App-wide feedback; these figures do not measure the consultation screens below.</p></section>
+        <section className={styles.context} aria-labelledby="affina-context-title"><span className="project-section-marker">Context</span><h2 className={styles.heading} id="affina-context-title">Customer experience context</h2><dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl><p className={styles.source}>{affinaCaseContext.experience.source} · {affinaCaseContext.experience.period}<br/>{affinaCaseContext.experience.collection}. App-wide feedback; these figures do not measure the consultation screens below.</p></section>
         <section className={styles.row} aria-labelledby="affina-founder-vision-title">
-          <div className={styles.copy}><h2 id="affina-founder-vision-title">The founder’s vision</h2><p>The founder wanted to use AI to help people choose insurance and improve the overall customer experience. This was a new direction for Affina.</p></div>
+          <div className={styles.copy}><span className="project-section-marker">Direction</span><h2 id="affina-founder-vision-title">The founder’s vision</h2><p>The founder wanted to use AI to help people choose insurance and improve the overall customer experience. This was a new direction for Affina.</p></div>
           <FounderVisionScene/>
         </section>
         <section id="affina-ai" aria-labelledby="affina-ai-title">
           <div className={styles.row}>
-            <div className={styles.copy}><span className={styles.chapterNumber}>01 / 03</span><h2 id="affina-ai-title">AI-assisted insurance consultation</h2><p>I mapped the consultation flow with Product, AI and IT, designed the screens, and refined the UI in code.</p></div>
+            <div className={styles.copy}><span className="project-section-marker">01 · AI consultation</span><h2 id="affina-ai-title">AI-assisted insurance consultation</h2><p>I mapped the consultation flow with Product, AI and IT, designed the screens, and refined the UI in code.</p></div>
           </div>
-          <div className={styles.screenGrid} ref={consultationGrid} aria-label="Consultation flow">{consultation.map(step=><figure key={step.image}>
+          <div className={styles.screenGrid} ref={consultationGrid} aria-label="Consultation flow">
+            <div className={styles.consultationSteps} role="group" aria-label="Consultation flow steps">
+              {consultation.map((step, index) => <button type="button" key={step.image} aria-pressed={consultationStep === index} onClick={() => setConsultationStep(index)}>{step.title}</button>)}
+            </div>
+            {consultation.map((step, index)=><figure key={step.image} data-active={consultationStep === index}>
             <div className={styles.flowStep}><h3>{step.title}</h3></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <SilverPhone src={`/assets/affina/ai-journey/${step.image}.webp`} alt={`Affina ${step.title.toLowerCase()} screen`}/><figcaption>{step.caption}</figcaption>
@@ -89,17 +124,17 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
           <AffinaPlayground onOpen={() => setActivePrototype("ai")}/>
         </section>
         <section id="affina-healthcare" aria-labelledby="affina-healthcare-title">
-          <div className={styles.sectionIntro}><span className={styles.chapterNumber}>02 / 03</span><h2 className={styles.heading} id="affina-healthcare-title">Healthcare e-commerce</h2><p>I explored how to organise Affina’s healthcare services using familiar shopping patterns.</p></div>
+          <div className={styles.sectionIntro}><span className="project-section-marker">02 · Healthcare</span><h2 className={styles.heading} id="affina-healthcare-title">Healthcare e-commerce</h2><p>I explored how to organise Affina’s healthcare services using familiar shopping patterns.</p></div>
           <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("healthcare")} className={styles.healthcarePreview}><AffinaHealthcareShowcase referenceDevice={consultationDevice}/></PrototypePreview></AffinaPrototypePlayground>
         </section>
         <section id="affina-family" aria-labelledby="affina-family-title">
-          <div className={styles.copy}><span className={styles.chapterNumber}>03 / 03</span><h2 id="affina-family-title">Family insurance purchase</h2><p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p></div>
+          <div className={styles.copy}><span className="project-section-marker">03 · Family purchase</span><h2 id="affina-family-title">Family insurance purchase</h2><p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p></div>
           <FamilyJourney />
           <div className={styles.familySolutions}>
-            <div><h3><span className={styles.subchapterNumber}>03.1</span>Affina Pro</h3><p>Sales can build a family application while keeping every insured member visible and editable.</p>
+            <div><span className="project-section-marker">03.1 · Sales assisted</span><h3>Affina Pro</h3><p>Sales can build a family application while keeping every insured member visible and editable.</p>
               <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("pro")} className={styles.proPreview}><SilverPhone src={salesAssistedFlow[6].src} alt="Affina Pro family review screen"/></PrototypePreview></AffinaPrototypePlayground>
             </div>
-            <div><h3><span className={styles.subchapterNumber}>03.2</span>Web App</h3><p>Customers can choose a plan, add family members, and review the policy themselves.</p>
+            <div><span className="project-section-marker">03.2 · Self service</span><h3>Web App</h3><p>Customers can choose a plan, add family members, and review the policy themselves.</p>
               <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("web")} className={styles.desktopPreview}><SilverDesktop>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={selfServiceFlow[5].src} alt="Web App family review screen" width={selfServiceFlow[5].width} height={selfServiceFlow[5].height}/></SilverDesktop></PrototypePreview></AffinaPrototypePlayground>
             </div>
           </div>

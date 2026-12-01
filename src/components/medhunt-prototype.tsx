@@ -117,6 +117,7 @@ export function MedhuntPrototype() {
   }, []);
 
   return <section ref={section} id="medhunt-prototype" className={styles.section} aria-labelledby="medhunt-prototype-title">
+    <span className="project-section-marker">04 · Prototype</span>
     <h2 id="medhunt-prototype-title" className={styles.title}>Prototype playground</h2>
     <div ref={container} className={styles.container}>
       <div className={styles.computer} style={{ transform: `scale(${scale})` }}>

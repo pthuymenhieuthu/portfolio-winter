@@ -269,7 +269,7 @@ export function UiDesignSeriesCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="series-process">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#21120a] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Design Process
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -299,7 +299,7 @@ export function UiDesignSeriesCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="series-picks">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#21120a] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Top Picks
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -325,7 +325,7 @@ export function UiDesignSeriesCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-8 sm:gap-10" id="series-next">
           <div className="flex flex-col gap-5">
-            <span className="w-fit rounded-lg bg-[#21120a] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Next projects
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">

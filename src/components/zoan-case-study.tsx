@@ -310,7 +310,7 @@ export function ZoanCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#07111f] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Overview
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -346,7 +346,7 @@ export function ZoanCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-foundations">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#07111f] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Phase 1 · Visual Challenges
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -409,7 +409,7 @@ export function ZoanCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-platform">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#07111f] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Phase 4 · Cross-Platform Application
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -471,7 +471,7 @@ export function ZoanCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-deployment">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#07111f] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Phase 5 · Deployment Dashboard
             </span>
             <h2 className="max-w-[760px] font-[var(--font-heading)] text-[30px] font-normal leading-[1.2] tracking-[-1px] sm:text-[40px]">
@@ -544,7 +544,7 @@ export function ZoanCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-motion">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#07111f] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Phase 6 · Motion &amp; Micro-Interaction Design
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -592,7 +592,7 @@ export function ZoanCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-8 sm:gap-10" id="zoan-next">
           <div className="flex flex-col gap-5">
-            <span className="w-fit rounded-lg bg-[#07111f] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Next projects
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">

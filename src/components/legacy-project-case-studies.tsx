@@ -154,10 +154,7 @@ function SectionLabel({
   theme: Theme;
 }) {
   return (
-    <span
-      className="w-fit rounded-lg px-3 py-1 text-sm text-white"
-      style={{ backgroundColor: theme.ink }}
-    >
+    <span className="project-section-marker" style={{ color: theme.ink }}>
       {children}
     </span>
   );

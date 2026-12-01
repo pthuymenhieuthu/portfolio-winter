@@ -248,7 +248,7 @@ export function TrueProfitCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#071b14] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Project scope
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -289,7 +289,7 @@ export function TrueProfitCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="trueprofit-task-01">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#071b14] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Task 01
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -343,7 +343,7 @@ export function TrueProfitCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="trueprofit-task-02">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#071b14] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Task 02
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -411,7 +411,7 @@ export function TrueProfitCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-8 sm:gap-10" id="trueprofit-next">
           <div className="flex flex-col gap-5">
-            <span className="w-fit rounded-lg bg-[#071b14] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Next projects
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">

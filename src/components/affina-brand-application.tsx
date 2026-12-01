@@ -53,6 +53,7 @@ export function AffinaBrandApplication() {
   const openApp = (index:number) => { setSelectedScreen(index); setActivePrototype("app"); };
   return <div className={styles.showcase}>
     <div className={styles.intro}>
+      <span className="project-section-marker">05 · Application</span>
       <h2 id="affina-application-title">Bringing the new brand into the app and website</h2>
       <p>I carried the new colors, typography, and visual elements into the app and website, adapting the layouts for mobile and desktop.</p>
     </div>

@@ -297,3 +297,48 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
 ::view-transition-new(root) {
   z-index: 2;
 }
+
+.project-section-marker {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 52px;
+  align-items: center;
+  padding: 8px 24px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 400 clamp(19px, 2vw, 26px)/1.15 var(--font-krub), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.project-hero-content--aligned.project-hero-content--aligned,
+.project-hero-metadata--vertical {
+  width: min(1320px, calc(100% - 112px));
+  padding-inline: 0;
+}
+
+@media (max-width: 900px) {
+  .project-hero-content--aligned.project-hero-content--aligned,
+  .project-hero-metadata--vertical { width: calc(100% - 48px); }
+}
+
+.project-section-marker::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+@media (max-width: 600px) {
+  .project-hero-content--aligned.project-hero-content--aligned,
+  .project-hero-metadata--vertical { width: calc(100% - 40px); }
+  .project-section-marker::before { width: 20px; }
+}

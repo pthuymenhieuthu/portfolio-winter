@@ -1,6 +1,5 @@
 export const caseStudyStyles = {
-  eyebrow:
-    "w-fit rounded-lg bg-[#08090a] px-3 py-1 text-sm font-normal text-white",
+  eyebrow: "project-section-marker",
   headerStack: "flex flex-col gap-7",
   overviewTitle:
     "max-w-[760px] font-[var(--font-heading)] text-[30px] font-normal leading-[1.2] tracking-normal sm:text-[40px]",

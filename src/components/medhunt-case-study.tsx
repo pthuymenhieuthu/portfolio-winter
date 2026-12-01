@@ -20,12 +20,14 @@ function ProductCrop({ src, alt, crop, priority = false }: {
   </div>;
 }
 
-function ShowcaseCopy({ id, title, children }: {
+function ShowcaseCopy({ id, title, marker, children }: {
   id: string;
   title: string;
+  marker: string;
   children: React.ReactNode;
 }) {
   return <div className={styles.showcaseCopy}>
+    <span className="project-section-marker">{marker}</span>
     <h2 id={id}>{title}</h2>
     <div className={styles.copy}>{children}</div>
   </div>;
@@ -106,7 +108,7 @@ export function MedhuntCaseStudy() {
     <div className={styles.container}>
       <div className={styles.showcases}>
         <section className={styles.showcase} id="medhunt-pipeline" aria-labelledby="medhunt-pipeline-title">
-          <div><ShowcaseCopy id="medhunt-pipeline-title" title="See where a candidate stands">
+          <div><ShowcaseCopy id="medhunt-pipeline-title" title="See where a candidate stands" marker="01 · Pipeline">
             <p>I designed the pipeline as a step chart so recruiters could see a candidate’s current stage and what comes next at a glance.</p>
           </ShowcaseCopy></div>
           <figure className={styles.visual} data-medhunt-visual="pipeline">
@@ -119,7 +121,7 @@ export function MedhuntCaseStudy() {
         </section>
 
         <section className={`${styles.showcase} ${styles.visualFirst}`} id="medhunt-overview" aria-labelledby="medhunt-overview-title">
-          <div><ShowcaseCopy id="medhunt-overview-title" title="Put today’s work first">
+          <div><ShowcaseCopy id="medhunt-overview-title" title="Put today’s work first" marker="02 · Overview">
             <p>We decided which numbers belonged at the top of the overview and how to present them in cards. I used the same table and filter patterns across the workspace so recruiters could recognize the controls from screen to screen.</p>
           </ShowcaseCopy></div>
           <figure className={styles.visual} data-medhunt-visual="overview">
@@ -132,7 +134,7 @@ export function MedhuntCaseStudy() {
         </section>
 
         <section className={styles.showcase} id="medhunt-recruitment-chart" aria-labelledby="medhunt-chart-title">
-          <div><ShowcaseCopy id="medhunt-chart-title" title="See how candidates move through hiring">
+          <div><ShowcaseCopy id="medhunt-chart-title" title="See how candidates move through hiring" marker="03 · Funnel">
             <p>The recruitment funnel shows how candidates are distributed across hiring stages.</p>
           </ShowcaseCopy></div>
           <figure className={`${styles.visual} ${styles.funnelVisual}`} data-medhunt-visual="funnel">
@@ -150,6 +152,7 @@ export function MedhuntCaseStudy() {
 
       <section className={styles.learning} id="medhunt-team" aria-labelledby="medhunt-team-title">
         <div className={styles.learningHeading}>
+          <span className="project-section-marker">05 · Teamwork</span>
           <h2 id="medhunt-team-title">What I learned about working with the team</h2>
         </div>
         <div className={styles.learningContent}>

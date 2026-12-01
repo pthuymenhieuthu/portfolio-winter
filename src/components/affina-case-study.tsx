@@ -370,7 +370,7 @@ const nextMeasurementSteps = [
 ];
 
 const styles = {
-  sectionPill: "w-fit rounded-full border border-white/80 bg-[#dff1ff]/65 px-3 py-1 text-sm font-normal text-[#245d83] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]",
+  sectionPill: "project-section-marker",
   accentLabel: "text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]",
   mutedLabel: "text-xs font-semibold uppercase tracking-[0.1em] text-[#737373]",
   sectionTitle: caseStudyStyles.sectionTitle,

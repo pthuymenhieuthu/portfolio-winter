@@ -250,7 +250,7 @@ export function EdTechCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-motion">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#092014] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Motion Showcase
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -282,7 +282,7 @@ export function EdTechCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-speak">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#092014] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               UI Showcase
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -292,7 +292,7 @@ export function EdTechCaseStudy() {
 
           <CaseImage src={assets.speakChinese} alt="Speak Chinese app UI screens" />
           <div className="flex flex-col gap-4">
-            <span className="w-fit rounded-lg bg-[#092014] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               UI Showcase
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -304,7 +304,7 @@ export function EdTechCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-graphics">
           <div className="flex flex-col gap-7">
-            <span className="w-fit rounded-lg bg-[#092014] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               App Store Graphics
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
@@ -341,7 +341,7 @@ export function EdTechCaseStudy() {
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-8 sm:gap-10" id="edtech-next">
           <div className="flex flex-col gap-5">
-            <span className="w-fit rounded-lg bg-[#092014] px-3 py-1 text-sm text-white">
+            <span className="project-section-marker">
               Next projects
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">

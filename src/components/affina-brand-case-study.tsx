@@ -17,10 +17,10 @@ export function AffinaBrandCaseStudy() {
     <div className={styles.body}>
       <div className={styles.stack}>
         <section className={styles.row} aria-labelledby="affina-lead-title">
-          <div className={styles.copy}><h2 id="affina-lead-title">Working directly with the founder</h2><blockquote>“I worked directly with the founder from the start to agree on who we were designing for, how Affina should feel, and how that direction would carry through to the app and website.”</blockquote></div><LeadScene/>
+          <div className={styles.copy}><span className="project-section-marker">01 · Founder</span><h2 id="affina-lead-title">Working directly with the founder</h2><blockquote>“I worked directly with the founder from the start to agree on who we were designing for, how Affina should feel, and how that direction would carry through to the app and website.”</blockquote></div><LeadScene/>
         </section>
         <section aria-labelledby="affina-identity-title">
-          <div className={styles.row}><div className={styles.copy}><h2 id="affina-identity-title">Rebuilding the Affina identity</h2></div><div className={styles.copy}><p>Protection was already part of Affina’s identity. I carried that idea into the redesign through three leaf-like shapes that form an ‘A’ and suggest a shield. The three shapes represent insurance, healthcare, and finance.</p></div></div>
+          <div className={styles.row}><div className={styles.copy}><span className="project-section-marker">02 · Identity</span><h2 id="affina-identity-title">Rebuilding the Affina identity</h2></div><div className={styles.copy}><p>Protection was already part of Affina’s identity. I carried that idea into the redesign through three leaf-like shapes that form an ‘A’ and suggest a shield. The three shapes represent insurance, healthcare, and finance.</p></div></div>
           <div className={styles.logoPair}>
             <figure className={styles.logoFrame}>
               <div className={styles.logoAsset}>
@@ -39,12 +39,12 @@ export function AffinaBrandCaseStudy() {
           </div>
         </section>
         <section id="affina-design-system" aria-labelledby="affina-design-system-title">
-          <div className={styles.sectionIntro}><h2 className={styles.heading} id="affina-design-system-title">Rebuilding the design system</h2><p>I worked closely with developers to rebuild Affina’s design system. We agreed on a naming convention in Figma and used it in the JSON exports I shared with the team. Whenever I updated the system, I documented what changed and let developers know so they could keep the implementation in sync.</p></div>
+          <div className={styles.sectionIntro}><span className="project-section-marker">03 · Design system</span><h2 className={styles.heading} id="affina-design-system-title">Rebuilding the design system</h2><p>I worked closely with developers to rebuild Affina’s design system. We agreed on a naming convention in Figma and used it in the JSON exports I shared with the team. Whenever I updated the system, I documented what changed and let developers know so they could keep the implementation in sync.</p></div>
           <AffinaTokenComparison/>
           <div className={styles.systemUpdate}><SystemUpdateScene/></div>
         </section>
         <section aria-labelledby="affina-mascot-title">
-          <div className={styles.copy}><h2 id="affina-mascot-title">Giving Affina a character</h2><p className={styles.intro}>I explored how a mascot could make Affina feel more approachable. Here’s the concept I developed alongside the version the founder selected.</p></div>
+          <div className={styles.copy}><span className="project-section-marker">04 · Mascot</span><h2 id="affina-mascot-title">Giving Affina a character</h2><p className={styles.intro}>I explored how a mascot could make Affina feel more approachable. Here’s the concept I developed alongside the version the founder selected.</p></div>
           <div className={styles.mascots}>
             <figure className={styles.mascot}><div className={styles.mascotFrame}>
               {/* eslint-disable-next-line @next/next/no-img-element */}

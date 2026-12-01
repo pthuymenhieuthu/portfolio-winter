@@ -16,6 +16,7 @@
 .showcase { display: grid; grid-template-columns: minmax(260px, .37fr) minmax(0, 1fr); gap: 64px; align-items: center; }
 .showcase > div { min-width: 0; }
 .showcaseCopy { max-width: 340px; }
+.showcaseCopy :global(.project-section-marker), .learningHeading :global(.project-section-marker) { margin-bottom:24px; }
 .showcase h2, .learning h2 { font-family: var(--font-heading), sans-serif; font-weight: 400; font-size: 32px; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
 .copy { margin-top: 22px; color: #5b677c; font-size: 17px; line-height: 1.7; }
 .visual { width: 100%; min-width: 0; margin: 0; }

@@ -74,7 +74,7 @@ function ProjectNavigation() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span className="w-fit rounded-lg bg-[#351303] px-3 py-1 text-sm font-normal text-white">
+    <span className="project-section-marker">
       {children}
     </span>
   );
