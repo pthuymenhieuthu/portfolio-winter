@@ -138,6 +138,24 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             </div>
           </div>
         </section>
+        <section className={styles.impact} aria-labelledby="affina-impact-title">
+          <span className="project-section-marker">Impact</span>
+          <div className={styles.impactHeader}>
+            <h2 className={styles.heading} id="affina-impact-title">30-day web funnel snapshot</h2>
+            <p>Measured on the earlier live web flow. These figures do not measure the newer screens shown above.</p>
+          </div>
+          <dl className={styles.impactNumbers}>
+            <div><dd>1,567</dd><dt>Users</dt></div>
+            <div><dd>2,046</dd><dt>Sessions</dt></div>
+            <div><dd>3,078</dd><dt>Page views</dt></div>
+            <div><dd>29</dd><dt>Leads</dt></div>
+            <div><dd>1.42%</dd><dt>Lead conversion</dt></div>
+          </dl>
+          <div className={styles.impactContinuation}>
+            <strong>61.4%</strong>
+            <p>of sessions that reached recommendations continued to <span>Buy Now</span>.</p>
+          </div>
+        </section>
       </div>
       {!embedded && <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>}
     </div>

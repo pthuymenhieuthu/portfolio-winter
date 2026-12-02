@@ -152,6 +152,21 @@
 .ratingLabel svg { width:15px; height:15px; color:#a87a23; stroke-width:1.5; }
 .source { display:block; color:#737373; font-size:12px; line-height:1.8; }
 .context { border-bottom:1px solid #d7dbe2; padding-bottom:48px; }
+.impact { border-top:1px solid #d7dbe2; padding-top:48px; }
+.impact :global(.project-section-marker) { margin-bottom:24px; }
+.impactHeader { display:flex; align-items:end; justify-content:space-between; gap:32px; }
+.impactHeader h2 { margin-bottom:0; }
+.impactHeader p { max-width:380px; margin:0; color:#626773; font-size:13px; line-height:1.6; }
+.impactNumbers { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; margin:56px 0 0; }
+.impactNumbers > div { min-width:0; border-top:1px solid #b7c8d4; padding-top:20px; }
+.impactNumbers dd { margin:0; font:400 clamp(30px,3.2vw,48px)/1.1 var(--font-heading),sans-serif; letter-spacing:-.04em; }
+.impactNumbers dt { margin-top:12px; color:#626773; font-size:14px; line-height:1.5; }
+.impactContinuation { display:flex; align-items:baseline; gap:24px; margin-top:56px; border-top:1px solid #d7dbe2; padding-top:28px; }
+.impactContinuation strong { flex:none; font:400 clamp(48px,6vw,80px)/1 var(--font-heading),sans-serif; letter-spacing:-.05em; }
+.impactContinuation p { max-width:430px; margin:0; color:#525b63; font-size:17px; line-height:1.6; }
+.impactContinuation span { color:#192022; }
+@media(max-width:900px) { .impactNumbers { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) { .impactHeader { display:block; }.impactHeader p { margin-top:18px; }.impactNumbers { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 20px; margin-top:36px; }.impactContinuation { display:block; margin-top:40px; }.impactContinuation p { margin-top:12px; font-size:16px; } }
 @media(max-width:600px) { .audienceNumbers,.contextNumbers { gap:24px; flex-wrap:wrap; }.contextNumbers dd { font-size:36px; }.contextNumbers { justify-content:space-between; } }
 .tokenExcerpt { margin:0; min-height:280px; box-sizing:border-box; padding:30px 24px; border-radius:24px; background:#fff; color:#354145; font:12px/2 ui-monospace,SFMono-Regular,Consolas,monospace; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
 .tokenLine mark { background:#fbe0fa; color:#592254; border-radius:3px; padding:2px; }
