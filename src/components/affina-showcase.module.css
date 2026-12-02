@@ -152,17 +152,17 @@
 .ratingLabel svg { width:15px; height:15px; color:#a87a23; stroke-width:1.5; }
 .source { display:block; color:#737373; font-size:12px; line-height:1.8; }
 .context { border-bottom:1px solid #d7dbe2; padding-bottom:48px; }
-.impact { border-top:1px solid #d7dbe2; padding-top:48px; }
+.impact { padding-top:48px; }
 .impact :global(.project-section-marker) { margin-bottom:24px; }
 .impactHeader { display:flex; align-items:end; justify-content:space-between; gap:32px; }
 .impactHeader h2 { margin-bottom:0; }
 .impactHeader p { max-width:380px; margin:0; color:#626773; font-size:13px; line-height:1.6; }
 .impactNumbers { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; margin:56px 0 0; }
-.impactNumbers > div { min-width:0; border-top:1px solid #b7c8d4; padding-top:20px; }
+.impactNumbers > div { min-width:0; }
 .impactNumbers dd { margin:0; font:400 clamp(30px,3.2vw,48px)/1.1 var(--font-heading),sans-serif; letter-spacing:-.04em; }
 .impactNumbers dt { margin-top:12px; color:#626773; font-size:14px; line-height:1.5; }
-.impactContinuation { display:flex; align-items:baseline; gap:24px; margin-top:56px; border-top:1px solid #d7dbe2; padding-top:28px; }
-.impactContinuation strong { flex:none; font:400 clamp(48px,6vw,80px)/1 var(--font-heading),sans-serif; letter-spacing:-.05em; }
+.impactContinuation { display:flex; align-items:center; gap:24px; margin-top:56px; }
+.impactContinuation strong { display:block; flex:none; font:400 clamp(48px,6vw,80px)/1 var(--font-heading),sans-serif; letter-spacing:-.05em; }
 .impactContinuation p { max-width:430px; margin:0; color:#525b63; font-size:17px; line-height:1.6; }
 .impactContinuation span { color:#192022; }
 @media(max-width:900px) { .impactNumbers { grid-template-columns:repeat(3,minmax(0,1fr)); } }

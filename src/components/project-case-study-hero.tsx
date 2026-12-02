@@ -34,7 +34,8 @@ type ProjectCaseStudyHeroProps = {
   appearance?: "dark" | "light";
   desktopTitleSize?: number;
   glassTone?: "blue" | "silver";
-  verticalMetadata?: boolean;
+  alignHeroContent?: boolean;
+  metadataWidth?: "standard" | "wide";
 };
 
 function LinkIcon({ icon }: { icon: ProjectHeroLink["icon"] }) {
@@ -64,7 +65,8 @@ export function ProjectCaseStudyHero({
   desktopTitleSize = 52,
   glassTone = "silver",
   links = [],
-  verticalMetadata = false,
+  alignHeroContent = false,
+  metadataWidth = "standard",
 }: ProjectCaseStudyHeroProps) {
   const reduceMotion = useReducedMotion();
   const hasBackground = Boolean(background || backgroundSrc);
@@ -115,7 +117,7 @@ export function ProjectCaseStudyHero({
           )}
         </>
       )}
-      <div className={cn("relative z-10 mx-auto grid w-full grid-cols-1 items-end gap-8 px-5 sm:px-8", hasBackground ? (isLight ? "pb-32 pt-24 lg:px-12 lg:pb-32" : "pb-28 pt-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-12 lg:pb-12") : "max-w-[1040px] pb-10 pt-24 sm:pb-12 sm:pt-28", verticalMetadata && "project-hero-content--aligned")}>
+      <div className={cn("relative z-10 mx-auto grid w-full grid-cols-1 items-end gap-8 px-5 sm:px-8", hasBackground ? (isLight ? "pb-32 pt-24 lg:px-12 lg:pb-32" : "pb-28 pt-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-12 lg:pb-12") : "max-w-[1040px] pb-10 pt-24 sm:pb-12 sm:pt-28", alignHeroContent && "project-hero-content--aligned")}>
         <div className="min-w-0">
         <h1 ref={heading} aria-label={title} style={{ fontSize: titleSize }} className={cn("max-w-[1050px] font-[var(--font-heading)] text-[36px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[52px]", hasBackground && (isLight ? "text-[#111827]" : "text-white"))}>
           {titleLines.map((line) => <span key={line} className="block w-max whitespace-nowrap">{line}</span>)}
@@ -141,12 +143,12 @@ export function ProjectCaseStudyHero({
         )}
       </div>
     </header>
-    <div data-project-metadata="true" className={cn("mx-auto text-[#1d1d1d]", verticalMetadata ? "project-hero-metadata--vertical pt-16 sm:pt-24" : "w-full max-w-[1040px] px-5 pt-[120px] sm:px-8")}>
-      <dl style={verticalMetadata ? { fontFamily: "var(--font-krub), sans-serif" } : undefined} className={cn(verticalMetadata ? "flex max-w-[36rem] flex-col gap-8 sm:gap-10" : "grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4")}>
+    <div data-project-metadata="true" className={cn("mx-auto pt-16 text-[#1d1d1d] sm:pt-24", metadataWidth === "wide" ? "project-hero-metadata--vertical" : "w-full max-w-[1040px] px-5 sm:px-8")}>
+      <dl style={{ fontFamily: "var(--font-krub), sans-serif" }} className="flex max-w-[36rem] flex-col gap-8 sm:gap-10">
         {[["Role", role], ["Scope", scope], ["Status", status], ["Outcome", outcome]].map(([label, value]) => (
           <div key={label}>
             <dt className="text-base leading-6 text-[#626773]">{label}</dt>
-            <dd className={cn("text-base leading-relaxed sm:text-lg", verticalMetadata ? "mt-1" : "mt-3")}>
+            <dd className="mt-1 text-base leading-relaxed sm:text-lg">
               {label === "Status" && value === "Live" ? (
                 <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#16a34a]" />{value}</span>
               ) : value}

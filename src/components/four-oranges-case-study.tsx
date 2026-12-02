@@ -250,9 +250,17 @@ function LinearScreenFlow({
 
 const entryScreens: FlowScreen[] = [
   {
+    src: "/assets/4oranges/ui-flow/login.png",
+    alt: "4Oranges login screen",
+    label: "01 · Login",
+    detail: "Zalo or account sign-in.",
+    width: 390,
+    height: 844,
+  },
+  {
     src: "/assets/4oranges/ui-flow/home.png",
     alt: "4Oranges rewards home screen",
-    label: "01 · Home",
+    label: "02 · Home",
     detail: "Bank-linked dashboard with reward summary, banners, history, news and scan entry.",
     width: 430,
     height: 1374,

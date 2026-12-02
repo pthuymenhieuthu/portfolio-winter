@@ -3,6 +3,7 @@ import Image from "next/image";
 type GalleryImage = {
   src: string;
   alt: string;
+  href?: string;
   title?: string;
   description?: string;
   width?: number;
@@ -19,18 +20,28 @@ export function CaseStudyImageGallery({ images, label = "Project screens", devic
 }) {
   if (!images.length) return null;
   return <div aria-label={label} data-static-screen-gallery
-    className={`grid items-start gap-8 sm:gap-10 ${device === "mobile" ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-1"} ${className}`}>
-    {images.map(image => <figure key={image.src} className="min-w-0">
-      <Image src={/\.gif(?:\?|$)/i.test(image.src) && image.src.startsWith("/")
+    className={`grid items-start gap-8 sm:gap-10 ${device === "mobile"
+      ? images.length === 1 ? "mx-auto w-full max-w-[320px] grid-cols-1"
+        : images.length === 2 ? "mx-auto w-full max-w-[680px] grid-cols-2"
+          : "grid-cols-2 lg:grid-cols-3"
+      : "grid-cols-1"} ${className}`}>
+    {images.map(image => {
+      const preview = <Image src={/\.gif(?:\?|$)/i.test(image.src) && image.src.startsWith("/")
         ? image.mobilePosterSrc || image.src.replace(/\.gif(?=\?|$)/i, ".poster.webp") : image.src}
         alt={image.alt} width={image.width ?? 1440} height={image.height ?? 900}
         unoptimized className="block h-auto w-full rounded-[20px]"
-        sizes={device === "mobile" ? "(max-width: 1024px) 45vw, 320px" : "(max-width: 768px) 90vw, 1100px"} />
+        sizes={device === "mobile" ? "(max-width: 1024px) 45vw, 320px" : "(max-width: 768px) 90vw, 1100px"} />;
+      return <figure key={image.src} className="min-w-0">
+      {image.href ? <a href={image.href} target="_blank" rel="noopener noreferrer"
+        className="block rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{preview}</a> : preview}
       {(image.title || image.description) && <figcaption className="mt-5 space-y-2 text-base leading-relaxed">
-        {image.title && <p className="font-medium">{image.title}</p>}
+        {image.title && (image.href
+          ? <a href={image.href} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">{image.title}</a>
+          : <p className="font-medium">{image.title}</p>)}
         {image.description && <p className="text-[#737373]">{image.description}</p>}
       </figcaption>}
-    </figure>)}
+    </figure>;
+    })}
   </div>;
 }
 

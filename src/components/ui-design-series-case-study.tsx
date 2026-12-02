@@ -3,7 +3,6 @@ import { CaseStudyImageGallery } from "@/components/case-study-image-gallery";
 import { CaseStudyBubbleCard, CaseStudyBubbleLink } from "@/components/case-study-bubble-card";
 
 import Image from "next/image";
-import Link from "next/link";
 import { DATA } from "@/data/resume";
 import { getNextProjects } from "@/lib/next-projects";
 import { cn } from "@/lib/utils";
@@ -311,16 +310,11 @@ export function UiDesignSeriesCaseStudy() {
           </div>
 
           <CaseStudyImageGallery label="UI Design Series top picks"
-            images={topPicks.map(item => ({ src: item.image, alt: item.title,
+            images={topPicks.map(item => ({ src: item.image, alt: item.title, href: item.href,
+              title: `${item.title} · View prototype`,
               width: assetDimensions[item.image]?.[0] ?? 1440,
               height: assetDimensions[item.image]?.[1] ?? 810,
             }))} />
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
-            {topPicks.map(item => <Link key={item.href} href={item.href} target="_blank"
-              rel="noopener noreferrer" className="text-sm underline underline-offset-4">
-              {item.title} · View prototype
-            </Link>)}
-          </div>
         </CaseStudyRevealSection>
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-8 sm:gap-10" id="series-next">

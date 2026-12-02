@@ -20,7 +20,7 @@ export function SystemUpdateScene() {
         <path d="M653 75h191v174H653z" fill="white" stroke="none"/>
         <path d="M675 94h146v98H675zM684 104h128v76H684zM666 202h163l13 12H655zM705 151l-10-10 11-10m29 0l11 10-10 10m-14-23l-6 28"/>
         <path d="M763 118h36v27h-36zM763 118l18 14 18-14"/>
-        <path d="M779 151l5 5 10-11" strokeWidth="1"/>
+        <path d="M774 153l5 5 10-11" strokeWidth="1"/>
       </g>
       <g transform="rotate(7 856 263)">
         <path d="M822 212h66v100h-66z" fill="white" stroke="none"/>
