@@ -8,8 +8,8 @@ import { ShapePhysics, type ShapePhysicsHandle } from "./reactdrops/shape-physic
 const artwork = ["figma", "rive", "adobeaftereffects", "capcut", "adobeillustrator", "adobephotoshop"]
   .map((tool) => `/demo/tool-logos/${tool}.svg?v=bubble-soft-rim`);
 
-export const FloatingToolsWater = forwardRef<ShapePhysicsHandle, { paused?: boolean; water?: boolean }>(
-  function FloatingToolsWater({ paused = false, water = true }, ref) {
+export const FloatingToolsWater = forwardRef<ShapePhysicsHandle, { paused?: boolean; water?: boolean; showLogos?: boolean }>(
+  function FloatingToolsWater({ paused = false, water = true, showLogos = true }, ref) {
     const host = useRef<HTMLDivElement>(null);
     const [visible, setVisible] = useState(false);
     const [entered, setEntered] = useState(false);
@@ -47,7 +47,7 @@ export const FloatingToolsWater = forwardRef<ShapePhysicsHandle, { paused?: bool
     return (
       <div ref={host} className="absolute inset-0">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_35%,#f3fcff_0%,#d4efff_45%,#a8d8f7_100%)]" />
-        {entered && <div className="absolute inset-0">
+        {showLogos && entered && <div className="absolute inset-0">
           <ShapePhysics ref={ref} artwork={artwork} background="transparent"
             shape="circle" depth="2d" faces={false} followCursor={false} cursorRepulsion
             interactive={finePointer} count={small ? 12 : 24} size={small ? 48 : 70} sizeVariation={0.18}
