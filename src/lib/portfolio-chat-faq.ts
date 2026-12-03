@@ -31,6 +31,8 @@ export function findPortfolioFaq(question: string): PortfolioFaq | undefined {
   for (const faq of portfolioFaq) {
     for (const alias of faq.aliases) {
       const phrase = normalizePortfolioQuestion(alias);
+      // The project name alone must not override a more specific Affina question.
+      if (faq.id === "affina-overview" && phrase === "affina") continue;
       if (` ${query} `.includes(` ${phrase} `)) {
         const score = phrase.split(" ").length * 10 + phrase.length / 100;
         if (score > bestScore) { bestScore = score; winner = faq; }

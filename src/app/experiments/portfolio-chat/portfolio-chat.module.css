@@ -86,7 +86,7 @@
 
 .chatMode :global(.fluid-typing-stage) { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: clamp(208px, 30dvh, 260px); padding-bottom: 84px; }
 .chatMode :global(.fluid-typing-copy) { position: absolute; left: 50%; translate: -50% 0; bottom: calc(100% - clamp(176px, 25dvh, 220px)); align-self: center; width: max-content; max-width: calc(100% - 48px); }
-.chatMode :global(.fluid-typing-copy) { font-size: clamp(28px, 3vw, 40px); }
+.chatMode :global(.fluid-typing-copy) { font-size: clamp(36px, 4vw, 48px); }
 .chat { display: flex; flex-direction: column; align-items: center; width: min(100%, 760px); min-height: 0; flex: 1; }
 .messages { display: flex; flex: 1; flex-direction: column; gap: 22px; width: calc(100% + 48px); min-height: 0; margin-inline: -24px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 22px 32px 36px 24px; scrollbar-color: #9ac5dc transparent; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 30px), transparent); }
 .messages:focus-visible { outline: 2px solid rgba(59,160,255,.6); outline-offset: -2px; border-radius: 8px; }
@@ -155,7 +155,7 @@
   .projects { padding-top: 56px; }
   .projectsInner { gap: 40px; }
   .chatMode :global(.fluid-typing-stage) { padding-top: 210px; padding-bottom: 76px; }
-  .chatMode :global(.fluid-typing-copy) { font-size: clamp(23px, 6vw, 29px); }
+  .chatMode :global(.fluid-typing-copy) { font-size: clamp(28px, 7vw, 36px); }
   .chatMode :global(.fluid-typing-copy) { bottom: calc(100% - 178px); }
   .messages { gap: 18px; }
   .answerBubble { padding: 14px 16px; border-radius: 20px; }

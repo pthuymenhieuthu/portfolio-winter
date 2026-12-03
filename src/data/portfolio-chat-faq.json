@@ -4,8 +4,8 @@
     "group": "About Thuy",
     "question": "Who is Thuy?",
     "questionVi": "Thuy là ai?",
-    "answer": "Thuy Nguyen is a **UI/UX and product designer** based in Ho Chi Minh City. At Affina she designed a guided insurance purchase journey. At MedHunt she used interactive HTML to clarify recruitment workflows and developer handoff.",
-    "answerVi": "Thuy Nguyen là **UI/UX và Product Designer** tại TP.HCM. Ở Affina, Thuy thiết kế hành trình mua bảo hiểm có hướng dẫn. Ở MedHunt, Thuy dùng HTML tương tác để làm rõ workflow tuyển dụng và handoff cho developer.",
+    "answer": "Thuy Nguyen is a **UI/UX and product designer** based in Ho Chi Minh City. Her Affina work spans brand identity and design systems in **P1**, then insurance and healthcare product flows in **P2**. MedHunt shows how she uses interactive HTML to clarify recruitment workflows and developer handoff.",
+    "answerVi": "Thuy Nguyen là **UI/UX và Product Designer** tại TP.HCM. Phần việc Affina gồm thương hiệu và design system trong **P1**, cùng các luồng sản phẩm bảo hiểm, chăm sóc sức khỏe trong **P2**. MedHunt thể hiện cách Thuy dùng HTML tương tác để làm rõ workflow tuyển dụng và handoff cho developer.",
     "aliases": [
       "who are you",
       "about thuy",
@@ -15,17 +15,17 @@
     ],
     "projects": [
       "affina",
+      "affinaPartner",
       "medhunt"
-    ],
-    "project": "affina"
+    ]
   },
   {
     "id": "experience",
     "group": "About Thuy",
     "question": "How much design experience does Thuy have?",
     "questionVi": "Thuy có bao nhiêu năm kinh nghiệm thiết kế?",
-    "answer": "Thuy has around **two years of design experience**. At Affina, she designed a guided insurance purchase journey. At Zoan AI, she designed web and mobile content-creation workflows.",
-    "answerVi": "Thuy có khoảng **hai năm kinh nghiệm thiết kế**. Ở Affina, Thuy thiết kế hành trình mua bảo hiểm có hướng dẫn. Ở Zoan AI, Thuy thiết kế workflow tạo nội dung trên web và mobile.",
+    "answer": "Thuy has around **two years of design experience**. Affina shows brand and design-system work in **P1**, followed by insurance and healthcare product design in **P2**. Zoan AI shows content-creation workflows across web and mobile.",
+    "answerVi": "Thuy có khoảng **hai năm kinh nghiệm thiết kế**. Affina thể hiện phần thương hiệu và design system trong **P1**, cùng thiết kế sản phẩm bảo hiểm, chăm sóc sức khỏe trong **P2**. Zoan AI có workflow tạo nội dung trên web và mobile.",
     "aliases": [
       "years of experience",
       "how experienced",
@@ -34,9 +34,9 @@
     ],
     "projects": [
       "affina",
+      "affinaPartner",
       "zoan"
-    ],
-    "project": "affina"
+    ]
   },
   {
     "id": "location",
@@ -87,8 +87,8 @@
     "group": "About Thuy",
     "question": "What are Thuy's design strengths?",
     "questionVi": "Thế mạnh thiết kế của Thuy là gì?",
-    "answer": "Her strength is **turning complex workflows into clear steps and UI states**. At Affina, that means guiding people from a four-question survey to plan comparison and payment. At MedHunt, it means connecting recruitment requests, interviews, placements, warranty and fees.",
-    "answerVi": "Thế mạnh của Thuy là **chuyển workflow phức tạp thành các bước và trạng thái UI rõ ràng**. Ở Affina, đó là hành trình từ khảo sát bốn câu hỏi đến so sánh gói và thanh toán. Ở MedHunt, đó là kết nối yêu cầu tuyển dụng, phỏng vấn, nhận việc, bảo hành và phí.",
+    "answer": "Her strength is **turning complex workflows into clear steps and UI states**. Affina P2 shows consultation and family-insurance purchase; P1 supplies the brand and design-system foundations. MedHunt connects recruitment requests, interviews, placements, warranty and fees.",
+    "answerVi": "Thế mạnh của Thuy là **chuyển workflow phức tạp thành các bước và trạng thái UI rõ ràng**. Affina P2 thể hiện tư vấn và mua bảo hiểm gia đình; P1 cung cấp nền tảng thương hiệu và design system. MedHunt kết nối yêu cầu tuyển dụng, phỏng vấn, nhận việc, bảo hành và phí.",
     "aliases": [
       "your strengths",
       "what makes you different",
@@ -98,9 +98,9 @@
     ],
     "projects": [
       "affina",
+      "affinaPartner",
       "medhunt"
-    ],
-    "project": "affina"
+    ]
   },
   {
     "id": "tools",
@@ -127,9 +127,8 @@
     "group": "About Thuy",
     "question": "Can Thuy code her designs?",
     "questionVi": "Thuy có thể code giao diện không?",
-    "answer": "Thuy uses **code to prototype and clarify UI behavior**. Affina includes UI implementation. MedHunt uses interactive HTML for developer handoff. Production requirements should be scoped for each engagement.",
-    "answerVi": "Thuy dùng **code để làm prototype và thể hiện hành vi UI**. Ở Affina, Thuy có phần triển khai giao diện. Ở MedHunt, Thuy dùng HTML tương tác để handoff cho developer. Yêu cầu triển khai thực tế cần được chốt theo từng dự án.",
-    "project": "medhunt",
+    "answer": "Thuy uses **code to prototype and refine UI behavior**. Affina P2 includes refining the consultation UI in code; P1 includes developer alignment through shared Figma/JSON naming. MedHunt uses interactive HTML for workflow review and handoff.",
+    "answerVi": "Thuy dùng **code để làm prototype và tinh chỉnh hành vi UI**. Affina P2 có phần tinh chỉnh UI tư vấn bằng code; P1 có phối hợp developer qua naming Figma/JSON dùng chung. MedHunt dùng HTML tương tác để xem workflow và handoff.",
     "aliases": [
       "can you code",
       "design and code",
@@ -140,7 +139,7 @@
     ],
     "projects": [
       "medhunt",
-      "affina"
+      "affinaPartner"
     ]
   },
   {
@@ -183,8 +182,8 @@
     "group": "Design process",
     "question": "How does Thuy start a design project?",
     "questionVi": "Thuy bắt đầu một dự án thiết kế như thế nào?",
-    "answer": "She starts with **the user’s task and the product’s rules**, then maps the journey, prototypes the flow and reviews it with developers. At Affina, she broke insurance selection into survey → recommendations → comparison → payment. At MedHunt, she mapped recruitment roles and statuses in interactive HTML so BA, operations and engineering could review behavior together.",
-    "answerVi": "Thuy bắt đầu từ **tác vụ người dùng và quy tắc sản phẩm**, rồi vẽ hành trình, làm prototype và trao đổi với developer. Ở Affina, Thuy chia việc chọn bảo hiểm thành khảo sát → gợi ý → so sánh → thanh toán. Ở MedHunt, Thuy thể hiện vai trò và trạng thái tuyển dụng bằng HTML tương tác để BA, vận hành và kỹ thuật cùng xem hành vi.",
+    "answer": "She starts with **the user’s task and the product’s rules**, then maps the journey, prototypes the flow and reviews it with developers. Affina P2 shows consultation, healthcare discovery and family purchase; P1 shows how the brand and system carry into the product. MedHunt uses interactive HTML for review with BA, operations and engineering.",
+    "answerVi": "Thuy bắt đầu từ **tác vụ người dùng và quy tắc sản phẩm**, rồi vẽ hành trình, làm prototype và trao đổi với developer. Affina P2 gồm tư vấn, khám phá dịch vụ sức khỏe và mua bảo hiểm gia đình; P1 thể hiện cách đưa thương hiệu và hệ thống vào sản phẩm. MedHunt dùng HTML tương tác để BA, vận hành và kỹ thuật cùng trao đổi.",
     "aliases": [
       "design process",
       "approach ux",
@@ -194,9 +193,9 @@
     ],
     "projects": [
       "affina",
+      "affinaPartner",
       "medhunt"
-    ],
-    "project": "affina"
+    ]
   },
   {
     "id": "research",
@@ -222,9 +221,8 @@
     "group": "Design process",
     "question": "How does Thuy map user journeys?",
     "questionVi": "Thuy xây dựng user journey như thế nào?",
-    "answer": "She connects the user’s main task with **roles, decisions, states and exceptions**. At Affina, she mapped the insurance journey from survey through plan selection and payment. At MedHunt, she connected recruitment requests, candidate search, interviews, placement, warranty and fees.",
-    "answerVi": "Thuy nối tác vụ chính với **vai trò, quyết định, trạng thái và ngoại lệ**. Ở Affina, Thuy vẽ hành trình từ khảo sát đến chọn gói và thanh toán bảo hiểm. Ở MedHunt, Thuy kết nối yêu cầu tuyển dụng, tìm ứng viên, phỏng vấn, nhận việc, bảo hành và phí dịch vụ.",
-    "project": "affina",
+    "answer": "She connects the main user task with **roles, decisions, states and exceptions**. Affina P2 maps consultation and family-insurance purchase across self-service and assisted sales. MedHunt connects recruitment requests, candidate search, interviews, placement, warranty and fees.",
+    "answerVi": "Thuy nối tác vụ chính với **vai trò, quyết định, trạng thái và ngoại lệ**. Affina P2 vẽ luồng tư vấn và mua bảo hiểm gia đình qua hai hình thức tự phục vụ, có tư vấn hỗ trợ. MedHunt kết nối yêu cầu tuyển dụng, tìm ứng viên, phỏng vấn, nhận việc, bảo hành và phí.",
     "aliases": [
       "user journey",
       "journey mapping",
@@ -233,7 +231,7 @@
       "xay dung user flow"
     ],
     "projects": [
-      "affina",
+      "affinaPartner",
       "medhunt"
     ]
   },
@@ -242,9 +240,8 @@
     "group": "Design process",
     "question": "How does Thuy simplify complex products?",
     "questionVi": "Thuy đơn giản hóa sản phẩm phức tạp bằng cách nào?",
-    "answer": "She **breaks a large decision into smaller steps** and makes the next action clear. At Affina, survey, recommendations, comparison, declarations and payment become a guided sequence.",
-    "answerVi": "Thuy **chia quyết định lớn thành các bước nhỏ** và làm rõ hành động tiếp theo. Ở Affina, khảo sát, gợi ý, so sánh, khai báo và thanh toán được tổ chức thành một hành trình có hướng dẫn.",
-    "project": "affina",
+    "answer": "She **breaks a large decision into smaller steps** and keeps the next action clear. Affina P2 shows survey → recommendations → comparison, plus a family purchase journey that keeps multiple insured members visible.",
+    "answerVi": "Thuy **chia quyết định lớn thành các bước nhỏ** và làm rõ hành động tiếp theo. Affina P2 thể hiện khảo sát → gợi ý → so sánh, cùng luồng mua bảo hiểm gia đình giữ thông tin nhiều người được bảo hiểm dễ theo dõi.",
     "aliases": [
       "simplify complex",
       "complex ux",
@@ -253,7 +250,7 @@
       "luong phuc tap"
     ],
     "projects": [
-      "affina"
+      "affinaPartner"
     ]
   },
   {
@@ -340,9 +337,8 @@
     "group": "Design process",
     "question": "Has Thuy designed for both web and mobile?",
     "questionVi": "Thuy có thiết kế cả web và mobile không?",
-    "answer": "Yes, her portfolio includes **web and mobile design**. Zoan AI includes content-creation workflows across both platforms. Affina includes responsive purchase journeys and a shared UI foundation.",
-    "answerVi": "Có, portfolio có **thiết kế web và mobile**. Zoan AI gồm workflow tạo nội dung trên cả hai nền tảng. Affina có hành trình mua bảo hiểm responsive và nền tảng UI dùng chung.",
-    "project": "zoan",
+    "answer": "Yes, her portfolio includes **web and mobile design**. Zoan AI includes content-creation workflows across both platforms. Affina P1 applies the identity across app and website; P2 shows Affina Pro and self-service Web App purchase journeys.",
+    "answerVi": "Có, portfolio có **thiết kế web và mobile**. Zoan AI gồm workflow tạo nội dung trên cả hai nền tảng. Affina P1 đưa nhận diện vào app và website; P2 thể hiện luồng mua trên Affina Pro và Web App tự phục vụ.",
     "aliases": [
       "web and mobile",
       "responsive design",
@@ -352,7 +348,7 @@
     ],
     "projects": [
       "zoan",
-      "affina"
+      "affinaPartner"
     ]
   },
   {
@@ -360,9 +356,8 @@
     "group": "Design process",
     "question": "How does Thuy build a design system?",
     "questionVi": "Thuy xây dựng design system như thế nào?",
-    "answer": "She builds **reusable foundations, components and documented states**. Affina’s system connects an audit, primitives and semantic tokens with reusable web/mobile UI and governance. Zoan AI also includes shared tokens, components and layout standards for its creation workflows.",
-    "answerVi": "Thuy xây dựng **foundation, component và các trạng thái có tài liệu để dùng lại**. Hệ thống Affina kết nối audit, primitive và semantic token với UI web/mobile cùng quy tắc quản lý. Zoan AI cũng có token, component và quy chuẩn layout dùng chung cho workflow tạo nội dung.",
-    "project": "affina",
+    "answer": "She builds **reusable UI and documents changes with developers**. In Affina P1, she rebuilt the design system, agreed on shared naming in Figma and JSON exports, and documented updates so implementation stayed in sync. Zoan AI also shows shared tokens, components and layout standards.",
+    "answerVi": "Thuy xây dựng **UI dùng lại được và ghi rõ các thay đổi cùng developer**. Trong Affina P1, Thuy xây lại design system, thống nhất naming trong Figma và JSON export, rồi ghi lại cập nhật để triển khai đồng bộ. Zoan AI cũng có token, component và quy chuẩn layout dùng chung.",
     "aliases": [
       "design system",
       "component library",
@@ -380,14 +375,21 @@
     "group": "Affina",
     "question": "What did Thuy design at Affina?",
     "questionVi": "Thuy đã thiết kế gì ở Affina?",
-    "answer": "She designed a guided insurance journey from **a four-question survey** through recommendations, comparison, declarations and payment. Her scope also includes a reusable UI foundation and responsive delivery.",
-    "answerVi": "Thuy thiết kế hành trình mua bảo hiểm từ **khảo sát bốn câu hỏi** đến gợi ý, so sánh, khai báo và thanh toán. Phạm vi còn gồm nền tảng UI dùng lại được và triển khai responsive.",
-    "project": "affina",
+    "answer": "Thuy’s Affina work has **two parts**.\n\n**Brand Rebuild [P1]** covers the logo, brand guidelines, mascot concept and design system, developed with the founder and developers.\n\n**Product Design [P2]** covers AI-assisted insurance consultation, healthcare discovery and family insurance purchase across Affina Pro and the self-service Web App.",
+    "answerVi": "Phần việc Affina của Thuy gồm **hai phần**.\n\n**Brand Rebuild [P1]** gồm logo, brand guideline, concept mascot và design system, phối hợp cùng founder và developer.\n\n**Product Design [P2]** gồm tư vấn bảo hiểm có AI hỗ trợ, khám phá dịch vụ chăm sóc sức khỏe và mua bảo hiểm gia đình trên Affina Pro cùng Web App tự phục vụ.",
     "aliases": [
       "affina work",
       "affina project",
       "designed at affina",
-      "lam gi o affina"
+      "lam gi o affina",
+      "affina",
+      "what did you design at affina",
+      "affina p1 p2",
+      "hai phan affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -395,15 +397,21 @@
     "group": "Affina",
     "question": "Why does the Affina survey have four questions?",
     "questionVi": "Vì sao khảo sát Affina chỉ có bốn câu hỏi?",
-    "answer": "The survey asks only what shapes the match: **insurance type, insured person, monthly budget and preferred insurers**. It keeps the first decision focused before showing recommendations.",
-    "answerVi": "Khảo sát tập trung vào bốn yếu tố định hướng gợi ý: **loại bảo hiểm, người được bảo hiểm, ngân sách tháng và nhà bảo hiểm ưu tiên**. Cách này giữ bước đầu gọn trước khi hiển thị các gợi ý.",
-    "project": "affina",
+    "answer": "**P2 shows two versions of the consultation.** The app-screen exploration asks about insurance type, insured person, monthly budget and preferred insurers. The interactive consultation prototype groups the journey into three steps; the four app questions are not four separate popup steps.",
+    "answerVi": "**P2 thể hiện hai phiên bản tư vấn.** Bản khám phá màn hình app hỏi về loại bảo hiểm, người được bảo hiểm, ngân sách tháng và nhà bảo hiểm ưu tiên. Prototype tư vấn tương tác tổ chức thành ba bước; bốn câu hỏi của bản app không phải bốn bước riêng trong popup.",
     "aliases": [
       "four questions",
       "affina survey",
       "survey questions",
       "bon cau hoi",
-      "khao sat affina"
+      "khao sat affina",
+      "three steps",
+      "three step survey",
+      "ba buoc tu van"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -411,15 +419,18 @@
     "group": "Affina",
     "question": "How did Thuy design Affina's recommendations?",
     "questionVi": "Thuy thiết kế phần gợi ý bảo hiểm Affina ra sao?",
-    "answer": "The design brings three best-fit plans together, puts the best match first and shows **price and core benefits upfront**. Explanations of why a plan fits are available when needed.",
-    "answerVi": "Thiết kế đặt ba gói phù hợp cạnh nhau, ưu tiên gói phù hợp nhất và đưa **giá cùng quyền lợi chính lên trước**. Người dùng có thể xem thêm giải thích vì sao gói đó phù hợp.",
-    "project": "affina",
+    "answer": "In **Product Design [P2]**, the recommendations show plans with price and core benefits upfront. Thuy designed the consultation flow, screens and UI with Product, AI and IT; her scope is the recommendation experience, not the ranking model.",
+    "answerVi": "Trong **Product Design [P2]**, phần gợi ý đưa giá và quyền lợi chính của các gói lên trước. Thuy thiết kế flow tư vấn, màn hình và UI cùng Product, AI và IT; phần việc là trải nghiệm gợi ý, không phải mô hình xếp hạng.",
     "aliases": [
       "affina recommendations",
       "recommended plans",
       "three best fit",
       "goi y bao hiem",
       "ba goi bao hiem"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -429,13 +440,16 @@
     "questionVi": "Phần so sánh gói Affina hoạt động thế nào trên mobile?",
     "answer": "It keeps **three recommended plans** in a horizontal comparison, groups benefits into readable rows and keeps benefit labels beside the columns. Coverage and optional benefits have distinct states.",
     "answerVi": "**Ba gói gợi ý** được đặt trong bảng so sánh cuộn ngang, nhóm quyền lợi thành các hàng dễ đọc và giữ nhãn cạnh các cột. Quyền lợi được bao gồm và quyền lợi tùy chọn có trạng thái phân biệt.",
-    "project": "affina",
     "aliases": [
       "affina comparison",
       "compare insurance",
       "compare plans",
       "so sanh goi",
       "bang so sanh"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -443,15 +457,18 @@
     "group": "Affina",
     "question": "What happens after a customer selects Buy Now at Affina?",
     "questionVi": "Sau khi chọn Mua ngay ở Affina thì có những bước gì?",
-    "answer": "The flow covers health-declaration consent, health questions, **answer review, OTP verification** and buyer/payment details. The recording shown in the case ends at QR payment instructions.",
-    "answerVi": "Luồng gồm đồng ý khai báo sức khỏe, trả lời câu hỏi, **kiểm tra lại thông tin, xác minh OTP** và điền thông tin người mua/thanh toán. Bản ghi trong case kết thúc tại hướng dẫn thanh toán QR.",
-    "project": "affina",
+    "answer": "**Product Design [P2]** shows family-insurance purchase across sales-assisted Affina Pro and the self-service Web App. The screens cover family assessment, plan and benefit selection, buyer and insured-member details, and review. The current case does not present a complete recording through QR payment.",
+    "answerVi": "**Product Design [P2]** thể hiện luồng mua bảo hiểm gia đình trên Affina Pro có tư vấn hỗ trợ và Web App tự phục vụ. Các màn hình gồm đánh giá nhu cầu gia đình, chọn gói và quyền lợi, thông tin người mua/người được bảo hiểm và kiểm tra lại. Case hiện tại không có bản ghi đầy đủ đến bước thanh toán QR.",
     "aliases": [
       "affina checkout",
       "health declaration",
       "affina payment",
       "khai bao suc khoe",
       "thanh toan affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -461,13 +478,16 @@
     "questionVi": "Thuy có xây mô hình AI gợi ý bảo hiểm của Affina không?",
     "answer": "Her documented scope is the **experience around AI-assisted recommendations**: flows, information hierarchy, comparison and responsive UI. It does not include building the ranking model.",
     "answerVi": "Phạm vi được ghi nhận là **trải nghiệm quanh gợi ý có AI hỗ trợ**: flow, phân cấp thông tin, so sánh và UI responsive. Thuy không nhận là người xây mô hình xếp hạng gói.",
-    "project": "affina",
     "aliases": [
       "recommendation model",
       "ranking model",
       "affina ai model",
       "mo hinh ai affina",
       "thuat toan goi y"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -475,9 +495,8 @@
     "group": "Affina",
     "question": "What measurable results does the Affina case show?",
     "questionVi": "Case Affina có những số liệu kết quả nào?",
-    "answer": "It shows **an earlier live web funnel** with 1,567 users, 2,046 sessions, 29 leads and a 1.42% lead conversion rate over 30 days. These figures do not measure the newer screens or prove a redesign uplift.",
-    "answerVi": "Case có **funnel web cũ** trong 30 ngày: 1.567 người dùng, 2.046 phiên, 29 lead và tỷ lệ chuyển đổi lead 1,42%. Các số này không đo các màn hình mới và không chứng minh mức tăng nhờ redesign.",
-    "project": "affina",
+    "answer": "**P2’s earlier 30-day web funnel** shows 1,567 users, 2,046 sessions, 3,078 page views, 29 leads and 1.42% lead conversion. Of sessions reaching recommendations, 61.4% continued to Buy Now. These figures describe the earlier live flow, not an improvement measured on the newer screens.",
+    "answerVi": "**Funnel web cũ trong 30 ngày ở P2** có 1.567 người dùng, 2.046 phiên, 3.078 lượt xem trang, 29 lead và tỷ lệ chuyển đổi lead 1,42%. Trong các phiên đến phần gợi ý, 61,4% tiếp tục tới Mua ngay. Đây là số liệu luồng live trước đó, không phải mức cải thiện được đo trên các màn hình mới.",
     "aliases": [
       "affina metrics",
       "affina results",
@@ -485,6 +504,10 @@
       "funnel snapshot",
       "so lieu affina",
       "ket qua affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -492,15 +515,18 @@
     "group": "Affina",
     "question": "What does Affina's customer feedback reveal?",
     "questionVi": "Phản hồi khách hàng Affina cho thấy điều gì?",
-    "answer": "The case includes a post-claim survey with 11,479 rated responses, a 4.13/5 average and 75.9% satisfied scores. It provides context for the wider app experience, **separate from the purchase funnel**.",
-    "answerVi": "Case có khảo sát sau bồi thường với 11.479 lượt đánh giá, điểm trung bình 4,13/5 và 75,9% hài lòng. Đây là bối cảnh cho trải nghiệm ứng dụng rộng hơn, **tách biệt với funnel mua bảo hiểm**.",
-    "project": "affina",
+    "answer": "The current **P2 customer-experience context** shows 11,897 rated responses, a 4.13/5 average and 9.6% rated 1–2 stars, from Oct 2024 to 27 Nov 2026. Feedback is collected after claim submission and describes the wider app experience; it is not a measured outcome of the consultation design.",
+    "answerVi": "**Bối cảnh trải nghiệm khách hàng trong P2** hiện có 11.897 lượt đánh giá, trung bình 4,13/5 và 9,6% chấm 1–2 sao, từ tháng 10/2024 đến 27/11/2026. Phản hồi được thu sau khi gửi yêu cầu bồi thường và phản ánh trải nghiệm ứng dụng nói chung, không phải kết quả đo riêng của thiết kế tư vấn.",
     "aliases": [
       "customer feedback",
       "post claim survey",
       "affina satisfaction",
       "phan hoi khach hang",
       "hai long affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -508,15 +534,18 @@
     "group": "Affina",
     "question": "What is the Affina customer and partner journey project?",
     "questionVi": "Dự án hành trình khách hàng và đối tác Affina là gì?",
-    "answer": "It covers a family-insurance purchase model across self-service web and sales-assisted Affina Pro, including **multiple insured people, product rules, states and handoff details**.",
-    "answerVi": "Dự án xây dựng luồng mua bảo hiểm gia đình trên web tự phục vụ và Affina Pro có tư vấn hỗ trợ, gồm **nhiều người được bảo hiểm, quy tắc sản phẩm, trạng thái và chi tiết handoff**.",
-    "project": "affinaPartner",
+    "answer": "Family insurance purchase is **one of three areas in Product Design [P2]**, alongside AI consultation and healthcare discovery. It connects sales-assisted Affina Pro with the self-service Web App, keeping multiple insured members and policy details visible through setup and review.",
+    "answerVi": "Mua bảo hiểm gia đình là **một trong ba phần của Product Design [P2]**, cùng tư vấn AI và khám phá dịch vụ chăm sóc sức khỏe. Luồng kết nối Affina Pro có tư vấn hỗ trợ với Web App tự phục vụ, thể hiện nhiều người được bảo hiểm và thông tin hợp đồng trong quá trình thiết lập, kiểm tra.",
     "aliases": [
       "affina pro",
       "affina partner",
       "family insurance",
       "doi tac affina",
       "bao hiem gia dinh"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -524,15 +553,18 @@
     "group": "Affina",
     "question": "Who did Thuy collaborate with on Affina's partner flows?",
     "questionVi": "Thuy phối hợp với ai trong luồng đối tác Affina?",
-    "answer": "She worked with **BA, business owners, product and developers** to clarify insurance rules, map happy paths and edge cases, and document responsive states for delivery.",
-    "answerVi": "Thuy làm việc với **BA, business owner, product và developer** để làm rõ quy tắc bảo hiểm, vẽ happy path cùng ngoại lệ và tài liệu hóa các trạng thái responsive để triển khai.",
-    "project": "affinaPartner",
+    "answer": "In **P1**, Thuy worked directly with the founder on brand direction and with developers on shared Figma/JSON naming and documented system updates.\n\nIn **P2**, she worked with Product, AI and IT to map the consultation flow, design screens and refine the UI in code.",
+    "answerVi": "Ở **P1**, Thuy làm việc trực tiếp với founder về định hướng thương hiệu và cùng developer thống nhất naming Figma/JSON, ghi lại các cập nhật hệ thống.\n\nỞ **P2**, Thuy phối hợp với Product, AI và IT để vẽ flow tư vấn, thiết kế màn hình và tinh chỉnh UI bằng code.",
     "aliases": [
       "affina stakeholders",
       "affina collaboration",
       "affina team",
       "team affina",
       "phoi hop affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
     ]
   },
   {
@@ -662,15 +694,17 @@
     "group": "Other projects",
     "question": "What did Thuy design for 4Oranges?",
     "questionVi": "Thuy thiết kế gì cho 4Oranges?",
-    "answer": "She designed a mobile rewards experience built around **scanning QR codes**, supported by a UI kit to keep the app consistent.",
-    "answerVi": "Thuy thiết kế trải nghiệm tích điểm/đổi thưởng trên mobile xoay quanh **thao tác quét QR**, cùng UI kit để giữ giao diện ứng dụng nhất quán.",
-    "project": "fourOranges",
+    "answer": "She designed a **QR-based mobile rewards journey** for 4Oranges: login and dashboard, code scanning and validation, reward confirmation, and payout setup. A reusable UI kit supports consistent screens and states.",
+    "answerVi": "Thuy thiết kế **luồng nhận thưởng trên mobile qua QR** cho 4Oranges: đăng nhập và dashboard, quét/kiểm tra mã, xác nhận thưởng và thiết lập nhận tiền. UI kit dùng lại giúp các màn hình và trạng thái nhất quán.",
     "aliases": [
       "4oranges",
       "4 oranges",
       "qr rewards",
       "loyalty app",
       "quet qr doi thuong"
+    ],
+    "projects": [
+      "fourOranges"
     ]
   },
   {
@@ -700,6 +734,9 @@
       "shared budget",
       "social budget",
       "ngan sach chung"
+    ],
+    "projects": [
+      "pizzy"
     ]
   },
   {
@@ -714,6 +751,9 @@
       "landing page challenge",
       "six week challenge",
       "thu thach landing page"
+    ],
+    "projects": [
+      "mingg"
     ]
   },
   {
@@ -730,6 +770,9 @@
       "trum chinese",
       "ung dung giao duc",
       "app hoc ngon ngu"
+    ],
+    "projects": [
+      "edtech"
     ]
   },
   {
@@ -745,6 +788,9 @@
       "round up savings",
       "take home assignment",
       "tiet kiem lam tron"
+    ],
+    "projects": [
+      "cake"
     ]
   },
   {
@@ -760,6 +806,9 @@
       "ai video experiment",
       "video ai",
       "phim dpox"
+    ],
+    "projects": [
+      "dpox"
     ]
   },
   {
@@ -835,8 +884,8 @@
     "group": "Career and freelance",
     "question": "How soon can Thuy start and how long will a project take?",
     "questionVi": "Khi nào Thuy có thể bắt đầu và dự án mất bao lâu?",
-    "answer": "The draft packages estimate **4–15 business days depending on scope**, starting after the brief and assets are ready. Availability and the final schedule are confirmed directly before work begins.",
-    "answerVi": "Các gói nháp dự kiến **4–15 ngày làm việc tùy phạm vi**, tính từ khi có đủ brief và tài nguyên. Lịch trống và thời gian chính thức sẽ được xác nhận trực tiếp trước khi bắt đầu.",
+    "answer": "The published packages estimate **4–15 business days depending on scope**, starting after the brief and assets are ready. Availability and the final schedule are confirmed directly before work begins.",
+    "answerVi": "Các gói hiện tại dự kiến **4–15 ngày làm việc tùy phạm vi**, tính từ khi có đủ brief và tài nguyên. Lịch trống và thời gian chính thức được xác nhận trực tiếp trước khi bắt đầu.",
     "aliases": [
       "start date",
       "turnaround time",
@@ -845,6 +894,101 @@
       "bao gio bat dau",
       "mat bao lau",
       "tien do du an"
+    ]
+  },
+  {
+    "id": "affina-brand",
+    "group": "Affina",
+    "question": "What is Affina Brand Rebuild P1?",
+    "questionVi": "Affina Brand Rebuild P1 gồm những gì?",
+    "answer": "**Brand Rebuild [P1]** covers Affina’s logo, brand guidelines, mascot concept and design system. Thuy worked directly with the founder on direction and with developers on Figma/JSON naming and system updates. **Product Design [P2]** shows the related insurance and healthcare flows.",
+    "answerVi": "**Brand Rebuild [P1]** gồm logo, brand guideline, concept mascot và design system của Affina. Thuy làm việc trực tiếp với founder về định hướng và cùng developer thống nhất naming Figma/JSON, cập nhật hệ thống. **Product Design [P2]** thể hiện các luồng bảo hiểm và chăm sóc sức khỏe liên quan.",
+    "aliases": [
+      "affina p1",
+      "affina brand",
+      "affina branding",
+      "affina logo",
+      "brand rebuild",
+      "thuong hieu affina",
+      "nhan dien affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
+    ]
+  },
+  {
+    "id": "affina-product",
+    "group": "Affina",
+    "question": "What is Affina Product Design P2?",
+    "questionVi": "Affina Product Design P2 gồm những gì?",
+    "answer": "**Product Design [P2]** has three areas: AI-assisted insurance consultation, healthcare discovery and family-insurance purchase across Affina Pro and the self-service Web App. **Brand Rebuild [P1]** covers the identity and design system that connect the app and website.",
+    "answerVi": "**Product Design [P2]** có ba phần: tư vấn bảo hiểm có AI hỗ trợ, khám phá dịch vụ chăm sóc sức khỏe và mua bảo hiểm gia đình qua Affina Pro cùng Web App tự phục vụ. **Brand Rebuild [P1]** gồm nhận diện và design system kết nối app với website.",
+    "aliases": [
+      "affina p2",
+      "affina product design",
+      "affina healthcare",
+      "healthcare discovery",
+      "cham soc suc khoe affina"
+    ],
+    "projects": [
+      "affina",
+      "affinaPartner"
+    ]
+  },
+  {
+    "id": "graphics",
+    "group": "Other projects",
+    "question": "What marketing graphics has Thuy designed?",
+    "questionVi": "Thuy đã thiết kế những ấn phẩm marketing nào?",
+    "answer": "Her **Marketing Graphics** case covers social and promotional visuals for TikTok Shop campaigns, plus product-highlight and seasonal banners for language-learning apps.",
+    "answerVi": "Case **Marketing Graphics** gồm hình ảnh social, quảng bá cho chiến dịch TikTok Shop, cùng banner giới thiệu sản phẩm và theo mùa cho ứng dụng học ngôn ngữ.",
+    "aliases": [
+      "marketing graphics",
+      "campaign graphics",
+      "tiktok shop",
+      "an pham marketing",
+      "banner quang cao"
+    ],
+    "projects": [
+      "graphics"
+    ]
+  },
+  {
+    "id": "zanzan",
+    "group": "Other projects",
+    "question": "What is ZanZan?",
+    "questionVi": "ZanZan là dự án gì?",
+    "answer": "**ZanZan** is a Team 14 project at Lollypop Designathon 2024, centered on traditional folk games. The case presents the team’s concept, identity and UI prototype.",
+    "answerVi": "**ZanZan** là dự án của Team 14 tại Lollypop Designathon 2024, xoay quanh trò chơi dân gian. Case thể hiện concept, nhận diện và prototype UI của nhóm.",
+    "aliases": [
+      "zanzan",
+      "zan zan",
+      "lollypop designathon",
+      "tro choi dan gian"
+    ],
+    "projects": [
+      "zanzan"
+    ]
+  },
+  {
+    "id": "ai-work",
+    "group": "Other projects",
+    "question": "Show me your AI work",
+    "questionVi": "Cho xem các dự án AI của Thuy",
+    "answer": "**Zoan AI** shows content-creation workflows across web and mobile. **Affina Product Design [P2]** covers AI-assisted insurance consultation, alongside healthcare discovery and family purchase; **P1** covers the identity and design system. The **DpoX** experiment shows first-frame and AI video generation, with post-production handled by a motion designer.",
+    "answerVi": "**Zoan AI** thể hiện workflow tạo nội dung trên web và mobile. **Affina Product Design [P2]** gồm tư vấn bảo hiểm có AI hỗ trợ, khám phá dịch vụ sức khỏe và mua bảo hiểm gia đình; **P1** gồm nhận diện và design system. Thử nghiệm **DpoX** thể hiện tạo first frame và video AI, với hậu kỳ do một motion designer thực hiện.",
+    "aliases": [
+      "show me your ai work",
+      "ai projects",
+      "ai portfolio",
+      "du an ai",
+      "san pham ai"
+    ],
+    "projects": [
+      "zoan",
+      "affina",
+      "affinaPartner"
     ]
   }
 ]

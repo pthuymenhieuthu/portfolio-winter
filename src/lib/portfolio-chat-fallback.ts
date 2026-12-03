@@ -1,16 +1,31 @@
 import { portfolioProjects, type PortfolioProjectId } from "@/lib/portfolio-chat-knowledge";
-import { findPortfolioFaq, isVietnameseQuestion, portfolioFaq } from "@/lib/portfolio-chat-faq";
+import { findPortfolioFaq, isVietnameseQuestion, normalizePortfolioQuestion, portfolioFaq } from "@/lib/portfolio-chat-faq";
 
 export type PortfolioProjectLink = { title: string; href: string; image: string; tag: string };
 export type PortfolioReply = { projects?: PortfolioProjectLink[]; text: string; title?: string; href?: string; image?: string; tag?: string; showPricing?: boolean };
 
+export function projectLinksAreRelevant(question: string) {
+  return /\b(affina|zoan|medhunt|mcdonald\w*|kiosk|4oranges|4 oranges|trueprofit|pizzy|mingg|chande|edtech|trum chinese|cake\w*|dpox|zanzan|zan zan|graphics|example\w*|show me|see your|view|vi du|xem)\b/.test(normalizePortfolioQuestion(question));
+}
+
+export function replyForQuestion(question: string, reply: PortfolioReply): PortfolioReply {
+  if (projectLinksAreRelevant(question)) return reply;
+  const { text, showPricing } = reply;
+  return showPricing ? { text, showPricing } : { text };
+}
+
 function withProject(text: string, id: PortfolioProjectId): PortfolioReply {
-  const { title, href, image, tag } = portfolioProjects[id];
-  return { text, title, href, image, tag, projects: [{ title, href, image, tag }] };
+  return withProjects(text, [id]);
 }
 
 export function withProjects(text: string, ids: PortfolioProjectId[]): PortfolioReply {
-  const projects = [...new Set(ids)].slice(0, 3).map((id) => {
+  // Affina's identity and product work are two parts of the same case.
+  const uniqueIds = [...new Set(ids)];
+  const hasAffina = uniqueIds.some((id) => id === "affina" || id === "affinaPartner");
+  const otherIds = uniqueIds.filter((id) => id !== "affina" && id !== "affinaPartner").slice(0, hasAffina ? 1 : 3);
+  const expanded = uniqueIds.flatMap((id): PortfolioProjectId[] =>
+    id === "affina" || id === "affinaPartner" ? ["affina", "affinaPartner"] : otherIds.includes(id) ? [id] : []);
+  const projects = [...new Set(expanded)].slice(0, 3).map((id) => {
     const { title, href, image, tag } = portfolioProjects[id];
     return { title, href, image, tag };
   });
@@ -41,7 +56,7 @@ const answers: Answer[] = [
     title: portfolioProjects.affina.title, href: portfolioProjects.affina.href,
     image: portfolioProjects.affina.image, tag: portfolioProjects.affina.tag,
   } },
-  { pattern: /affina.*(partner|pro|family|customer)|partner.*affina|assisted sales/, faqId: "affina-partner", reply: withProject(
+  { pattern: /affina.*\b(partner|pro|family|customer)\b|partner.*affina|assisted sales/, faqId: "affina-partner", reply: withProject(
     "For Affina’s customer and partner journeys, Thuy designed a family-insurance purchase model spanning self-service web and sales-assisted Affina Pro. She mapped rules, states and edge cases with business and engineering partners.", "affinaPartner",
   ) },
   { pattern: /affina|insurance|coverage|insured/, faqId: "affina-overview", reply: withProject(
@@ -62,8 +77,8 @@ const answers: Answer[] = [
   { pattern: /trueprofit|shopify|firegroup/, faqId: "trueprofit", reply: withProject(
     "At FireGroup, Thuy contributed to TrueProfit, a Shopify financial dashboard app, through landing-page improvements and onboarding illustrations. It was a product design internship, not ownership of the entire product.", "trueProfit",
   ) },
-  { pattern: /\bai\b|artificial intelligence|ai experiment|dpox/, reply: withProject(
-    "Zoan AI is Thuy’s main AI product case: she designed clearer creation workflows across web and mobile. Her DpoX experiment also explores generating and assembling AI video footage, with post-production by a motion designer.", "zoan",
+  { pattern: /\bai\b|artificial intelligence|ai experiment|dpox/, reply: withProjects(
+    "**Zoan AI** shows content-creation workflows across web and mobile. **Affina Product Design [P2]** covers the experience around AI-assisted insurance consultation. The **DpoX** experiment shows AI video generation, with post-production handled by a motion designer.", ["zoan", "dpox"],
   ) },
   { pattern: /developer|engineer|handoff|cross.functional|collaborat|work with dev/, faqId: "handoff", reply: withProject(
     "Thuy works with developers early to clarify flows, edge cases and reusable UI states. MedHunt shows her interactive handoff approach with BA, operations and engineering.", "medhunt",
@@ -84,7 +99,7 @@ const answers: Answer[] = [
     text: "Her portfolio shows Figma, design systems, responsive UI, prototyping, motion and implementation-aware design. Individual case studies show how she used those skills in context.",
   } },
   { pattern: /role|responsibilit|own|contribut/, reply: withProject(
-    "Thuy’s role differs by project. At Affina she designed purchase journeys and UI patterns; at TrueProfit she contributed during a product design internship. Each case study clarifies its scope.", "affina",
+    "Thuy’s role differs by project. Affina P1 covers identity and the design system; P2 covers insurance and healthcare product flows. At TrueProfit she contributed during a product design internship.", "affina",
   ) },
   { pattern: /constraint|trade.off|edge case|business rule|complex|biggest challenge/, faqId: "business", reply: withProject(
     "Thuy maps business rules and edge cases before settling on a flow. The Affina customer and partner case shows how she translated insurance rules into responsive states and handoff details.", "affinaPartner",
@@ -97,7 +112,7 @@ const answers: Answer[] = [
   } },
 ];
 
-export function fallbackFor(question: string): PortfolioReply {
+function preparedReplyFor(question: string): PortfolioReply {
   const faq = findPortfolioFaq(question);
   if (faq && ["freelance-services", "freelance-pricing"].includes(faq.id)) {
     return { text: isVietnameseQuestion(question) ? faq.answerVi : faq.answer, showPricing: true };
@@ -110,7 +125,7 @@ export function fallbackFor(question: string): PortfolioReply {
   const match = answers.find(({ pattern }) => pattern.test(query));
   // Broad topic matches reuse the same bilingual, project-backed FAQ content.
   const topic = match?.faqId ? portfolioFaq.find((faq) => faq.id === match.faqId) : undefined;
-  if (topic) return fallbackFor(isVietnameseQuestion(question) ? topic.questionVi : topic.question);
+  if (topic) return preparedReplyFor(isVietnameseQuestion(question) ? topic.questionVi : topic.question);
   const matched = match?.reply;
   if (matched) {
     const text = matched.text.replace(/Affina(?: Pro)?|Zoan AI|MedHunt|4Oranges|TrueProfit|Figma|two years of design experience|business rules and edge cases|prototypes and motion details|interactive HTML/g, (phrase) => `**${phrase}**`);
@@ -121,4 +136,8 @@ export function fallbackFor(question: string): PortfolioReply {
       ? "Portfolio hiện chưa có thông tin xác nhận cho câu hỏi này. Bạn có thể hỏi về dự án, quy trình thiết kế hoặc dịch vụ freelance; với yêu cầu cụ thể, hãy liên hệ Thuy qua phuongthuy101222@gmail.com."
       : "That detail is not documented in Thuy's portfolio yet. Ask about a project, design process or freelance services, or contact her at phuongthuy101222@gmail.com for specifics.",
   };
+}
+
+export function fallbackFor(question: string): PortfolioReply {
+  return replyForQuestion(question, preparedReplyFor(question));
 }

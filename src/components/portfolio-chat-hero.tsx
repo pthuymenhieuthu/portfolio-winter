@@ -10,6 +10,7 @@ import { PortfolioBubbleScrollbar } from "@/components/portfolio-bubble-scrollba
 import { ArrowDown, ArrowUp, ArrowUpRight, Code2, RotateCcw, Route, ShieldCheck, Sparkles } from "lucide-react";
 import { FluidTyping, type FluidTypingHandle } from "@/components/reactdrops/fluid-typing";
 import { fallbackFor, type PortfolioReply } from "@/lib/portfolio-chat-fallback";
+import { PORTFOLIO_CONTENT_VERSION } from "@/lib/portfolio-chat-knowledge";
 import { portfolioAnswerParagraphs } from "@/lib/portfolio-answer-format";
 import { setScrollPosition } from "@/hooks/useLenis";
 import { usePageTransitionActive } from "@/lib/page-transition";
@@ -60,11 +61,11 @@ export function PortfolioChatHero({ preview = false }: { preview?: boolean }) {
     try {
       const saved = sessionStorage.getItem(CHAT_STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as { turns?: Turn[]; draft?: string };
+        const parsed = JSON.parse(saved) as { turns?: Turn[]; draft?: string; contentVersion?: string };
         if (Array.isArray(parsed.turns)) {
           setTurns(parsed.turns.filter((turn) => typeof turn.question === "string" && turn.reply).slice(-12).map((turn) => {
             const preparedReply = fallbackFor(turn.question);
-            return turn.error || preparedReply.showPricing ? { ...turn, reply: preparedReply } : turn;
+            return turn.error || preparedReply.showPricing || parsed.contentVersion !== PORTFOLIO_CONTENT_VERSION ? { ...turn, reply: preparedReply } : turn;
           }));
         }
         if (typeof parsed.draft === "string") setDraft(parsed.draft.slice(0, 180));
@@ -75,7 +76,7 @@ export function PortfolioChatHero({ preview = false }: { preview?: boolean }) {
 
   useEffect(() => {
     if (!restored) return;
-    try { sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify({ turns: turns.slice(-12), draft })); }
+    try { sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify({ turns: turns.slice(-12), draft, contentVersion: PORTFOLIO_CONTENT_VERSION })); }
     catch { /* Private browsing can block session storage. */ }
   }, [turns, draft, restored]);
 
