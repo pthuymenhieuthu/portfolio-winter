@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { affinaPreviewEnglish, translateAffinaCatalogue } from "@/lib/affina-preview-english";
+import { affinaPreviewLayout } from "@/lib/affina-preview-layout";
 
 const origin = "https://www.affina.com.vn/ai/";
 const mount = "/api/affina-preview/";
@@ -52,6 +53,7 @@ async function preview(request: NextRequest, { params }: RouteContext) {
         try { body = JSON.stringify(translateAffinaCatalogue(JSON.parse(body))); } catch { /* Preserve non-JSON upstream errors. */ }
       } else if (type.includes("text/html")) {
         body = affinaPreviewEnglish(body);
+        body = body.replace(/<\/head>/i, `${affinaPreviewLayout}</head>`);
         body = body.replace(/<\/head>/i, '<style>.affina-chatbot-floating,.js-affina-chatbot-floating,.affina-chatbot-popup,.js-affina-chatbot-popup{display:none!important}.quizp-page-next-btn{width:min(320px,100%)!important;max-width:320px!important;margin-inline:auto!important}</style></head>');
       }
       if (type.includes("text/html")) body = body.replace(/<title>[^<]*<\/title>/i, "<title>Affina AI — Insurance consultation</title>");

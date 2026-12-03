@@ -2,6 +2,7 @@
 
 import { ExternalLink, Play } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ProjectMockupBackground } from "@/components/affina-mockup-hero";
@@ -25,6 +26,7 @@ type ProjectCaseStudyHeroProps = {
   outcome: string;
   colors: string[];
   links?: readonly ProjectHeroLink[];
+  previousPart?: Pick<ProjectHeroLink, "href" | "label">;
   delay?: number;
   summary?: React.ReactNode;
   summaryLines?: readonly [string, string, string];
@@ -65,6 +67,7 @@ export function ProjectCaseStudyHero({
   desktopTitleSize = 52,
   glassTone = "silver",
   links = [],
+  previousPart,
   alignHeroContent = false,
   metadataWidth = "standard",
 }: ProjectCaseStudyHeroProps) {
@@ -119,6 +122,9 @@ export function ProjectCaseStudyHero({
       )}
       <div className={cn("relative z-10 mx-auto grid w-full grid-cols-1 items-end gap-8 px-5 sm:px-8", hasBackground ? (isLight ? "pb-32 pt-24 lg:px-12 lg:pb-32" : "pb-28 pt-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-12 lg:pb-12") : "max-w-[1040px] pb-10 pt-24 sm:pb-12 sm:pt-28", alignHeroContent && "project-hero-content--aligned")}>
         <div className="min-w-0">
+        {previousPart && <Link href={previousPart.href} className={cn("mb-4 inline-block text-sm underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4", isLight ? "text-[#334155] hover:text-[#111827]" : "text-current")}>
+          ← {previousPart.label}
+        </Link>}
         <h1 ref={heading} aria-label={title} style={{ fontSize: titleSize }} className={cn("max-w-[1050px] font-[var(--font-heading)] text-[36px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[52px]", hasBackground && (isLight ? "text-[#111827]" : "text-white"))}>
           {titleLines.map((line) => <span key={line} className="block w-max whitespace-nowrap">{line}</span>)}
         </h1>

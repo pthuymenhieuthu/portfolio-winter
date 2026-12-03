@@ -1,7 +1,7 @@
 "use client";
 
 import { Star } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
@@ -55,11 +55,13 @@ export function AffinaPlayground({onOpen}:{onOpen:()=>void}) {
 export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolean } = {}) {
   const consultationGrid = useRef<HTMLDivElement>(null);
   const [consultationStep, setConsultationStep] = useState(0);
+  const [consultationPaused, setConsultationPaused] = useState(false);
+  const consultationId = useId();
   const [consultationDevice, setConsultationDevice] = useState<{width:number;height:number}>();
   const [activePrototype, setActivePrototype] = useState<"ai"|"healthcare"|"pro"|"web"|null>(null);
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   useLayoutEffect(() => {
-    const phone = consultationGrid.current?.querySelector("figure[data-active='true'] > div:nth-of-type(2)");
+    const phone = consultationGrid.current?.querySelector("figure[data-active='true'] [data-consultation-phone]");
     if (!phone) return;
     const resize = () => { const {width,height}=phone.getBoundingClientRect(); setConsultationDevice({width,height}); };
     resize();
@@ -77,8 +79,8 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
     const updateAutoplay = () => {
       if (timer) clearInterval(timer);
       timer = undefined;
-      if (visible && mobile.matches && !reducedMotion.matches && !document.hidden) {
-        timer = setInterval(() => setConsultationStep(step => (step + 1) % consultation.length), 1000);
+      if (visible && !consultationPaused && !reducedMotion.matches && !document.hidden) {
+        timer = setInterval(() => setConsultationStep(step => (step + 1) % consultation.length), mobile.matches ? 1000 : 3000);
       }
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -96,10 +98,10 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
       reducedMotion.removeEventListener("change", updateAutoplay);
       document.removeEventListener("visibilitychange", updateAutoplay);
     };
-  }, []);
+  }, [consultationPaused]);
   const Container = embedded ? "div" : "main";
   return <Container className={styles.page}>
-    {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} backgroundSrc="/assets/affina-partner-flow/partner-thumbnail.png" appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]} alignHeroContent metadataWidth="wide"/>}
+    {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} backgroundSrc="/assets/affina-partner-flow/partner-thumbnail.png" appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." previousPart={{href:"/blog/affina",label:"Brand Rebuild [P1]"}} links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]} alignHeroContent metadataWidth="wide"/>}
     <div className={styles.body}>
       <div className={styles.stack}>
         <section className={styles.context} aria-labelledby="affina-context-title"><span className="project-section-marker">Context</span><h2 className={styles.heading} id="affina-context-title">Customer experience context</h2><dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl><p className={styles.source}>{affinaCaseContext.experience.source} · {affinaCaseContext.experience.period}<br/>{affinaCaseContext.experience.collection}. App-wide feedback; these figures do not measure the consultation screens below.</p></section>
@@ -112,13 +114,25 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <div className={styles.copy}><span className="project-section-marker">01 · AI consultation</span><h2 id="affina-ai-title">AI-assisted insurance consultation</h2><p>I mapped the consultation flow with Product, AI and IT, designed the screens, and refined the UI in code.</p></div>
           </div>
           <div className={styles.screenGrid} ref={consultationGrid} aria-label="Consultation flow">
-            <div className={styles.consultationSteps} role="group" aria-label="Consultation flow steps">
-              {consultation.map((step, index) => <button type="button" key={step.image} aria-pressed={consultationStep === index} onClick={() => setConsultationStep(index)}>{step.title}</button>)}
+            <div className={styles.consultationSteps} role="tablist" aria-label="Consultation flow steps">
+              {consultation.map((step, index) => <button type="button" role="tab" key={step.image}
+                id={`${consultationId}-tab-${index}`} aria-controls={`${consultationId}-panel-${index}`}
+                aria-selected={consultationStep === index} tabIndex={consultationStep === index ? 0 : -1}
+                onClick={() => { setConsultationStep(index); setConsultationPaused(true); }}
+                onKeyDown={event => {
+                  const next = event.key === "ArrowRight" ? (index + 1) % consultation.length
+                    : event.key === "ArrowLeft" ? (index + consultation.length - 1) % consultation.length
+                    : event.key === "Home" ? 0 : event.key === "End" ? consultation.length - 1 : null;
+                  if (next === null) return;
+                  event.preventDefault();
+                  const tab = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button")[next];
+                  tab?.focus(); tab?.click();
+                }}>{step.title}</button>)}
             </div>
-            {consultation.map((step, index)=><figure key={step.image} data-active={consultationStep === index}>
-            <div className={styles.flowStep}><h3>{step.title}</h3></div>
+            {consultation.map((step, index)=><figure key={step.image} data-active={consultationStep === index} hidden={consultationStep !== index}
+              role="tabpanel" id={`${consultationId}-panel-${index}`} aria-labelledby={`${consultationId}-tab-${index}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <SilverPhone src={`/assets/affina/ai-journey/${step.image}.webp`} alt={`Affina ${step.title.toLowerCase()} screen`}/><figcaption>{step.caption}</figcaption>
+            <div className={styles.consultationPhone} data-consultation-phone><SilverPhone src={`/assets/affina/ai-journey/${step.image}.webp`} alt={`Affina ${step.title.toLowerCase()} screen`}/></div><figcaption>{step.caption}</figcaption>
           </figure>)}</div>
           <AffinaPlayground onOpen={() => setActivePrototype("ai")}/>
         </section>

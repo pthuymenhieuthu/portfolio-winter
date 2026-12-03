@@ -10,6 +10,8 @@ import styles from "./affina-showcase.module.css";
 import { AffinaTokenComparison } from "./affina-token-comparison";
 import { AffinaBrandApplication } from "./affina-brand-application";
 import Link from "next/link";
+import Image from "next/image";
+import { BeforeAfterSlider } from "@/components/motion/before-after-slider";
 
 export function AffinaBrandCaseStudy() {
   return <main className={styles.page}>
@@ -21,22 +23,20 @@ export function AffinaBrandCaseStudy() {
         </section>
         <section aria-labelledby="affina-identity-title">
           <div className={styles.row}><div className={styles.copy}><span className="project-section-marker">02 · Identity</span><h2 id="affina-identity-title">Rebuilding the Affina identity</h2></div><div className={styles.copy}><p>Protection was already part of Affina’s identity. I carried that idea into the redesign through three leaf-like shapes that form an ‘A’ and suggest a shield. The three shapes represent insurance, healthcare, and finance.</p></div></div>
-          <div className={styles.logoPair}>
-            <figure className={styles.logoFrame}>
-              <div className={styles.logoAsset}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/affina/brand-rebuild/previous-identity-full.svg" alt="Previous Affina logo with its original Vietnamese tagline from the 2024 brand guidelines"/>
-              </div>
-              <figcaption>Previous identity</figcaption>
-            </figure>
-            <figure className={styles.logoFrame}>
-              <div className={styles.logoAsset}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/affina/brand-rebuild/affina-horizontal.svg" alt="New Affina horizontal logo"/>
-              </div>
-              <figcaption>New identity</figcaption>
-            </figure>
-          </div>
+          <BeforeAfterSlider className={styles.logoComparison}
+            labels={{label:"Compare Affina previous and new identities",before:"Previous identity",after:"New identity",valueText:"{value}% previous identity"}}
+            before={<div className={styles.logoComparisonLayer}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/affina/brand-rebuild/previous-identity-full.svg" alt="Previous Affina logo with its original Vietnamese tagline from the 2024 brand guidelines" draggable={false}/>
+            </div>}
+            after={<div className={styles.logoComparisonLayer}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/affina/brand-rebuild/affina-horizontal.svg" alt="New Affina horizontal logo" draggable={false}/>
+            </div>}
+          />
+          <figure className={styles.brandOverview}>
+            <Image src="/assets/affina/brand-rebuild/brand-overview.png" alt="Affina brand colors, logo keychain, mascot and insurance campaign artwork" width={3753} height={2108} unoptimized />
+          </figure>
         </section>
         <section id="affina-design-system" aria-labelledby="affina-design-system-title">
           <div className={styles.sectionIntro}><span className="project-section-marker">03 · Design system</span><h2 className={styles.heading} id="affina-design-system-title">Rebuilding the design system</h2><p>I worked closely with developers to rebuild Affina’s design system. We agreed on a naming convention in Figma and used it in the JSON exports I shared with the team. Whenever I updated the system, I documented what changed and let developers know so they could keep the implementation in sync.</p></div>
