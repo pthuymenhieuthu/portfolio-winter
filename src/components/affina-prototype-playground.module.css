@@ -1,8 +1,8 @@
-.section { position:relative; display:flex; flex-direction:column; align-items:center; box-sizing:border-box; width:100%; max-width:920px; height:690px; margin:48px auto 0; padding:40px; border-radius:32px; background:linear-gradient(rgba(233,237,245,.78),rgba(233,237,245,.78)),url('/assets/affina/affina-prototype-blur-background.png') center / cover; }
-.title { flex:none; margin:0 0 24px; color:#192022; font:400 clamp(25px,3vw,36px)/1.2 var(--font-heading),sans-serif; text-align:center; letter-spacing:-.02em; }
-.stage { display:grid; flex:1; place-items:center; min-width:0; min-height:0; width:100%; }
+.section { position:relative; display:flex; flex-direction:column; align-items:center; box-sizing:border-box; width:100%; max-width:920px; height:auto; margin:48px auto 0; padding:32px; border-radius:32px; background:linear-gradient(180deg,rgba(247,247,248,.38) 0%,rgba(247,247,248,.24) 24%,rgba(247,247,248,.12) 58%,rgba(247,247,248,.12) 100%),url('/assets/affina/affina-prototype-blur-background.png') center / cover; }
+.title { flex:none; margin:0 0 20px; color:#192022; font:400 clamp(25px,3vw,36px)/1.2 var(--font-heading),sans-serif; text-align:center; letter-spacing:-.02em; }
+.stage { display:grid; flex:none; place-items:center; min-width:0; min-height:0; width:100%; }
 .stage > div { position:static; overflow:visible; }
-.section .stage > div > :is(button,a) { border-radius:32px; }
+.section .stage > div > :is(button,a) { border-radius:32px; place-items:center; background:rgb(238 247 255 / 28%); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); }
 .section:hover .stage > div > :is(button,a) { opacity:1; }
 /* Pointer artwork adapted from ReactDrops Showcase Pointer (Component License 1.0).
    Source and full notice: medhunt-playground-pointer.LICENSE.txt. */
@@ -17,4 +17,4 @@
 .pointer[data-flip="true"] .pointerLabel { left:auto; right:12px; }
 @media (hover:hover) and (pointer:fine) { .section:has(.pointer[data-visible]),.section:has(.pointer[data-visible]) * { cursor:none!important; } .pointer { display:block; } }
 @media (prefers-reduced-motion:reduce) { .pointerBody,.pointerArrow { transition:none; } }
-@media (max-width:767px) { .section { height:min(560px,calc(100dvh - 96px)); padding:28px 18px; border-radius:24px; } .section .stage > div > :is(button,a) { border-radius:24px; } .title { margin-bottom:20px; } }
+@media (max-width:767px) { .section { padding:24px 18px; border-radius:24px; } .section .stage > div > :is(button,a) { border-radius:24px; } .title { margin-bottom:16px; } }

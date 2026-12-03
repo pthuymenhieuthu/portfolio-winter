@@ -39,7 +39,7 @@
 .desktopPreview > button { border-radius:18px; }
 .desktopPreview [role="region"] { overflow:hidden; }
 .desktopPreview img { display:block; width:100%; height:auto; }
-.desktopIframe { display:block; width:1440px; height:806px; border:0; transform:scale(.4194444444); transform-origin:top left; background:#fff; }
+.desktopIframe { display:block; width:800px; height:448px; border:0; transform:scale(.755); transform-origin:top left; background:#fff; }
 .playground { margin:120px 0 0; padding:38px; border-radius:28px; background:#e9edf5; }
 .playground > h2 { text-align:center; margin-bottom:40px; }
 .textLink:focus-visible { outline:2px solid #2c86ff; outline-offset:4px; }

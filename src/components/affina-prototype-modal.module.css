@@ -8,8 +8,9 @@
 .bar button:focus-visible { outline:2px solid #2c86ff; outline-offset:3px; }
 .content { min-height:0; overflow:auto; overscroll-behavior:contain; padding:24px; }
 .content iframe { display:block; width:100%; height:calc(100dvh - 160px); min-height:0; border:0; border-radius:14px; background:#fff; }
-.shell:has(.content > iframe) { height:calc(100dvh - 32px); }
-.content:has(> iframe) { display:flex; flex:1; flex-direction:column; overflow:hidden; }
+.dialog:has(.content > iframe) { width:min(960px,88vw); max-height:82dvh; }
+.shell:has(.content > iframe) { height:min(660px,82dvh); }
+.content:has(> iframe) { display:flex; flex:1; flex-direction:column; overflow:hidden; padding:12px; }
 .content > iframe { flex:1; height:0; }
 @media(max-width:600px) { .dialog { width:100vw; height:100dvh; max-height:none; border-radius:0; }.shell { max-height:100dvh; }.content { padding:12px; }.content iframe { height:calc(100dvh - 100px); min-height:0; }.bar { padding:12px 16px; } }
-@media(max-width:600px) { .shell:has(.content > iframe) { height:100dvh; }.content > iframe { height:0; } }
+@media(max-width:600px) { .dialog:has(.content > iframe) { width:calc(100vw - 24px); height:auto; max-height:88dvh; border-radius:20px; }.shell:has(.content > iframe) { height:min(720px,88dvh); }.content:has(> iframe) { padding:8px; }.content > iframe { height:0; } }
