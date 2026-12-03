@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { CaseStudyBubbleCard } from "@/components/case-study-bubble-card";
 import styles from "./medhunt-case-study.module.css";
 import { MedhuntPrototype } from "./medhunt-prototype";
 import { Icons } from "@/components/icons";
@@ -112,11 +111,11 @@ export function MedhuntCaseStudy() {
             <p>I designed the pipeline as a step chart so recruiters could see a candidate’s current stage and what comes next at a glance.</p>
           </ShowcaseCopy></div>
           <figure className={styles.visual} data-medhunt-visual="pipeline">
-            <CaseStudyBubbleCard staticFilm className={styles.productFrame}>
+            <div className={styles.productFrame}>
               <ProductCrop src="/assets/medhunt/screens/pipeline.png"
                 alt="MedHunt pipeline: the hiring step chart above candidate rows, with current stage and next milestone visible together."
                 crop={{ x: 292, y: 248, width: 1120, height: 398 }} />
-            </CaseStudyBubbleCard>
+            </div>
           </figure>
         </section>
 
@@ -125,11 +124,11 @@ export function MedhuntCaseStudy() {
             <p>We decided which numbers belonged at the top of the overview and how to present them in cards. I used the same table and filter patterns across the workspace so recruiters could recognize the controls from screen to screen.</p>
           </ShowcaseCopy></div>
           <figure className={styles.visual} data-medhunt-visual="overview">
-            <CaseStudyBubbleCard staticFilm className={`${styles.productFrame} ${styles.productFrameCut}`}>
+            <div className={`${styles.productFrame} ${styles.productFrameCut}`}>
               <ProductCrop src="/assets/medhunt/screens/dashboard.png"
                 alt="MedHunt overview with open requests, active cases and outstanding fees above today’s work and new recruitment requests."
                 crop={{ x: 264, y: 90, width: 1148, height: 700 }} />
-            </CaseStudyBubbleCard>
+            </div>
           </figure>
         </section>
 
@@ -138,11 +137,11 @@ export function MedhuntCaseStudy() {
             <p>The recruitment funnel shows how candidates are distributed across hiring stages.</p>
           </ShowcaseCopy></div>
           <figure className={`${styles.visual} ${styles.funnelVisual}`} data-medhunt-visual="funnel">
-            <CaseStudyBubbleCard staticFilm className={styles.productFrame}>
+            <div className={styles.productFrame}>
               <ProductCrop src="/assets/medhunt/screens/fees-funnel.png"
                 alt="Recruitment funnel with stage labels, candidate counts and conversion percentages, from selected profiles through warranty completion. Sample data."
                 crop={{ x: 862, y: 160, width: 550, height: 494 }} />
-            </CaseStudyBubbleCard>
+            </div>
             <figcaption>Sample data</figcaption>
           </figure>
         </section>

@@ -20,11 +20,10 @@
 .showcase h2, .learning h2 { font-family: var(--font-heading), sans-serif; font-weight: 400; font-size: 32px; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
 .copy { margin-top: 22px; color: #5b677c; font-size: 17px; line-height: 1.7; }
 .visual { width: 100%; min-width: 0; margin: 0; }
-.productFrame { overflow: hidden; padding: clamp(32px, 7vw, 96px); border-color: rgba(222, 238, 251, .28); background: linear-gradient(135deg, rgba(2, 15, 32, .20), rgba(2, 15, 32, .44)), url('/assets/medhunt/medhunt-blur-backdrop.png') center / cover; box-shadow: 0 24px 52px -34px rgba(9, 31, 61, .44); }
-.productFrame::before { display: none; }
+.productFrame { overflow:hidden; padding:clamp(32px,7vw,96px); border-radius:24px; background:#06162a url('/assets/medhunt/medhunt-blur-backdrop.png') center / cover; box-shadow:none; }
 .productFrame.productFrameCut { padding-bottom: 0; }
 .productFrameCut .crop { border-bottom: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
-.crop { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.76); border-radius: 14px; background: #fff; box-shadow: 0 22px 46px -22px rgba(2, 12, 30, .72), 0 4px 12px rgba(2, 12, 30, .16); }
+.crop { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.76); border-radius: 14px; background: #fff; box-shadow:none; }
 .sourceImage { position: absolute; display: block; max-width: none; height: auto; user-select: none; }
 .visual figcaption { margin-top: 15px; color: #728097; font-size: 13px; line-height: 1.6; }
 .visualFirst { grid-template-columns: minmax(0, 1fr) minmax(260px, .37fr); }

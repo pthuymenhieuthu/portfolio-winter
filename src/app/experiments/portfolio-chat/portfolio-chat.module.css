@@ -53,7 +53,7 @@
 }
 .fluid :global(.fluid-typing-copy) {
   font-family: var(--font-heading), Arial, sans-serif;
-  font-size: clamp(48px, 6.2vw, 80px);
+  font-size: clamp(52px, 7.2vw, 88px);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -144,7 +144,7 @@
   .previewLabel { display: none; }
   .surface { min-height: max(560px, 100dvh); height: 100dvh; }
   .fluid :global(.fluid-typing-stage) { padding: 106px 18px 75px; }
-  .fluid :global(.fluid-typing-copy) { font-size: 40px; }
+  .fluid :global(.fluid-typing-copy) { font-size: clamp(40px, 8.1vw, 52px); }
   .intro > .composer { margin-top: 40px; }
   .inputBubble { min-height: 61px; padding-left: 18px; }
   .inputBubble input { font-size: 16px; }
