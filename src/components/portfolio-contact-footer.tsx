@@ -11,7 +11,7 @@ const FloatingToolsWater = dynamic(
   { ssr: false }
 );
 
-export function PortfolioContactFooter() {
+export function PortfolioContactFooter({ variant = "home" }: { variant?: "home" | "project" }) {
   const footer = useRef<HTMLElement>(null);
   const [nearFooter, setNearFooter] = useState(false);
   useEffect(() => {
@@ -23,7 +23,7 @@ export function PortfolioContactFooter() {
   }, []);
 
   return (
-    <footer id="contact" ref={footer} aria-labelledby="contact-heading" className={styles.footer}>
+    <footer id="contact" ref={footer} aria-labelledby="contact-heading" className={`${styles.footer} ${variant === "project" ? styles.project : ""}`}>
       {nearFooter && <div className={styles.scene}><FloatingToolsWater /></div>}
       <div className={styles.content}>
         <h2 id="contact-heading" className="sr-only">Let’s work together</h2>

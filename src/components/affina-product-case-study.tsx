@@ -35,10 +35,6 @@ function FamilyJourney() {
   </figure>;
 }
 
-export function AffinaCaseStudyContact() {
-  return <section className={styles.contact}><h2>Get in touch</h2><p>Excited to collaborate! Email me at <a href="mailto:phuongthuy101222@gmail.com">phuongthuy101222@gmail.com</a></p></section>;
-}
-
 export function AffinaPlayground({onOpen}:{onOpen:()=>void}) {
   return <div className={styles.playgroundSection}>
     <AffinaPrototypePlayground id="affina-playground">
@@ -173,7 +169,6 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
       </div>
       {!embedded && <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>}
     </div>
-    {!embedded && <AffinaCaseStudyContact/>}
     <AffinaPrototypeModal open={activePrototype!==null} title={activePrototype==="ai"?"AI-assisted insurance consultation":activePrototype==="healthcare"?"Healthcare e-commerce":activePrototype==="pro"?"Affina Pro":"Web App"} onClose={closePrototype}>
       {activePrototype==="ai" && <iframe src="/api/affina-preview/goi-y-bao-hiem/buoc-1/?platform=webview" title="Affina AI insurance consultation" />}
       {activePrototype==="healthcare" && <AffinaHealthcareShowcase referenceDevice={consultationDevice} interactive modal/>}

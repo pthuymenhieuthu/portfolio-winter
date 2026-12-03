@@ -41,7 +41,7 @@ const sections = [
   { id: "series-process", label: "Design process" },
   { id: "series-picks", label: "Top picks" },
   { id: "series-next", label: "Next projects" },
-  { id: "series-contact", label: "Get in touch" },
+  { id: "contact", label: "Get in touch" },
 ];
 
 const assets = {
@@ -337,26 +337,6 @@ export function UiDesignSeriesCaseStudy() {
         </CaseStudyRevealSection>
       </section>
 
-      <section id="series-contact" className="relative overflow-hidden px-5 pb-80 pt-32 text-center sm:pb-96 sm:pt-36">
-        <div className="relative mx-auto max-w-[560px]">
-          <span className="inline-flex rounded-lg bg-[#21120a] px-3 py-1 text-sm text-white">
-            Contact
-          </span>
-          <h2 className="mt-5 font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
-            Get in Touch
-          </h2>
-          <p className="mt-5 text-base leading-[1.6] text-[#737373] sm:text-[17px]">
-            Excited to collaborate! Email me at{" "}
-            <a className="text-[#08090a] underline underline-offset-4" href="mailto:phuongthuy101222@gmail.com">
-              phuongthuy101222@gmail.com
-            </a>{" "}
-            or see my work on{" "}
-            <a className="text-[#08090a] underline underline-offset-4" href={DATA.contact.social.Behance.url} rel="noopener noreferrer" target="_blank">
-              Behance
-            </a>
-          </p>
-        </div>
-      </section>
     </main>
   );
 }

@@ -1,7 +1,8 @@
 import { getPost } from "@/data/blog";
 import { formatDate } from "@/lib/utils";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
+import { PortfolioContactFooter } from "@/components/portfolio-contact-footer";
 import { TableOfContents } from "@/components/table-of-contents";
 import ClientBlog from "@/components/client-blog";
 import { PasswordGate } from "@/components/password-gate";
@@ -22,21 +23,25 @@ import {
   ZanZanCaseStudy,
 } from "@/components/legacy-project-case-studies";
 
+function ProjectPage({ children }: { children: ReactNode }) {
+  return <>{children}<PortfolioContactFooter variant="project" /></>;
+}
+
 export default async function BlogPage({
   params,
 }: {
   params: { slug: string };
 }) {
   if (params.slug === "mcdonalds-kiosk") {
-    return <KioskCaseStudy />;
+    return <ProjectPage><KioskCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "medhunt") {
-    return <MedhuntCaseStudy />;
+    return <ProjectPage><MedhuntCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "affina") {
-    return <AffinaBrandCaseStudy />;
+    return <ProjectPage><AffinaBrandCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "affina-partner-flow") {
@@ -44,43 +49,43 @@ export default async function BlogPage({
   }
 
   if (params.slug === "affina-product-design") {
-    return <AffinaProductCaseStudy />;
+    return <ProjectPage><AffinaProductCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "4oranges") {
-    return <FourOrangesCaseStudy />;
+    return <ProjectPage><FourOrangesCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "zoan") {
-    return <ZoanCaseStudy />;
+    return <ProjectPage><ZoanCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "trueprofit") {
-    return <TrueProfitCaseStudy />;
+    return <ProjectPage><TrueProfitCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "edtechapp") {
-    return <EdTechCaseStudy />;
+    return <ProjectPage><EdTechCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "chande") {
-    return <UiDesignSeriesCaseStudy />;
+    return <ProjectPage><UiDesignSeriesCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "graphics") {
-    return <GraphicsCaseStudy />;
+    return <ProjectPage><GraphicsCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "pizzy") {
-    return <PizzyCaseStudy />;
+    return <ProjectPage><PizzyCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "cake") {
-    return <CakeCaseStudy />;
+    return <ProjectPage><CakeCaseStudy /></ProjectPage>;
   }
 
   if (params.slug === "lollypop" || params.slug === "zanzan") {
-    return <ZanZanCaseStudy />;
+    return <ProjectPage><ZanZanCaseStudy /></ProjectPage>;
   }
 
   const post = await getPost(params.slug);

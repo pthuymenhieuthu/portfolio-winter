@@ -168,9 +168,5 @@ export function MedhuntCaseStudy() {
         <CaseStudyNextProjects currentHref="/blog/medhunt" id="medhunt-next" />
       </div>
     </div>
-    <section className="px-5 pb-72 pt-24 text-center sm:pb-80" id="medhunt-contact">
-      <h2 className="font-[var(--font-heading)] text-[30px] tracking-[-0.02em] sm:text-[40px]">Let’s build clearer product systems.</h2>
-      <p className="mx-auto mt-5 max-w-[600px] text-base leading-7 text-[#64748b]">I’m open to UI/UX and Product Design opportunities. Email me at <a className="font-medium text-[#2457c5] underline decoration-[#9fb4e6] underline-offset-4" href="mailto:phuongthuy101222@gmail.com">phuongthuy101222@gmail.com</a>.</p>
-    </section>
   </main>;
 }

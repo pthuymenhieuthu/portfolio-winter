@@ -4,7 +4,6 @@ import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { AffinaMockupHero } from "@/components/affina-mockup-hero";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
-import { AffinaCaseStudyContact } from "./affina-product-case-study";
 import { LeadScene, SystemUpdateScene } from "./affina-showcase-scenes";
 import styles from "./affina-showcase.module.css";
 import { AffinaTokenComparison } from "./affina-token-comparison";
@@ -63,6 +62,5 @@ export function AffinaBrandCaseStudy() {
       </div>
       <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina" id="affina-brand-next"/></div>
     </div>
-    <AffinaCaseStudyContact/>
   </main>;
 }
