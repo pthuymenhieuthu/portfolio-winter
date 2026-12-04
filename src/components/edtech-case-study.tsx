@@ -314,12 +314,12 @@ export function EdTechCaseStudy() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,2.048fr)_minmax(0,1.38661fr)]">
+            <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,2.048fr)_minmax(0,1.83964fr)]">
               <CaseImage src={assets.hsk} alt="HSK app store graphics" />
-              <GoiStorePosters />
-            </div>
-            <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,1.83964fr)_minmax(0,2.04734fr)]" data-edtech-promo-banners>
               <CaseImage src={assets.graphics1} alt="App store promotional graphic" />
+            </div>
+            <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,1.38661fr)_minmax(0,2.04734fr)]" data-edtech-promo-banners>
+              <GoiStorePosters />
               <CaseImage src={assets.graphics2} alt="App store promotional graphic" />
             </div>
           </div>

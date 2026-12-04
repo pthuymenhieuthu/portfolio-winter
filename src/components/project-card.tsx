@@ -79,6 +79,7 @@ export function ProjectCard({
             height={900}
             className="aspect-[4/3] h-auto w-full overflow-hidden object-cover object-top"
             priority={false}
+            unoptimized
             sizes="(max-width: 768px) 100vw, 600px"
           />
         )}
