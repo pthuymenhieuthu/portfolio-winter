@@ -14,6 +14,7 @@ export type ProjectHeroLink = {
   href: string;
   label: string;
   icon?: "website" | "behance" | "appstore" | "googleplay" | "link";
+  emoji?: string;
 };
 
 type ProjectCaseStudyHeroProps = {
@@ -141,7 +142,9 @@ export function ProjectCaseStudyHero({
                 rel={link.href.startsWith("/") || link.href.startsWith("#") ? undefined : "noreferrer"}
                 target={link.href.startsWith("/") || link.href.startsWith("#") ? undefined : "_blank"}
               >
-                <LinkIcon icon={link.icon} />
+                {link.emoji === "🇨🇳" || link.emoji === "🇯🇵"
+                  ? <Image src={`/assets/flags/${link.emoji === "🇨🇳" ? "china" : "japan"}.svg`} alt="" width={24} height={16} unoptimized className="h-4 w-6 shrink-0" />
+                  : link.emoji ? <span aria-hidden="true" className="shrink-0 text-lg leading-none">{link.emoji}</span> : <LinkIcon icon={link.icon} />}
                 {link.label}
               </a>
             ))}

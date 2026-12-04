@@ -15,6 +15,7 @@ import { ScreenFocusCarousel } from "./screen-focus-carousel";
 import { salesAssistedFlow, selfServiceFlow } from "./affina-partner-flow-case-study";
 import styles from "./affina-showcase.module.css";
 import { affinaCaseContext } from "@/data/affina-case-context";
+import { AffinaTargetAudience } from "./affina-target-audience";
 
 const consultation = [
   { title:"Survey", detail:"Insurance type → Insured person → Monthly budget → Preferred insurers.", image:"03-monthly-budget", caption:"Four focused questions about the coverage the customer needs." },
@@ -100,6 +101,7 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
     {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} backgroundSrc="/assets/affina-partner-flow/partner-thumbnail.png" appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." previousPart={{href:"/blog/affina",label:"Brand Rebuild [P1]"}} links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]} alignHeroContent metadataWidth="wide"/>}
     <div className={styles.body}>
       <div className={styles.stack}>
+        <AffinaTargetAudience part="product" />
         <section className={styles.context} aria-labelledby="affina-context-title"><span className="project-section-marker">Context</span><h2 className={styles.heading} id="affina-context-title">Customer experience context</h2><dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl><p className={styles.source}>{affinaCaseContext.experience.source} · {affinaCaseContext.experience.period}<br/>{affinaCaseContext.experience.collection}. App-wide feedback; these figures do not measure the consultation screens below.</p></section>
         <section className={styles.row} aria-labelledby="affina-founder-vision-title">
           <div className={styles.copy}><span className="project-section-marker">Direction</span><h2 id="affina-founder-vision-title">The founder’s vision</h2><p>The founder wanted to use AI to help people choose insurance and improve the overall customer experience. This was a new direction for Affina.</p></div>

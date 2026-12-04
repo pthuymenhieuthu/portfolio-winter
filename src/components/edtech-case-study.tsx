@@ -2,7 +2,6 @@
 import { CaseStudyBubbleCard, CaseStudyBubbleLink } from "@/components/case-study-bubble-card";
 
 import Image from "next/image";
-import Link from "next/link";
 import { DATA } from "@/data/resume";
 import { getNextProjects } from "@/lib/next-projects";
 import { cn } from "@/lib/utils";
@@ -14,6 +13,9 @@ import { ImageZoom } from "@/components/ui/kibo-ui/image-zoom";
 import { ResponsiveMotionImage } from "@/components/responsive-motion-image";
 import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
+import { EdTechLearningJourneys } from "@/components/edtech-learning-journeys";
+import { EdTechScreenGallery, GoiStorePosters } from "@/components/edtech-screen-gallery";
+import styles from "./edtech-case-study.module.css";
 
 const PROJECT_HERO_DELAY = 0.36;
 
@@ -37,8 +39,10 @@ const theme = {
 
 const sections = [
   { id: "edtech-work", label: "Overview" },
+  { id: "edtech-persona", label: "User persona" },
+  { id: "edtech-flows", label: "User flow" },
   { id: "edtech-motion", label: "Motion showcase" },
-  { id: "edtech-speak", label: "Speak Chinese UI showcase" },
+  { id: "edtech-speak", label: "UI showcase" },
   { id: "edtech-graphics", label: "App Store graphics" },
   { id: "edtech-tools", label: "Tools" },
   { id: "edtech-next", label: "Next projects" },
@@ -46,39 +50,35 @@ const sections = [
 ];
 
 const assets = {
-  hero: "/speakchinese-mobile-poster.jpg",
-  leftRight: "/Copy_of_Phone_shocase_e6nh4i.webp",
+  hero: "/assets/edtech/splash-original-frame.png",
+  leftRight: "/assets/edtech/left-right-original-frame.png",
   speakChinese: "/speak_chinese_z1dzwv.png",
-  sensei: "/android_banner-tr%C3%B9m_japanese_cyfugx.png",
   hsk: "/HSK_soiciu.png",
-  androidBanner: "/android_banner_xge5vi.png",
+  androidBanner: "/assets/edtech/goi/banner.png",
   graphics1: "/Frame_2147225633_jn2vkl.png",
-  graphics2: "/Frame_2147225634_auzyip.png",
+  graphics2: "/assets/edtech/goi/banner-pink.png",
 };
 
 const assetDimensions: Record<string, [number, number]> = {
   [assets.hero]: [1920, 1080],
   [assets.leftRight]: [1920, 1080],
   [assets.speakChinese]: [4167, 2326],
-  [assets.sensei]: [4167, 2035],
   [assets.hsk]: [5501, 2686],
-  [assets.androidBanner]: [5486, 2679],
+  [assets.androidBanner]: [3200, 1563],
   [assets.graphics1]: [5736, 3118],
-  [assets.graphics2]: [8825, 3072],
+  [assets.graphics2]: [3200, 1563],
 };
 
 const appLinks = [
   {
-    label: "Speak Chinese - Learn Mandarin",
+    label: "Speak Chinese",
     href: "https://apps.apple.com/app/id6468914724",
+    emoji: "🇨🇳",
   },
   {
-    label: "HSK Vocab - Chinese Flashcards",
-    href: "https://apps.apple.com/app/id6744602011",
-  },
-  {
-    label: "Sensei - Learn Japanese JLPT",
-    href: "https://apps.apple.com/app/id6467135284",
+    label: "Goi",
+    href: "https://apps.apple.com/app/id6753915719",
+    emoji: "🇯🇵",
   },
 ];
 
@@ -116,10 +116,9 @@ function CaseImage({
           alt={alt}
           width={width}
           height={height}
-          mobilePosterSrc={src === assets.hero ? "/speakchinese-mobile-poster.jpg" : undefined}
           unoptimized
           className="h-auto w-full object-contain"
-          sizes="(max-width: 768px) 90vw, 934px"
+          sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), (max-width: 1432px) calc(100vw - 112px), 1320px"
         />
       </ImageZoom>
     </CaseStudyBubbleCard>
@@ -202,7 +201,7 @@ export function EdTechCaseStudy() {
 
       <ProjectCaseStudyHero
         summaryLines={["Building clearer, friendlier learning", "through mobile UI, motion, and", "App Store graphics."]}
-        backgroundSrc="/assets/project-heroes/edtech.webp"
+        backgroundSrc={assets.hero}
         summary={<>
           This showcase focuses on <CaseStudyScrollHighlight>
                 clarity, motivation, and friendly interaction
@@ -213,10 +212,7 @@ export function EdTechCaseStudy() {
         colors={projectMeshPalettes.edtech}
         delay={PROJECT_HERO_DELAY}
         id="edtech-overview"
-        links={[
-          { href: "https://apps.apple.com/vn/app/tr%C3%B9m-chinese-ti%E1%BA%BFng-trung-hsk/id6468914724?l=vi", label: "App Store", icon: "appstore" },
-          { href: "https://play.google.com/store/apps/details?id=com.meophe.catchinese&hl=vi", label: "Google Play", icon: "googleplay" },
-        ]}
+        links={appLinks}
         outcome="Clearer, friendlier learning experiences for Chinese and Japanese learners"
         role="UI & Motion Designer"
         scope="Mobile UI, motion, App Store graphics"
@@ -225,7 +221,7 @@ export function EdTechCaseStudy() {
         titleLines={["Language Learning Apps", "UI & Motion"]}
       />
 
-      <section className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-32 px-5 pb-24 pt-[120px] sm:gap-40 sm:px-8 lg:pb-36">
+      <section className={cn(styles.content, "relative z-10 flex flex-col gap-32 pb-24 pt-[120px] sm:gap-40 lg:pb-36")}>
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-work">
 
 
@@ -233,20 +229,9 @@ export function EdTechCaseStudy() {
 
           <CaseImage src={assets.hero} alt="Speak Chinese splash and mascot motion" />
 
-          <div className="grid gap-4">
-            {appLinks.map((app) => (
-              <Link
-                href={app.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-t border-[#092014]/10 py-4 text-base font-medium text-[#092014] transition hover:text-[#16a34a]"
-                key={app.href}
-              >
-                {app.label}
-              </Link>
-            ))}
-          </div>
         </CaseStudyRevealSection>
+
+        <EdTechLearningJourneys />
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-motion">
           <div className="flex flex-col gap-7">
@@ -263,9 +248,16 @@ export function EdTechCaseStudy() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
-            <CaseImage src={assets.hero} alt="Splash and mascot motion" />
-            <CaseImage src={assets.leftRight} alt="Interactive left and right mascot motion" />
+          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/OpQZOhNLEPk"
+              title="Speak Chinese — Splash and Mascot Motion Showcase"
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -286,20 +278,21 @@ export function EdTechCaseStudy() {
               UI Showcase
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
-              Speak Chinese - Learn Mandarin
+              <a href={appLinks[0].href} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-[#245d83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Speak Chinese - Learn Mandarin</a>
             </h2>
           </div>
 
-          <CaseImage src={assets.speakChinese} alt="Speak Chinese app UI screens" />
+          <CaseImage src={assets.hsk} alt="Speak Chinese app banner" />
+          <EdTechScreenGallery />
           <div className="flex flex-col gap-4">
             <span className="project-section-marker">
               UI Showcase
             </span>
             <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
-              Sensei - Learn Japanese JLPT
+              <a href={appLinks[1].href} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-[#245d83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Goi</a>
             </h2>
           </div>
-          <CaseImage src={assets.sensei} alt="Sensei Japanese learning app UI screens" />
+          <EdTechScreenGallery app="goi" />
         </CaseStudyRevealSection>
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-graphics">
@@ -320,11 +313,15 @@ export function EdTechCaseStudy() {
             ))}
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
-            <CaseImage src={assets.hsk} alt="HSK app store graphics" />
-            <CaseImage src={assets.androidBanner} alt="Language app feature banner" />
-            <CaseImage src={assets.graphics1} alt="App store promotional graphic" />
-            <CaseImage src={assets.graphics2} alt="App store promotional graphic" />
+          <div className="flex flex-col gap-6">
+            <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,2.048fr)_minmax(0,1.38661fr)]">
+              <CaseImage src={assets.hsk} alt="HSK app store graphics" />
+              <GoiStorePosters />
+            </div>
+            <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,1.83964fr)_minmax(0,2.04734fr)]" data-edtech-promo-banners>
+              <CaseImage src={assets.graphics1} alt="App store promotional graphic" />
+              <CaseImage src={assets.graphics2} alt="App store promotional graphic" />
+            </div>
           </div>
         </CaseStudyRevealSection>
 

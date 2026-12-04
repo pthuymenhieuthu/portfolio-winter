@@ -15,6 +15,7 @@ import { ImageZoom } from "@/components/ui/kibo-ui/image-zoom";
 import { ResponsiveMotionImage } from "@/components/responsive-motion-image";
 import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
+import { ZoanLifecycleChart } from "@/components/zoan-lifecycle-chart";
 
 const PROJECT_HERO_DELAY = 0.36;
 
@@ -108,16 +109,6 @@ const platformSteps = [
   "Chat-based creation",
   "Interactive previews",
   "Quick content iteration",
-];
-
-const deploymentStates = [
-  "Submit from chat",
-  "Draft",
-  "Auditing",
-  "Under review",
-  "Ready to deploy",
-  "Publishing",
-  "Deployed",
 ];
 
 const deploymentStages = [
@@ -488,16 +479,7 @@ export function ZoanCaseStudy() {
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
               Product lifecycle
             </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
-              {deploymentStates.map((state, index) => (
-                <div className="flex items-center gap-3 lg:flex-col lg:items-start" key={state}>
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#dff8f6] text-xs font-semibold text-[#087f77]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm leading-5 text-[#08090a]">{state}</span>
-                </div>
-              ))}
-            </div>
+            <ZoanLifecycleChart />
           </CaseStudyBubbleCard>
 
           <CaseStudyStatementReveal

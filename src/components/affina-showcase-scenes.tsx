@@ -1,4 +1,5 @@
 import styles from "./affina-showcase.module.css";
+import persona from "./affina-persona-board.module.css";
 
 export function SystemUpdateScene() {
   return <svg className={styles.sketch} viewBox="0 0 920 370" role="img" aria-label="Updating the design system, documenting changes, and notifying developers">
@@ -108,25 +109,29 @@ export function LeadScene() {
   </div>;
 }
 
-export function AudienceScene() {
-  return <svg className={styles.sketch} viewBox="0 0 700 420" role="img" aria-label="Young and middle-aged women beside the new Affina vivid pink swatch">
-    <path fill="white" d="M51 79l218-14 16 267-219 15zM293 90l197 21-23 240-196-21z"/>
-    <g stroke="#192022" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path fill="#192022" d="M115 168q-10-92 47-91 64-2 49 100l-25-6 7-38q-28 4-48-17-8 27-4 56z"/>
-      <path d="M141 133C135 168 148 185 168 185C186 184 194 166 192 135M161 172Q168 177 175 172M159 184L157 199M176 184L179 199M153 198C120 203 99 236 95 288M183 198C214 207 231 240 235 284M114 231L109 287M217 236L222 284M103 290L228 284M153 198L168 222L183 198M168 222L171 286"/>
-      <path d="M149 146Q154 143 159 145M176 145Q181 143 186 146M150 153Q153 151 156 153M177 153Q180 151 183 153M168 155L165 165L170 166M123 213L116 227M203 215L213 228"/>
-      <path d="M167 240H169M168 254H170M168 268H170"/>
-      <path fill="#192022" d="M332 175q-11-65 39-65 50-5 49 55l-18 9q-3-34-28-37-6 24-28 25l1 24z"/>
-      <path d="M347 158C341 190 350 211 371 213C390 214 399 194 402 171M365 201Q373 207 381 201M361 212L357 232M379 212L381 233M354 232C327 237 308 266 303 306M384 234C411 245 424 276 427 310M318 270L316 310M410 276L414 317M311 310L423 318M354 232L367 255L384 234M367 255L364 313"/>
-      <path d="M354 174Q359 171 364 174M381 175Q386 173 391 176M355 181Q359 179 362 182M380 183Q384 181 387 184M372 182L369 192L375 193M347 182C340 178 341 188 348 191M400 184C407 181 406 190 400 193M337 242L324 257M391 248L405 262"/>
-      <circle cx="346" cy="194" r="2.3"/><circle cx="399" cy="197" r="2.3"/>
-      <path d="M365 273H367M365 288H367M364 303H366"/>
-      <path d="M77 366q206-12 390 7M468 108Q475 77 507 88M498 78L508 88L495 92"/>
-    </g>
-    <g fill="none" stroke="white" strokeWidth="1" strokeLinecap="round" opacity=".7">
-      <path d="M157 88q-27 4-29 51m37-51q-12 5-18 17m39-9q18 21 15 54M362 119q-20 4-23 29m33-28q21 4 28 27m-21-20q14 8 19 21"/>
-    </g>
-    <path fill="#ff51ff" d="M520 137l133 15-17 155-135-16z"/>
-    <g fill="#192022" fontFamily="var(--font-krub),sans-serif" fontSize="24"><text x="513" y="109" transform="rotate(6 513 109)">Vivid pink</text><text x="513" y="344" fontSize="18">#FF51FF</text></g>
-  </svg>;
+export function AudienceScene({ brand = true }: { brand?: boolean }) {
+  return <div className={persona.board} aria-label="User persona illustration and notes">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className={persona.portrait} src="/assets/affina/brand-rebuild/audience-family-cutout.png" alt="An older woman beside a mother and child, in grayscale with a white sticker outline" />
+    <div className={persona.notes}>
+      <div className={`${persona.note} ${persona.family}`}>
+        <span className={persona.eyebrow}>
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true"><path d="M6 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM14 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6M1 22v-5q0-4 5-4 3 0 4 2M27 22v-5q0-4-5-4-3 0-4 2M9 26v-2q0-4 5-4t5 4v2"/></svg>
+          Decisions
+        </span>
+        <p className={persona.text}>For themselves and their families</p>
+      </div>
+      <div className={`${persona.note} ${persona.focus}`}>
+        <span className={persona.eyebrow}>
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2 25 7v8q-1 7-11 11Q4 22 3 15V7ZM14 20l-6-6q-3-5 1-6 3-1 5 3 2-4 5-3 4 1 1 6Z"/></svg>
+          Focus
+        </span>
+        <ul className={persona.domains}><li>Insurance</li><li>Healthcare</li><li>Finance</li></ul>
+        {brand && <div className={persona.swatch}><i aria-hidden="true"/><span>Vivid pink</span><span>#FF51FF</span></div>}
+      </div>
+    </div>
+    <svg className={persona.arrows} viewBox="0 0 700 420" fill="none" aria-hidden="true">
+      <path d="M284 140Q295 75 361 87M350 77l13 10-15 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  </div>;
 }

@@ -39,7 +39,21 @@ export function BackToTopButton({ targetId, bubble = false }: { targetId?: strin
       const fullHeight = document.documentElement.scrollHeight;
       const distanceFromBottom = fullHeight - (scrollTop + viewportHeight);
 
-      setIsVisible(scrollTop > viewportHeight && distanceFromBottom < viewportHeight * 1.35);
+      const relatedProjects = bubble && !targetId
+        ? document.querySelector<HTMLElement>("main section[id$='-next']")
+        : null;
+      let lastProjectSection: Element | null = relatedProjects?.previousElementSibling ?? null;
+      let branch: Element | null = relatedProjects;
+      // Some cases wrap related projects in their own spacing container.
+      while (branch && !lastProjectSection && branch.parentElement?.tagName !== "MAIN") {
+        branch = branch.parentElement;
+        lastProjectSection = branch?.previousElementSibling ?? null;
+      }
+      const reachedProjectEnd = relatedProjects
+        ? (lastProjectSection?.getBoundingClientRect().bottom ?? relatedProjects.getBoundingClientRect().top) <= viewportHeight
+        : distanceFromBottom < viewportHeight * 1.35;
+
+      setIsVisible(scrollTop > viewportHeight && reachedProjectEnd);
 
       const button = buttonRef.current;
       if (button) {
@@ -68,7 +82,7 @@ export function BackToTopButton({ targetId, bubble = false }: { targetId?: strin
       window.removeEventListener("scroll", updateVisibility);
       window.removeEventListener("resize", updateVisibility);
     };
-  }, [mounted]);
+  }, [mounted, bubble, targetId]);
 
   if (!mounted) return null;
 

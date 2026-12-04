@@ -154,7 +154,7 @@ export default function Navbar() {
                 <Image src="/thuy-logo.svg" alt="Thuy" width={1304} height={521} priority className="h-6 w-auto md:h-[26px]" />
               </Link>
             </div>
-            <div className="hidden items-center justify-center gap-5 text-sm font-medium text-[#173b4b] md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-9">
+            <div className="hidden items-center justify-center gap-5 text-sm font-medium text-[#173b4b] md:absolute md:left-1/2 md:flex md:-translate-x-1/2 lg:gap-9">
               <button type="button" onClick={() => goToProjects("work")} className="whitespace-nowrap rounded-sm py-1 transition hover:text-[#007ac9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3BA0FF]">
                 Projects
               </button>

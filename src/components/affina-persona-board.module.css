@@ -1,0 +1,15 @@
+.board { position:relative; display:grid; grid-template-columns:44% minmax(0,1fr); align-items:center; gap:8%; width:100%; padding:36px 12px; }
+.portrait { display:block; position:relative; z-index:1; width:100%; height:auto; filter:grayscale(1) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 5px 8px #1920221a); }
+.notes { position:relative; z-index:1; display:flex; flex-direction:column; align-items:flex-start; gap:24px; min-width:0; padding-right:10px; }
+.note { position:relative; width:100%; max-width:270px; padding:22px 24px; color:#30323a; box-shadow:0 5px 9px -8px #19202240; }
+.note::after { content:""; position:absolute; bottom:0; right:0; width:18px; height:18px; background:linear-gradient(135deg,#00000008 50%,#f7f7f8 50%); }
+.family { transform:rotate(-3deg); background:#fff0b8; }
+.focus { transform:rotate(2deg); background:#e8e3ff; align-self:flex-end; }
+.eyebrow { display:flex; align-items:center; gap:9px; margin-bottom:12px; font:italic 14px/1.4 var(--font-krub),sans-serif; color:#565460; }
+.eyebrow svg { flex:none; width:25px; height:25px; }
+.text { margin:0; font:400 clamp(15px,1.4vw,18px)/1.55 var(--font-krub),sans-serif; text-wrap:pretty; }
+.domains { margin:0; padding:0; list-style:none; font:400 clamp(15px,1.4vw,18px)/1.65 var(--font-krub),sans-serif; }
+.swatch { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid #62567726; font:400 12px/1.5 var(--font-krub),sans-serif; color:#565460; }
+.swatch i { width:18px; height:18px; flex:none; background:#ff51ff; border-radius:2px; }
+.arrows { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; color:#626773; }
+@media(max-width:600px) { .board { gap:7%; padding:16px 0; }.notes { gap:20px; padding-right:4px; }.note { padding:16px 13px; }.eyebrow { gap:6px; font-size:12px; margin-bottom:9px; }.eyebrow svg { width:21px; height:21px; }.text,.domains { font-size:14px; }.swatch { font-size:10px; gap:5px; }.arrows { display:none; } }

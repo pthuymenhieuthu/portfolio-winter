@@ -11,6 +11,7 @@ import { AffinaBrandApplication } from "./affina-brand-application";
 import Link from "next/link";
 import Image from "next/image";
 import { BeforeAfterSlider } from "@/components/motion/before-after-slider";
+import { AffinaTargetAudience } from "./affina-target-audience";
 
 export function AffinaBrandCaseStudy() {
   return <main className={styles.page}>
@@ -20,6 +21,7 @@ export function AffinaBrandCaseStudy() {
         <section className={styles.row} aria-labelledby="affina-lead-title">
           <div className={styles.copy}><span className="project-section-marker">01 · Founder</span><h2 id="affina-lead-title">Working directly with the founder</h2><blockquote>“I worked directly with the founder from the start to agree on who we were designing for, how Affina should feel, and how that direction would carry through to the app and website.”</blockquote></div><LeadScene/>
         </section>
+        <AffinaTargetAudience part="brand" />
         <section aria-labelledby="affina-identity-title">
           <div className={styles.row}><div className={styles.copy}><span className="project-section-marker">02 · Identity</span><h2 id="affina-identity-title">Rebuilding the Affina identity</h2></div><div className={styles.copy}><p>Protection was already part of Affina’s identity. I carried that idea into the redesign through three leaf-like shapes that form an ‘A’ and suggest a shield. The three shapes represent insurance, healthcare, and finance.</p></div></div>
           <BeforeAfterSlider className={styles.logoComparison}
@@ -34,7 +36,7 @@ export function AffinaBrandCaseStudy() {
             </div>}
           />
           <figure className={styles.brandOverview}>
-            <Image src="/assets/affina/brand-rebuild/brand-overview.png" alt="Affina brand colors, logo keychain, mascot and insurance campaign artwork" width={3753} height={2108} unoptimized />
+            <Image src="/assets/affina/brand-rebuild/brand-overview-v2.png" alt="Affina brand colors, logo keychain, mascot and insurance campaign artwork" width={3753} height={2108} unoptimized />
           </figure>
         </section>
         <section id="affina-design-system" aria-labelledby="affina-design-system-title">
