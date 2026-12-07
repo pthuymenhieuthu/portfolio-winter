@@ -17,19 +17,7 @@
 .viewport::-webkit-scrollbar-thumb { border-radius:999px; background:linear-gradient(180deg,#d4edff,#8dc8ff); border:1px solid #ffffffb3; }
 .viewport::-webkit-scrollbar-thumb:hover { background:#8dc8ff; }
 @supports selector(::-webkit-scrollbar) { .viewport { scrollbar-width:auto; scrollbar-color:auto; } }
-.artwork { position:relative; container-type:inline-size; overflow:hidden; margin-bottom:16cqw; }
-.artwork img { position:absolute; top:0; left:0; display:block; width:100%; height:auto; }
-.translation { position:absolute; display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; font-family:var(--font-affina-body),sans-serif; font-weight:400; line-height:1.2; white-space:pre-line; overflow:hidden; pointer-events:none; }
-.bottomNav { position:absolute; z-index:2; bottom:3%; left:4%; right:4%; height:16cqw; display:flex; justify-content:space-around; padding:2cqw 1cqw 4cqw; box-sizing:border-box; background:#fffffff2; backdrop-filter:blur(12px); border-radius:0 0 10cqw 10cqw; color:#999; }
-.bottomNav::after { content:""; position:absolute; width:30%; height:1cqw; bottom:1.5cqw; left:35%; border-radius:999px; background:#aaa; }
-.bottomNav > span { display:flex; flex:1; min-width:0; flex-direction:column; align-items:center; gap:1cqw; font-size:2.5cqw; line-height:1.2; text-align:center; }
-.bottomNav svg { width:5.5cqw; height:5.5cqw; }
-.bottomNav .active { color:#2c86ff; }
-.mood { position:absolute; box-sizing:border-box; border-radius:5cqw; padding:4cqw; background:#e7f1ff; color:#192022; font-size:3.1cqw; line-height:1.3; }
-.mood p { text-align:center; font-size:3.5cqw; margin:0 0 5cqw; }
-.mood > div { display:flex; justify-content:space-between; gap:1cqw; }
-.mood > div > span { flex:1; display:flex; flex-direction:column; align-items:center; gap:2cqw; text-align:center; }
-.emoji { font-size:8cqw; line-height:1.1; }
+.artwork { display:block; width:100%; height:auto; }
 @media(max-width:700px) { .pair { gap:24px; }.caption { font-size:20px; }.caption small { font-size:12px; } }
 @media(max-width:450px) { .pair { gap:16px; }.caption { font-size:18px; }.caption small { min-height:36px; }.viewport { border-width:2px; } }
 @media(max-width:600px) { .pairModal { grid-template-columns:1fr; max-width:330px; row-gap:36px; } .pairModal figure { display:block; } }

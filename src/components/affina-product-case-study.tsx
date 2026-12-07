@@ -25,6 +25,12 @@ const consultation = [
 
 const consultationUrl = "https://www.affina.com.vn/ai/goi-y-bao-hiem/buoc-1/?platform=webview&affina_set_lang=en";
 
+// Display original review artwork and avoid duplicating image footers in HTML.
+const salesAssistedArtwork = salesAssistedFlow.map(({ stickyFooterHeight: _footer, ...screen }, index) =>
+  index === 6 ? { ...screen, src: "/assets/affina/product-review/family-mobile-original.png", width: 1170, height: 2913 } : screen);
+const selfServiceArtwork = selfServiceFlow.map(({ stickyFooterHeight: _footer, ...screen }, index) =>
+  index === 5 ? { ...screen, src: "/assets/affina/product-review/family-web-original.png", width: 1280, height: 2504 } : screen);
+
 function FamilyJourney() {
   return <figure className={styles.familyJourney} aria-label="Family insurance purchase journey">
     <div className={styles.journeyStart}>Buy for multiple members</div>
@@ -141,12 +147,13 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
         <section id="affina-family" aria-labelledby="affina-family-title">
           <div className={styles.copy}><span className="project-section-marker">03 · Family purchase</span><h2 id="affina-family-title">Family insurance purchase</h2><p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p></div>
           <FamilyJourney />
+          <p className={styles.source}>Sample data</p>
           <div className={styles.familySolutions}>
             <div><span className="project-section-marker">03.1 · Sales assisted</span><h3>Affina Pro</h3><p>Sales can build a family application while keeping every insured member visible and editable.</p>
-              <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("pro")} className={styles.proPreview}><SilverPhone src={salesAssistedFlow[6].src} alt="Affina Pro family review screen"/></PrototypePreview></AffinaPrototypePlayground>
+              <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("pro")} className={styles.proPreview}><SilverPhone src={salesAssistedArtwork[6].src} alt="Affina Pro family review screen"/></PrototypePreview></AffinaPrototypePlayground>
             </div>
             <div><span className="project-section-marker">03.2 · Self service</span><h3>Web App</h3><p>Customers can choose a plan, add family members, and review the policy themselves.</p>
-              <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("web")} className={styles.desktopPreview}><SilverDesktop>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={selfServiceFlow[5].src} alt="Web App family review screen" width={selfServiceFlow[5].width} height={selfServiceFlow[5].height}/></SilverDesktop></PrototypePreview></AffinaPrototypePlayground>
+              <AffinaPrototypePlayground><PrototypePreview onOpen={() => setActivePrototype("web")} className={styles.desktopPreview}><SilverDesktop>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={selfServiceArtwork[5].src} alt="Web App family review screen" width={selfServiceArtwork[5].width} height={selfServiceArtwork[5].height}/></SilverDesktop></PrototypePreview></AffinaPrototypePlayground>
             </div>
           </div>
         </section>
@@ -174,8 +181,8 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
     <AffinaPrototypeModal open={activePrototype!==null} title={activePrototype==="ai"?"AI-assisted insurance consultation":activePrototype==="healthcare"?"Healthcare e-commerce":activePrototype==="pro"?"Affina Pro":"Web App"} onClose={closePrototype}>
       {activePrototype==="ai" && <iframe src="/api/affina-preview/goi-y-bao-hiem/buoc-1/?platform=webview" title="Affina AI insurance consultation" />}
       {activePrototype==="healthcare" && <AffinaHealthcareShowcase referenceDevice={consultationDevice} interactive modal/>}
-      {activePrototype==="pro" && <ScreenFocusCarousel screens={salesAssistedFlow} device="mobile" fit="scroll" autoplay={false} label="Affina Pro screens" />}
-      {activePrototype==="web" && <ScreenFocusCarousel screens={selfServiceFlow} device="web" fit="scroll" autoplay={false} label="Affina Web App screens" />}
+      {activePrototype==="pro" && <ScreenFocusCarousel screens={salesAssistedArtwork} device="mobile" fit="scroll" autoplay={false} label="Affina Pro screens" />}
+      {activePrototype==="web" && <ScreenFocusCarousel screens={selfServiceArtwork} device="web" fit="scroll" autoplay={false} label="Affina Web App screens" />}
     </AffinaPrototypeModal>
   </Container>;
 }
