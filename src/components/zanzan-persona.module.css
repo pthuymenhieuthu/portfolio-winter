@@ -1,0 +1,20 @@
+.root { color: #0e0e5c; }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.illustration { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto 20px; }
+.people h3, .journeyTitle { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.people p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: #737373; }
+.journeyTitle { margin: 40px 0 24px; }
+.journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.journey li { position: relative; }
+.symbol { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f8e6f3; color: #0e0e5c; }
+.journey li:not(:last-child)::after { content: '→'; position: absolute; top: 10px; left: 65px; right: 0; text-align: center; color: #b6a8bb; font-size: 20px; }
+.journey p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; }
+@media(max-width: 640px) {
+  .people { grid-template-columns: 1fr; gap: 32px; }
+  .illustration { max-width: 280px; margin-bottom: 12px; }
+  .journey { grid-template-columns: 1fr; gap: 24px; }
+  .journey li { display: flex; align-items: center; gap: 16px; }
+  .symbol { flex-shrink: 0; }
+  .journey p { margin: 0; }
+  .journey li:not(:last-child)::after { content: ''; top: 52px; left: 23px; width: 1px; height: 16px; background: #c9bfce; }
+}

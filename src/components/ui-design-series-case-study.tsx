@@ -309,9 +309,9 @@ export function UiDesignSeriesCaseStudy() {
             </p>
           </div>
 
-          <CaseStudyImageGallery label="UI Design Series top picks"
+          <CaseStudyImageGallery label="UI Design Series top picks" linkPreviewLabel="Open prototype"
             images={topPicks.map(item => ({ src: item.image, alt: item.title, href: item.href,
-              title: `${item.title} · View prototype`,
+              title: item.title,
               width: assetDimensions[item.image]?.[0] ?? 1440,
               height: assetDimensions[item.image]?.[1] ?? 810,
             }))} />

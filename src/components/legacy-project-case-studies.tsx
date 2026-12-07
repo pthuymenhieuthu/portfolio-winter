@@ -1,5 +1,7 @@
 "use client";
 import { CaseStudyImageGallery } from "@/components/case-study-image-gallery";
+import { PizzyPrototypeVideo } from "@/components/pizzy-prototype-video";
+import { ZanZanPersona } from "@/components/zanzan-persona";
 import { CaseStudyBubbleCard, CaseStudyBubbleLink } from "@/components/case-study-bubble-card";
 
 import Image from "next/image";
@@ -174,7 +176,7 @@ function CaseSection({
   theme: Theme;
 }) {
   return (
-    <CaseStudyRevealSection id={id} className="flex scroll-mt-24 flex-col gap-16 sm:gap-20">
+    <CaseStudyRevealSection id={id} className={cn("flex scroll-mt-24 flex-col", id === "pizzy-prototype" || id.startsWith("zanzan-") ? "gap-8 sm:gap-10" : "gap-16 sm:gap-20")}>
       <div className="flex flex-col gap-7">
         {label && <SectionLabel theme={theme}>{label}</SectionLabel>}
         {title && (
@@ -249,22 +251,43 @@ function ImageGrid({ images, columns = "md:grid-cols-2", showcase = false }: {
   </div>;
 }
 
+function GraphicArtwork({ src, alt, width, height }: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}) {
+  return (
+    <ImageZoom>
+      <Image src={src} alt={alt} width={width} height={height} unoptimized
+        className="block h-auto w-full rounded-[20px]" />
+    </ImageZoom>
+  );
+}
+
 function BulletList({
   items,
   theme,
+  compact = false,
 }: {
   items: React.ReactNode[];
   theme: Theme;
+  compact?: boolean;
 }) {
   return (
-    <div className="grid gap-4">
+    <div className={compact ? "grid gap-x-10 sm:grid-cols-2" : "grid gap-4"}>
       {items.map((item, index) => (
         <div
-          className="border-t py-8 text-base leading-[1.6] sm:py-10"
+          className={cn("border-t text-base leading-[1.6]", compact ? "py-4 sm:py-5" : "py-8 sm:py-10")}
           key={index}
           style={{ borderColor: `${theme.ink}1a`, color: theme.ink }}
         >
-          {item}
+          {compact && typeof item === "string" && item.includes(": ") ? (
+            <>
+              <span className="mb-2 block font-medium">{item.slice(0, item.indexOf(": "))}</span>
+              <span style={{ color: theme.muted }}>{item.slice(item.indexOf(": ") + 2)}</span>
+            </>
+          ) : item}
         </div>
       ))}
     </div>
@@ -428,7 +451,7 @@ function CaseShell({
         <CaseHero date={date} summary={summary} theme={theme} title={title} />
       )}
       <section
-        className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-32 px-5 pb-24 pt-[120px] sm:gap-40 sm:px-8 lg:pb-36"
+        className={cn("relative z-10 mx-auto flex w-full max-w-[1040px] flex-col px-5 pb-24 sm:px-8 lg:pb-36", currentHref === "/blog/lollypop" ? "gap-20 pt-20 sm:gap-24" : "gap-32 pt-[120px] sm:gap-40")}
         style={{ backgroundColor: theme.page } as React.CSSProperties}
       >
         {children}
@@ -488,22 +511,40 @@ export function GraphicsCaseStudy() {
         theme={theme}
         title="TikTok Shop — Social & Community Visuals"
       >
-        <ImageGrid
-          images={[
-            {
-              src: "/Top_PLAZA_Live_Banner_wfxa4w.png",
-              alt: "TikTok Shop live banner",
-            },
-            {
-              src: "/kv_banner_dafi_zalo_oa_gdis4y.png",
-              alt: "TikTok Shop Zalo OA banner",
-            },
-            {
-              src: "/kv_gia_han_rs1j8d.png",
-              alt: "TikTok Shop renewal banner",
-            },
-          ]}
-        />
+        <div className="grid gap-6 sm:gap-8">
+          <ImageZoom>
+            <Image
+              src="/kv_banner_dafi_zalo_oa_gdis4y.png"
+              alt="TikTok Shop Zalo OA banner"
+              width={3020}
+              height={720}
+              unoptimized
+              className="block h-auto w-full rounded-[20px]"
+            />
+          </ImageZoom>
+          <div className="grid items-start gap-6 sm:grid-cols-[16fr_9fr] sm:gap-8">
+            <ImageZoom>
+              <Image
+                src="/Top_PLAZA_Live_Banner_wfxa4w.png"
+                alt="TikTok Shop live banner"
+                width={3456}
+                height={1944}
+                unoptimized
+                className="block h-auto w-full rounded-[20px]"
+              />
+            </ImageZoom>
+            <ImageZoom>
+              <Image
+                src="/kv_gia_han_rs1j8d.png"
+                alt="TikTok Shop renewal banner"
+                width={2160}
+                height={2160}
+                unoptimized
+                className="block h-auto w-full rounded-[20px]"
+              />
+            </ImageZoom>
+          </div>
+        </div>
       </CaseSection>
 
       <CaseSection
@@ -512,26 +553,14 @@ export function GraphicsCaseStudy() {
         theme={theme}
         title="Seasonal Campaign Assets"
       >
-        <ImageGrid
-          images={[
-            {
-              src: "/tet_2_hqhp3d.png",
-              alt: "Tet campaign graphic",
-            },
-            {
-              src: "/tet_1_gxxab9.png",
-              alt: "Tet campaign graphic",
-            },
-            {
-              src: "/tet_03_yzwbio.png",
-              alt: "Tet campaign graphic",
-            },
-            {
-              src: "/02_ens8yq.jpg",
-              alt: "Zalo OA campaign graphic",
-            },
-          ]}
-        />
+        <div className="grid gap-6 sm:gap-8">
+          <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
+            {["/tet_2_hqhp3d.png", "/tet_1_gxxab9.png", "/tet_03_yzwbio.png"].map(src => (
+              <GraphicArtwork key={src} src={src} alt="Tet campaign graphic" width={1080} height={1080} />
+            ))}
+          </div>
+          <GraphicArtwork src="/02_ens8yq.jpg" alt="Zalo OA campaign graphic" width={1920} height={1080} />
+        </div>
       </CaseSection>
 
       <CaseSection
@@ -540,26 +569,16 @@ export function GraphicsCaseStudy() {
         theme={theme}
         title="Language Learning Apps — Promotional Visuals"
       >
-        <ImageGrid
-          images={[
-            {
-              src: "/HSK_soiciu.png",
-              alt: "HSK app promotional visual",
-            },
-            {
-              src: "/android_banner-tr%C3%B9m_japanese_cyfugx.png",
-              alt: "Japanese app promotional visual",
-            },
-            {
-              src: "/Frame_2147225634_auzyip.png",
-              alt: "Language app product highlight",
-            },
-            {
-              src: "/Frame_2147225633_jn2vkl.png",
-              alt: "Language app product highlight",
-            },
-          ]}
-        />
+        <div className="grid items-start gap-6 sm:grid-cols-2 sm:gap-8">
+          <div className="grid gap-6 sm:gap-8">
+            <GraphicArtwork src="/HSK_soiciu.png" alt="HSK app promotional visual" width={5501} height={2686} />
+            <GraphicArtwork src="/Frame_2147225633_jn2vkl.png" alt="Language app product highlight" width={5736} height={3118} />
+          </div>
+          <div className="grid gap-6 sm:gap-8">
+            <GraphicArtwork src="/android_banner-tr%C3%B9m_japanese_cyfugx.png" alt="Japanese app promotional visual" width={4167} height={2035} />
+            <GraphicArtwork src="/Frame_2147225634_auzyip.png" alt="Language app product highlight" width={8825} height={3072} />
+          </div>
+        </div>
       </CaseSection>
     </CaseShell>
   );
@@ -674,19 +693,7 @@ export function PizzyCaseStudy() {
       </CaseSection>
 
       <CaseSection id="pizzy-prototype" label="Prototype" theme={theme} title="Prototype">
-        <BodyText theme={theme}>
-          <p>Click below to see YouTube link:</p>
-        </BodyText>
-        <Link
-          href="https://www.youtube.com/watch?v=__zrsOT4klw"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <CaseImage
-            alt="Pizzy Prototype"
-            src="https://img.youtube.com/vi/__zrsOT4klw/maxresdefault.jpg"
-          />
-        </Link>
+        <PizzyPrototypeVideo />
       </CaseSection>
     </CaseShell>
   );
@@ -1147,7 +1154,7 @@ export function ZanZanCaseStudy() {
         <BodyText theme={theme}>
           <p>We conducted desk research and user surveys to validate needs:</p>
         </BodyText>
-        <BulletList
+        <BulletList compact
           items={[
             "Social Value: 97.4% of respondents agreed folk games create strong community bonds.",
             "Digital Willingness: 97.4% were open to learning folk games online.",
@@ -1165,27 +1172,7 @@ export function ZanZanCaseStudy() {
         theme={theme}
         title="User Persona & Journey"
       >
-        <BodyText theme={theme}>
-          <p>
-            <strong>Persona:</strong>
-          </p>
-        </BodyText>
-        <BulletList
-          items={[
-            "Primary: Gen Z (18–28), mainly students and young professionals, often experience folk games at school events, orientation weeks, or company team-building, where the games provide fun, bonding, and a link to tradition.",
-            "Secondary: Educators & parents, who seek educational resources and cultural preservation tools.",
-          ]}
-          theme={theme}
-        />
-        <BodyText theme={theme}>
-          <p>
-            <strong>Journey:</strong>
-            <br />
-            Discovery → Learn rules/history → Try out via digital/interactive
-            tools → Share & play socially → Build connection to cultural
-            identity.
-          </p>
-        </BodyText>
+        <ZanZanPersona />
       </CaseSection>
 
       <CaseSection id="zanzan-ideation" label="Ideation" theme={theme} title="Ideation">
@@ -1195,7 +1182,7 @@ export function ZanZanCaseStudy() {
             via an Impact/Effort Matrix. Key design directions:
           </p>
         </BodyText>
-        <BulletList
+        <BulletList compact
           items={[
             "Platform as a living archive of folk games.",
             "Interactive, playful, and visual-first to attract youth.",
@@ -1224,7 +1211,7 @@ export function ZanZanCaseStudy() {
             features:
           </p>
         </BodyText>
-        <BulletList
+        <BulletList compact
           items={[
             "Game Library: Browse and learn rules of folk games, categorized by type.",
             "Filter & Search: Quickly find games by region, age group, or type.",
@@ -1259,7 +1246,7 @@ export function ZanZanCaseStudy() {
         theme={theme}
         title="Design System"
       >
-        <BulletList
+        <BulletList compact
           items={[
             <>
               <strong>Logo:</strong> Combination of the name “Zân Zan” + dragon
