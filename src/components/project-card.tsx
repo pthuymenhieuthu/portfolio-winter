@@ -49,6 +49,7 @@ export function ProjectCard({
           isExternalHref ? `Open ${title} link in a new tab` : `View ${title} project`
         }
         href={href || "#"}
+        prefetch={!isExternalHref && Boolean(href?.startsWith("/blog/"))}
         rel={isExternalHref ? "noopener noreferrer" : undefined}
         target={isExternalHref ? "_blank" : undefined}
         className={cn(

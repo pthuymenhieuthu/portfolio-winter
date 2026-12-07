@@ -39,6 +39,9 @@
   ],
   "exclude": [
     "node_modules",
+    "tmp",
+    "output",
+    "outputs",
     "local-tests",
     ".codex-framer-inspect"
   ]
