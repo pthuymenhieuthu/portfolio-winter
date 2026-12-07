@@ -108,6 +108,7 @@ export function PageRippleTransition() {
 
   useEffect(() => {
     const prefetched = new Set<string>();
+    const skipEffect = window.matchMedia("(max-width: 767px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)");
     const internalLink = (target: EventTarget | null) => {
       const anchor = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!anchor || anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return null;
@@ -123,7 +124,7 @@ export function PageRippleTransition() {
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = internalLink(event.target);
-      if (!link || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!link || skipEffect.matches) return;
       event.preventDefault(); event.stopPropagation();
       if (finishRef.current) return;
       const { anchor, url } = link;
@@ -202,6 +203,8 @@ export function PageRippleTransition() {
       navigate();
     };
     const cancel = () => finishRef.current?.();
+    const onEffectPreferenceChange = () => { if (skipEffect.matches) cancel(); };
+    skipEffect.addEventListener("change", onEffectPreferenceChange);
     document.addEventListener("pointerover", prefetch, { passive: true });
     document.addEventListener("focusin", prefetch);
     document.addEventListener("touchstart", prefetch, { passive: true });
@@ -213,6 +216,7 @@ export function PageRippleTransition() {
       document.removeEventListener("touchstart", prefetch);
       document.removeEventListener("click", onClick, true);
       window.removeEventListener("popstate", cancel);
+      skipEffect.removeEventListener("change", onEffectPreferenceChange);
       finishRef.current?.();
     };
   }, [router]);
