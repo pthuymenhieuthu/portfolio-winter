@@ -49,7 +49,7 @@ export function ProjectCard({
           isExternalHref ? `Open ${title} link in a new tab` : `View ${title} project`
         }
         href={href || "#"}
-        prefetch={!isExternalHref && Boolean(href?.startsWith("/blog/"))}
+        prefetch={false}
         rel={isExternalHref ? "noopener noreferrer" : undefined}
         target={isExternalHref ? "_blank" : undefined}
         className={cn(
@@ -67,8 +67,7 @@ export function ProjectCard({
             height={900}
             mobilePosterSrc={image || undefined}
             className="pointer-events-none mx-auto aspect-[4/3] h-auto w-full object-cover object-top"
-            unoptimized
-            sizes="(max-width: 768px) 100vw, 600px"
+            sizes="(max-width: 639px) calc(100vw - 32px), 394px"
           />
         )}
 
@@ -80,8 +79,7 @@ export function ProjectCard({
             height={900}
             className="aspect-[4/3] h-auto w-full overflow-hidden object-cover object-top"
             priority={false}
-            unoptimized
-            sizes="(max-width: 768px) 100vw, 600px"
+            sizes="(max-width: 639px) calc(100vw - 32px), 394px"
           />
         )}
       </div>

@@ -722,7 +722,7 @@ export function createSoapBubbleRenderer(
    * just the bubble's box is shaded again.
    */
   const draw = (filmOnly = false): boolean => {
-    if (disposed) return false;
+    if (disposed || !visible || document.hidden) return false;
     if (!context.ready()) {
       // Asked again each frame until the driver has linked the program.
       request();

@@ -3,6 +3,7 @@
 import { Water } from "@paper-design/shaders-react";
 import { useEffect, useRef, useState } from "react";
 import { InteractiveWater } from "./interactive-water";
+import { useShaderPixelBudget } from "@/hooks/useShaderPixelBudget";
 
 export function CursorRippleBackground({ interactive = false }: { interactive?: boolean }) {
   const container = useRef<HTMLDivElement>(null);
@@ -10,6 +11,7 @@ export function CursorRippleBackground({ interactive = false }: { interactive?: 
   const [visible, setVisible] = useState(false);
   const [supportsWater, setSupportsWater] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const pixelBudget = useShaderPixelBudget(container, 1280 * 720, supportsWater && !reduceMotion);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,7 +39,7 @@ export function CursorRippleBackground({ interactive = false }: { interactive?: 
   return (
     <div ref={container} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#e6f6ff]">
       {visible && supportsWater && (interactive && canHover ? (
-        <InteractiveWater />
+        <InteractiveWater maxPixelCount={pixelBudget} />
       ) : (
         <Water
           colorBack="#e6f6ff"
@@ -49,7 +51,7 @@ export function CursorRippleBackground({ interactive = false }: { interactive?: 
           layering={0.62}
           highlights={0.22}
           edges={0.3}
-          maxPixelCount={1280 * 720}
+          maxPixelCount={pixelBudget}
           className="h-full w-full"
           style={{ height: "100%", width: "100%" }}
         />

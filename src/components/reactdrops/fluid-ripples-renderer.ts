@@ -97,6 +97,7 @@ non-waivable. No other permissions are granted by implication.
 
 import { fluidRipplesFragment, fluidRipplesVertex } from './fluid-ripples-shaders';
 import { createFluidNoise, fluidRipplesField as field } from './fluid-ripples-field';
+import { createShaderPixelBudget } from '@/lib/shader-pixel-budget';
 
 export type FluidRipplesTuning = {
   theme: 'auto' | 'light' | 'dark';
@@ -313,6 +314,7 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
     lost = false,
     inView = true,
     dirty = true;
+  let colorsDirty = true;
   let frame = 0,
     timer = 0,
     time = 0,
@@ -321,6 +323,9 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
   let width = 1,
     height = 1;
   let forcedPause: boolean | null = null;
+  let pixelLimit = tuning.maxPixels;
+  const adaptPixels = (pixels: number) => { pixelLimit = pixels; measure(); };
+  let sampleFrame = createShaderPixelBudget(tuning.maxPixels, adaptPixels);
   const emissions: {
     birth: number;
     x: number;
@@ -431,7 +436,7 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
     const scale = Math.min(win.devicePixelRatio, tuning.maxDpr) * tuning.resolutionScale;
     const limit = Math.min(
       1,
-      Math.sqrt(tuning.maxPixels / (width * height * scale * scale)),
+      Math.sqrt(pixelLimit / (width * height * scale * scale)),
       4096 / (Math.max(width, height) * scale),
     );
     const w = Math.max(1, Math.floor(width * scale * limit)),
@@ -484,15 +489,19 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
     if (moving() && lastTime) time += Math.max(0, (now - lastTime) / 1000) * tuning.speed * 4;
     lastTime = now;
     if (dirty || now >= nextDraw) {
+      if (moving()) sampleFrame(now);
       gl.useProgram(program);
       gl.viewport(0, 0, canvas.width, canvas.height);
       if (dirty) {
         gl.uniform2f(uniform('uResolution'), width, height);
         for (const [key, name] of Object.entries(scalarUniforms))
           gl.uniform1f(uniform(name), tuning[key as keyof typeof scalarUniforms]);
-        resolveColors();
         gl.uniform2f(uniform('uBufferSize'), canvas.width, canvas.height);
         gl.uniform1i(uniform('uNoise'), 0);
+      }
+      if (colorsDirty) {
+        resolveColors();
+        colorsDirty = false;
       }
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -571,6 +580,7 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
       texture = nextTexture;
       nextTexture = null;
       program = next;
+      colorsDirty = true;
       next = null;
       lost = false;
       measure();
@@ -591,6 +601,7 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
     request(true);
   };
   const recolor = () => {
+    colorsDirty = true;
     request(true);
   };
   const contextLost = (event: Event) => {
@@ -684,6 +695,12 @@ export function createFluidRipplesRenderer(canvas: HTMLCanvasElement, initial: F
   return {
     update(next: FluidRipplesTuning) {
       const normalized = normalizeFluidRipples(next);
+      if (normalized.maxPixels !== tuning.maxPixels) {
+        pixelLimit = normalized.maxPixels;
+        sampleFrame = createShaderPixelBudget(pixelLimit, adaptPixels);
+      }
+      colorsDirty ||= normalized.theme !== tuning.theme || normalized.palette !== tuning.palette ||
+        colorNames.some((key) => normalized[key] !== tuning[key]);
       if (normalized.paused !== tuning.paused) forcedPause = null;
       if (normalized.typing !== tuning.typing) emissions.length = 0;
       tuning = normalized;

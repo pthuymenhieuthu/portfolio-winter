@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useRef, useState } from "react";
 import { Water } from "@paper-design/shaders-react";
 import { InteractiveWater } from "./interactive-water";
 import { ShapePhysics, type ShapePhysicsHandle } from "./reactdrops/shape-physics/shape-physics";
+import { useShaderPixelBudget } from "@/hooks/useShaderPixelBudget";
 
 const artwork = ["figma", "rive", "adobeaftereffects", "capcut", "adobeillustrator", "adobephotoshop"]
   .map((tool) => `/demo/tool-logos/${tool}.svg?v=bubble-soft-rim`);
@@ -17,6 +18,7 @@ export const FloatingToolsWater = forwardRef<ShapePhysicsHandle, { paused?: bool
     const [reduced, setReduced] = useState(false);
     const [small, setSmall] = useState(false);
     const [finePointer, setFinePointer] = useState(false);
+    const pixelBudget = useShaderPixelBudget(host, small ? 350000 : 800000, water && supported && !paused && !reduced);
 
     useEffect(() => {
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -52,13 +54,13 @@ export const FloatingToolsWater = forwardRef<ShapePhysicsHandle, { paused?: bool
             shape="circle" depth="2d" faces={false} followCursor={false} cursorRepulsion
             interactive={finePointer} count={small ? 12 : 24} size={small ? 48 : 70} sizeVariation={0.18}
             gravity={0} spin={0.22} restitution={0.65} friction={0.04} damping={0.35}
-            spawnRate={12} appearanceDuration={0.7} paused={paused}
+            spawnRate={12} appearanceDuration={0.7} paused={paused || !visible}
             aria-label="Floating Figma, Rive, After Effects, CapCut, Illustrator and Photoshop logos. Move your cursor to gently repel logos, or drag one; press R to replay." />
         </div>}
         {water && supported && visible && <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.65]">
-          {finePointer && !reduced && !paused ? <InteractiveWater transparent projectRipple speed={0.35} maxPixelCount={small ? 350000 : 800000} /> : <Water colorBack="#e6f6ff00" colorHighlight="#ffffff" speed={paused || reduced ? 0 : 0.35}
+          {finePointer && !reduced && !paused ? <InteractiveWater transparent projectRipple speed={0.35} maxPixelCount={pixelBudget} /> : <Water colorBack="#e6f6ff00" colorHighlight="#ffffff" speed={paused || reduced ? 0 : 0.35}
             size={1.08} caustic={0.16} waves={0.26} layering={0.62} highlights={0.3} edges={0.3}
-            maxPixelCount={small ? 350000 : 800000} style={{ width: "100%", height: "100%" }} />}
+            maxPixelCount={pixelBudget} style={{ width: "100%", height: "100%" }} />}
         </div>}
       </div>
     );

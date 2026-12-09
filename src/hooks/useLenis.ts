@@ -24,28 +24,40 @@ export function scrollToPosition(top: number) {
 
 export function useLenis() {
   useEffect(() => {
-    // ❌ Bỏ qua nếu đang chạy trên server
-    if (typeof window === "undefined") return;
+    // Keep native scrolling for touch devices and reduced-motion preferences.
+    const smoothScroll = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let dispose = () => {};
+    const sync = () => {
+      dispose();
+      dispose = () => {};
+      if (!smoothScroll.matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    activeLenis = lenis;
-    let frame = 0;
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      activeLenis = lenis;
+      let frame = 0;
 
-    function raf(time: number) {
-      lenis.raf(time);
+      function raf(time: number) {
+        lenis.raf(time);
+        frame = requestAnimationFrame(raf);
+      }
+
       frame = requestAnimationFrame(raf);
-    }
 
-    frame = requestAnimationFrame(raf);
-
+      dispose = () => {
+        cancelAnimationFrame(frame);
+        if (activeLenis === lenis) activeLenis = null;
+        lenis.destroy();
+      };
+    };
+    sync();
+    smoothScroll.addEventListener("change", sync);
     return () => {
-      cancelAnimationFrame(frame);
-      if (activeLenis === lenis) activeLenis = null;
-      lenis.destroy();
+      smoothScroll.removeEventListener("change", sync);
+      dispose();
     };
   }, []);
 }

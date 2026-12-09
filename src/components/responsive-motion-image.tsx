@@ -63,7 +63,7 @@ export function ResponsiveMotionImage({
       alt={alt}
       width={width}
       height={height}
-      unoptimized={unoptimized || Boolean(gifPosterSrc)}
+      unoptimized={unoptimized}
       className={className}
       priority={priority}
       sizes={sizes}
