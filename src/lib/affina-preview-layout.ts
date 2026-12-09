@@ -1,4 +1,4 @@
-// Compact only the questionnaire embedded in the portfolio, not the live site.
+// Style only the questionnaire embedded in the portfolio, not the live site.
 export const affinaPreviewLayout = `<style>
 body:has(.quizp-page-card[data-quizp-page-step^="buoc-"]) { margin:0!important; height:100dvh; overflow:hidden; }
 .affina-quiz-webview-main:has(.quizp-page-card[data-quizp-page-step^="buoc-"]) { padding:0!important; height:100dvh; box-sizing:border-box; overflow:hidden; }
@@ -43,6 +43,13 @@ body:has(.quizp-page-card[data-quizp-page-step^="buoc-"]) { margin:0!important; 
 [data-quizp-page-step^="buoc-"] .quizp-company-box p { font-size:12px; line-height:1.4; margin-bottom:10px; }
 [data-quizp-page-step^="buoc-"] .quizp-provider-control { min-height:44px; padding:8px 12px; font-size:14px; }
 [data-quizp-page-step^="buoc-"] .quizp-error:empty { display:none; }
+/* Step 3 reveals benefit questions after a budget is selected. Keep the
+   existing text and controls at their normal size as the document grows. */
+body:has(.quizp-page-card[data-quizp-page-step="buoc-3"]) { height:auto; min-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+.affina-quiz-webview-main:has(.quizp-page-card[data-quizp-page-step="buoc-3"]) { height:auto; min-height:100dvh; overflow:visible; }
+.quizp-page-shell:has([data-quizp-page-step="buoc-3"]) { display:block; height:auto; min-height:100dvh; }
+.quizp-page-card[data-quizp-page-step="buoc-3"] { width:100%; zoom:1!important; }
+[data-quizp-page-step="buoc-3"] .quizp-body { justify-content:flex-start; }
 @media(max-width:767px) {
   [data-quizp-page-step="buoc-2"] .quizp-form-wrap>.row:has(input[type="radio"]),[data-quizp-page-step="buoc-3"] .quizp-box-wrap>.row:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   [data-quizp-page-step="buoc-2"] .quizp-form-wrap>.row:has(input[type="radio"])>*,[data-quizp-page-step="buoc-3"] .quizp-box-wrap>.row:first-child>* { width:100%; max-width:none; }
@@ -61,6 +68,7 @@ body:has(.quizp-page-card[data-quizp-page-step^="buoc-"]) { margin:0!important; 
 document.addEventListener('DOMContentLoaded',function(){
   var card=document.querySelector('.quizp-page-card[data-quizp-page-step^="buoc-"]');
   if(!card)return;
+  if(card.getAttribute('data-quizp-page-step')==='buoc-3')return;
   var shell=card.parentElement,pending=false;
   function fit(){
     pending=false;
