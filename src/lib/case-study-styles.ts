@@ -1,14 +1,11 @@
 export const caseStudyStyles = {
   eyebrow: "project-section-marker",
-  headerStack: "flex flex-col gap-7",
-  overviewTitle:
-    "max-w-[760px] font-[var(--font-heading)] text-[30px] font-normal leading-[1.2] tracking-normal sm:text-[40px]",
-  sectionTitle:
-    "max-w-[900px] font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]",
-  subsectionTitle:
-    "font-[var(--font-heading)] text-2xl font-normal leading-[1.2] tracking-normal sm:text-[26px]",
-  body: "text-base leading-[1.6] text-[#737373] sm:text-[17px]",
-  bodyInk: "text-base leading-[1.6] text-[#08090a] sm:text-[17px]",
-  sectionStack: "flex scroll-mt-24 flex-col gap-16 sm:gap-20",
-  pageStack: "flex flex-col gap-32 sm:gap-40",
+  headerStack: "cs-heading-group flex flex-col",
+  overviewTitle: "cs-h2",
+  sectionTitle: "cs-h2",
+  subsectionTitle: "cs-h3",
+  body: "cs-body text-[#737373]",
+  bodyInk: "cs-body text-[#08090a]",
+  sectionStack: "cs-section flex flex-col",
+  pageStack: "cs-stack flex flex-col",
 } as const;

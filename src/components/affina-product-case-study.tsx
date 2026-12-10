@@ -1,10 +1,12 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, CornerDownRight, Pause, Play, Star } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { CaseStudyBubbleIconButton } from "./case-study-bubble-icon-button";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
+import { CaseStudySectionNavigation } from "@/components/case-study-section-navigation";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
 import { FounderVisionScene } from "./affina-showcase-scenes";
@@ -30,84 +32,340 @@ const consultationScreens = [
   ["07-comparison", "Compare plans"],
 ].map(([image, title]) => ({src:`/assets/affina/ai-journey/${image}.webp`, title, width:image === "07-comparison" ? 1508 : 1533, height:image === "07-comparison" ? 4096 : 3317}));
 
-function FlowScreens({screens, web = false}: {screens: readonly {src:string;title:string;width:number;height:number}[];web?:boolean}) {
+type FlowPhase = {
+  label: string;
+  startIndex: number;
+};
+
+type FlowScreenItem = {
+  src: string;
+  title: string;
+  description?: string;
+  width: number;
+  height: number;
+};
+
+const productSections = [
+  { id: "affina-background", label: "Context" },
+  { id: "affina-context-title", label: "CS feedback" },
+  { id: "affina-design", label: "Design" },
+  { id: "affina-impact-title", label: "Live data" },
+  { id: "affina-product-next", label: "Next projects" },
+] as const;
+
+function FlowScreens({
+  screens,
+  phases,
+  web = false,
+}: {
+  screens: readonly FlowScreenItem[];
+  phases?: readonly FlowPhase[];
+  web?: boolean;
+}) {
   const root = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [active,setActive] = useState(0);
-  const activeRef = useRef(active);
-  activeRef.current = active;
-  const targetRef = useRef<number | null>(null);
-  const [playing,setPlaying] = useState(true);
-  const [interacting,setInteracting] = useState(false);
-  const id = useId();
-  const move = useCallback((index:number) => {
-    const element=track.current;
-    if(!element) return;
-    const jump = Math.abs(index-activeRef.current)>1;
-    targetRef.current=index;
-    activeRef.current=index;
-    setActive(index);
-    element.scrollTo({left:index*element.clientWidth,behavior:jump || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
-  },[]);
-  useEffect(()=>{
-    const element=root.current;
-    if(!element || !playing || interacting) return;
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer:ReturnType<typeof setInterval>|undefined;
-    let visible=false;
-    const update=()=>{
-      if(timer) clearInterval(timer);
-      timer=undefined;
-      if(visible && !document.hidden && !reduced.matches) timer=setInterval(()=>{
-        const rail=track.current;
-        if(rail) move((activeRef.current+1)%screens.length);
-      },3500);
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
+  const [offset, setOffset] = useState(0);
+  const [isNarrow, setIsNarrow] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [interacting, setInteracting] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  const resolvedSteps = (phases ?? screens.map((screen, index) => ({
+    label: screen.title,
+    startIndex: index,
+  }))).map((phase, index, list) => {
+    const nextStart = list[index + 1]?.startIndex ?? screens.length;
+    return {
+      label: phase.label,
+      screens: screens.slice(phase.startIndex, nextStart),
     };
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();},{threshold:.35});
-    observer.observe(element);
-    reduced.addEventListener("change",update);
-    document.addEventListener("visibilitychange",update);
-    return ()=>{if(timer) clearInterval(timer);observer.disconnect();reduced.removeEventListener("change",update);document.removeEventListener("visibilitychange",update);};
-  },[playing,interacting,move,screens.length]);
-  useEffect(()=>{
-    const rail=track.current;
-    if(!rail) return;
-    const observer=new ResizeObserver(()=>{rail.scrollLeft=activeRef.current*rail.clientWidth;});
-    observer.observe(rail);
-    return ()=>observer.disconnect();
-  },[]);
-  return <div ref={root} className={story.flowStage} onMouseEnter={()=>setInteracting(true)} onMouseLeave={()=>setInteracting(false)} onFocusCapture={()=>setInteracting(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setInteracting(false);}}>
-    <div ref={track} id={id} className={story.screenTrack} onPointerDown={()=>{setPlaying(false);targetRef.current=null;}} onScroll={event=>{
-      const rail=event.currentTarget;
-      if(targetRef.current!==null){
-        if(Math.abs(rail.scrollLeft-targetRef.current*rail.clientWidth)<1) targetRef.current=null;
-        return;
+  });
+
+  const safeStepIndex = Math.min(activeStepIndex, Math.max(0, resolvedSteps.length - 1));
+  const currentStep = resolvedSteps[safeStepIndex];
+  const stepScreens = currentStep?.screens ?? [];
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setIsNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const visibleCount = web || isNarrow ? 1 : Math.min(3, Math.max(1, stepScreens.length));
+  const maxOffset = Math.max(0, stepScreens.length - visibleCount);
+  const safeOffset = Math.min(offset, maxOffset);
+
+  const stateRef = useRef({
+    safeStepIndex,
+    safeOffset,
+    maxOffset,
+    stepCount: resolvedSteps.length,
+    visibleCount,
+  });
+  stateRef.current = {
+    safeStepIndex,
+    safeOffset,
+    maxOffset,
+    stepCount: resolvedSteps.length,
+    visibleCount,
+  };
+
+  const selectStep = useCallback((stepIdx: number) => {
+    setActiveStepIndex(stepIdx);
+    setOffset(0);
+  }, []);
+
+  const stepNext = useCallback(() => {
+    const s = stateRef.current;
+    if (s.safeOffset < s.maxOffset) {
+      setOffset(s.safeOffset + 1);
+      return;
+    }
+    const nextStep = (s.safeStepIndex + 1) % s.stepCount;
+    setActiveStepIndex(nextStep);
+    setOffset(0);
+  }, []);
+
+  const stepPrev = useCallback(() => {
+    const s = stateRef.current;
+    if (s.safeOffset > 0) {
+      setOffset(s.safeOffset - 1);
+      return;
+    }
+    const prevStep = (s.safeStepIndex - 1 + s.stepCount) % s.stepCount;
+    const prevScreens = resolvedSteps[prevStep]?.screens ?? [];
+    const prevVisible = web || isNarrow ? 1 : Math.min(3, Math.max(1, prevScreens.length));
+    setActiveStepIndex(prevStep);
+    setOffset(Math.max(0, prevScreens.length - prevVisible));
+  }, [isNarrow, resolvedSteps, web]);
+
+  useEffect(() => {
+    const element = root.current;
+    if (!element || !playing || interacting) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let visible = false;
+
+    const update = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+      if (visible && !document.hidden && !reduced.matches) {
+        timer = setInterval(() => {
+          const s = stateRef.current;
+          if (s.maxOffset > 0) {
+            setOffset((prev) => (prev < s.maxOffset ? prev + 1 : 0));
+          } else if (s.stepCount > 1) {
+            setActiveStepIndex((prev) => (prev + 1) % s.stepCount);
+            setOffset(0);
+          }
+        }, 3200);
       }
-      const next=Math.max(0,Math.min(screens.length-1,Math.round(rail.scrollLeft/rail.clientWidth)));
-      activeRef.current=next;
-      setActive(next);
-    }}>
-      {screens.map((screen,index)=><figure key={screen.src} className={story.screenSlide} aria-label={`${index+1}. ${screen.title}`}>
-        {web ? <SilverDesktop className={story.flowDesktop} screenLabel={`Scroll ${screen.title}`}>
-          <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized className={story.deviceArtwork} sizes="(max-width:600px) 80vw, 480px"/>
-        </SilverDesktop> : <SilverPhone className={story.flowPhone} alt={screen.title}>
-          <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized className={story.deviceArtwork} sizes="220px"/>
-        </SilverPhone>}
-      </figure>)}
-    </div>
-    <p className={story.screenCaption}>{screens[active].title}</p>
-    <div className={story.screenControls}>
-      <CaseStudyBubbleIconButton aria-label="Previous screen" onClick={()=>{setPlaying(false);move((activeRef.current+screens.length-1)%screens.length);}}><ChevronLeft size={18} aria-hidden="true"/></CaseStudyBubbleIconButton>
-      <div className={story.pagination}>
-        <span>{active+1} / {screens.length}</span>
-        <div className={story.screenDots} aria-label="Choose screen">
-          {screens.map((screen,index)=><button type="button" key={screen.src} aria-label={`Show ${screen.title}`} aria-current={active===index ? "true" : undefined} onClick={()=>{setPlaying(false);move(index);}}><span/></button>)}
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        update();
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(element);
+    reduced.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      if (timer) clearInterval(timer);
+      observer.disconnect();
+      reduced.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [playing, interacting]);
+
+  const activeWindowScreens = stepScreens.slice(safeOffset, safeOffset + visibleCount);
+  const windowTitles = activeWindowScreens.map((screen) => screen.title).join(" · ");
+  const hasMultipleSlides = screens.length > 1;
+
+  return (
+    <div
+      ref={root}
+      className={story.flowStage}
+      onMouseEnter={() => setInteracting(true)}
+      onMouseLeave={() => setInteracting(false)}
+      onFocusCapture={() => setInteracting(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
+      }}
+    >
+      <div className={story.flowHeader}>
+        <div
+          className={story.stepProgressBar}
+          role="group"
+          aria-label="Flow steps"
+          style={{ "--flow-steps": resolvedSteps.length } as React.CSSProperties}
+        >
+          {resolvedSteps.map((step, index) => {
+            const isCurrent = index === safeStepIndex;
+            const isDone = index < safeStepIndex;
+            const totalInStep = Math.max(1, step.screens.length);
+            const fillPercent = isDone
+              ? 100
+              : isCurrent
+                ? Math.min(100, Math.round(((safeOffset + visibleCount) / totalInStep) * 100))
+                : 0;
+            return (
+              <button
+                key={step.label}
+                type="button"
+                aria-label={`Step ${index + 1}: ${step.label}`}
+                aria-current={isCurrent ? "step" : undefined}
+                title={`Step ${index + 1}: ${step.label}`}
+                onClick={() => {
+                  setPlaying(false);
+                  selectStep(index);
+                }}
+                className={story.stepSegment}
+                data-state={isCurrent ? "active" : isDone ? "done" : "upcoming"}
+              >
+                <span className={story.stepTrack} aria-hidden="true">
+                  <span className={story.stepFill} style={{ width: `${fillPercent}%` }} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className={story.stepTitleRow}>
+          <h4 className={story.screenCaption}>
+            Step {safeStepIndex + 1}: {currentStep?.label}
+          </h4>
+          <p className={story.screenDescription}>
+            {stepScreens.length > 1
+              ? `${windowTitles} (${safeOffset + 1}–${Math.min(stepScreens.length, safeOffset + visibleCount)} of ${stepScreens.length} screens)`
+              : activeWindowScreens[0]?.description || windowTitles}
+          </p>
         </div>
       </div>
-      <CaseStudyBubbleIconButton aria-label="Next screen" onClick={()=>{setPlaying(false);move((activeRef.current+1)%screens.length);}}><ChevronRight size={18} aria-hidden="true"/></CaseStudyBubbleIconButton>
-      <CaseStudyBubbleIconButton aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={()=>{setPlaying(!playing);setInteracting(false);}}>{playing ? <Pause size={16} aria-hidden="true"/> : <Play size={16} aria-hidden="true"/>}</CaseStudyBubbleIconButton>
+
+      <div className={story.screenViewport}>
+        {hasMultipleSlides && (
+          <div className={story.navArrowLeft}>
+            <CaseStudyBubbleIconButton
+              aria-label="Previous screen"
+              onClick={() => {
+                setPlaying(false);
+                stepPrev();
+              }}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </CaseStudyBubbleIconButton>
+          </div>
+        )}
+
+        <div className={story.screenTrack}>
+          <motion.div
+            className={story.screenTrackInner}
+            animate={{ x: `-${(safeOffset * 100) / visibleCount}%` }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 240, damping: 28, mass: 0.75 }
+            }
+          >
+            {stepScreens.map((screen, index) => (
+              <figure
+                key={screen.src}
+                className={story.screenSlide}
+                style={{ flex: `0 0 ${100 / visibleCount}%` }}
+                aria-label={`${index + 1}. ${screen.title}`}
+              >
+                {web ? (
+                  <SilverDesktop className={story.flowDesktop} screenLabel={`Scroll ${screen.title}`}>
+                    <Image
+                      src={screen.src}
+                      alt={screen.title}
+                      width={screen.width}
+                      height={screen.height}
+                      unoptimized
+                      className={story.deviceArtwork}
+                      sizes="(max-width:600px) 80vw, 480px"
+                    />
+                  </SilverDesktop>
+                ) : (
+                  <SilverPhone className={story.flowPhone} alt={screen.title}>
+                    <Image
+                      src={screen.src}
+                      alt={screen.title}
+                      width={screen.width}
+                      height={screen.height}
+                      unoptimized
+                      className={story.deviceArtwork}
+                      sizes="220px"
+                    />
+                  </SilverPhone>
+                )}
+                <figcaption className={story.slideCaption}>{screen.title}</figcaption>
+              </figure>
+            ))}
+          </motion.div>
+        </div>
+
+        {hasMultipleSlides && (
+          <div className={story.navArrowRight}>
+            <CaseStudyBubbleIconButton
+              aria-label="Next screen"
+              onClick={() => {
+                setPlaying(false);
+                stepNext();
+              }}
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </CaseStudyBubbleIconButton>
+          </div>
+        )}
+      </div>
+
+      {hasMultipleSlides && (
+        <div className={story.screenControls}>
+          <div className={story.pagination}>
+            <span>
+              {stepScreens.length > 1
+                ? `${safeOffset + 1}–${Math.min(stepScreens.length, safeOffset + visibleCount)} / ${stepScreens.length}`
+                : `${safeStepIndex + 1} / ${resolvedSteps.length}`}
+            </span>
+            {maxOffset > 0 && (
+              <div className={story.screenDots} aria-label="Choose slide position">
+                {Array.from({ length: maxOffset + 1 }, (_, dotIndex) => (
+                  <button
+                    type="button"
+                    key={dotIndex}
+                    aria-label={`Show screens ${dotIndex + 1} to ${dotIndex + visibleCount}`}
+                    aria-current={safeOffset === dotIndex ? "true" : undefined}
+                    onClick={() => {
+                      setPlaying(false);
+                      setOffset(dotIndex);
+                    }}
+                  >
+                    <span />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {(maxOffset > 0 || resolvedSteps.length > 1) && (
+            <CaseStudyBubbleIconButton
+              aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+              onClick={() => {
+                setPlaying(!playing);
+                setInteracting(false);
+              }}
+            >
+              {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+            </CaseStudyBubbleIconButton>
+          )}
+        </div>
+      )}
     </div>
-  </div>;
+  );
 }
 
 const consultationUrl = "https://www.affina.com.vn/ai/goi-y-bao-hiem/buoc-1/?platform=webview&affina_set_lang=en";
@@ -134,14 +392,9 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   const Container = embedded ? "div" : "main";
   return <Container className={styles.page}>
+    {!embedded && <CaseStudySectionNavigation heroId="affina-product-overview" sections={productSections} />}
     {!embedded && <ProjectCaseStudyHero id="affina-product-overview" title="Affina — Product Design [P2]" titleLines={["Affina —", "Product Design [P2]"]} role="Product Designer" scope="AI consultation, healthcare, family insurance" status="Design exploration" outcome="Web and mobile interfaces" colors={projectMeshPalettes.affina} backgroundSrc="/assets/affina-partner-flow/partner-thumbnail.png" appearance="light" summary="AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web." previousPart={{href:"/blog/affina",label:"Brand Rebuild [P1]"}} links={[{href:"https://www.affina.com.vn/ai/",label:"Affina AI",icon:"website"}]} alignHeroContent metadataWidth="wide"/>}
     <div className={`${styles.body} ${story.body}`}>
-      <nav className={story.contents} aria-label="Affina case study sections">
-        <a href="#affina-background">Context</a>
-        <a href="#affina-context-title">CS feedback</a>
-        <a href="#affina-design">Design</a>
-        <a href="#affina-impact-title">Live data</a>
-      </nav>
       <div className={`${styles.stack} ${story.stack}`}>
         <section id="affina-background" className={story.background} aria-labelledby="affina-background-title">
           <span className="project-section-marker">Context</span>
@@ -162,10 +415,9 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
           <h2 className={styles.heading} id="affina-context-title">High ratings, recurring task friction</h2>
           <p className={styles.intro}>Customer feedback collected by Affina’s CS team showed a 4.13/5 average, but almost 1 in 10 ratings were still 1–2 stars.</p>
           <dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl>
-          <p className={styles.source}>CS dashboard · {affinaCaseContext.experience.period} · Existing-product ratings, not redesign outcomes.</p>
           <div className={story.findings}>
             <div>
-              <h3>Where the friction appeared</h3>
+              <h3 className={story.subIdeaHeading}><span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={14} /></span><span>Where the friction appeared</span></h3>
               <p>Performance, bank details and verification were the three most frequent issue themes. Complex steps and language were a smaller, recurring theme.</p>
               <ul className={story.issueList}>
                 {affinaCxEvidence.issues.slice(0, 4).map(issue => <li key={issue.label}>
@@ -173,14 +425,12 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
                   <span className={story.issueTrack} aria-hidden="true"><span style={{width:`${issue.share / 32 * 100}%`}}/></span>
                 </li>)}
               </ul>
-              <p className={story.issueSource}>Earlier CS snapshot · {affinaCxEvidence.reviewedAt} · Percentages use the {affinaCxEvidence.issueSummaryComments}-comment issue summary. Themes overlap.</p>
             </div>
             <div className={story.designConnection}>
-              <h3>What this means for the design</h3>
+              <h3 className={story.subIdeaHeading}><span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={14} /></span><span>What this means for the design</span></h3>
               <p>Complex steps and language appeared in {affinaCxEvidence.issues[3].count} comments ({affinaCxEvidence.issues[3].share}%). This points to clarity as one area to investigate, alongside performance, bank details and verification.</p>
               <p>The consultation and purchase screens here use four focused questions, side-by-side plan comparison, and a family review with editable members.</p>
               <a className={styles.textLink} href="#affina-ai">See the consultation screens →</a>
-              <p className={story.scopeNote}>These screens cover consultation and purchase. The CS feedback concerns the wider claim experience; it does not establish that these designs resolved the reported issues.</p>
             </div>
           </div>
         </section>
@@ -189,8 +439,15 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <span className="project-section-marker">01 · AI consultation</span>
             <h2 className={styles.heading} id="affina-ai-title">AI-assisted insurance consultation</h2>
             <p className={styles.intro}>Four focused questions about the coverage the customer needs, followed by recommendations and a side-by-side plan comparison.</p>
-            <ol className={story.flowRoute} aria-label="Consultation flow">{["Survey","Matching","Recommend","Compare"].map(step=><li key={step}>{step}</li>)}</ol>
-            <FlowScreens screens={consultationScreens}/>
+            <FlowScreens
+              screens={consultationScreens}
+              phases={[
+                { label: "Survey", startIndex: 0 },
+                { label: "Matching", startIndex: 5 },
+                { label: "Recommend", startIndex: 6 },
+                { label: "Compare", startIndex: 7 },
+              ]}
+            />
             <a className={story.prototypeButton} href={consultationUrl} target="_blank" rel="noopener noreferrer">See prototype ↗</a>
           </section>
           <section id="affina-healthcare" className={story.flowSection} aria-labelledby="affina-healthcare-title">
@@ -209,27 +466,44 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p>
             <details className={story.disclosure}><summary>Compare the two purchase journeys</summary><div className={story.expanded}><FamilyJourney /></div></details>
             <p className={styles.source}>Sample data</p>
-            <section className={story.purchaseFlow} aria-labelledby="affina-pro-title">
-              <h3 className={story.panelTitle} id="affina-pro-title">Sales-assisted · Affina Pro</h3>
-              <p className={styles.intro}>Sales can build a family application while keeping every insured member visible and editable.</p>
-              <ol className={story.flowRoute} aria-label="Sales-assisted flow">{["Sales fills data","Sales prepares order","Customer confirms","Payment"].map(step=><li key={step}>{step}</li>)}</ol>
-              <FlowScreens screens={salesAssistedArtwork}/>
-              <button className={story.prototypeButton} type="button" onClick={()=>setActivePrototype("pro")}>See prototype ↗</button>
-            </section>
-            <section className={story.purchaseFlow} aria-labelledby="affina-web-title">
-              <h3 className={story.panelTitle} id="affina-web-title">Self-service · Web App</h3>
-              <p className={styles.intro}>Customers can choose a plan, add family members, and review the policy themselves.</p>
-              <ol className={story.flowRoute} aria-label="Self-service flow">{["Customer selects plan","Customer fills data","Customer completes info","Payment"].map(step=><li key={step}>{step}</li>)}</ol>
-              <FlowScreens screens={selfServiceArtwork} web/>
-              <button className={story.prototypeButton} type="button" onClick={()=>setActivePrototype("web")}>See prototype ↗</button>
-            </section>
+            <div className={story.familySubFlows}>
+              <section className={story.purchaseFlow} aria-labelledby="affina-pro-title">
+                <h3 className={`${story.panelTitle} ${story.subIdeaHeading}`} id="affina-pro-title"><span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={15} /></span><span>Sales-assisted · Affina Pro</span></h3>
+                <p className={styles.intro}>Sales can build a family application while keeping every insured member visible and editable.</p>
+                <FlowScreens
+                  screens={salesAssistedArtwork}
+                  phases={[
+                    { label: "Sales fills data", startIndex: 0 },
+                    { label: "Sales prepares order", startIndex: 5 },
+                    { label: "Customer confirms", startIndex: 6 },
+                    { label: "Payment", startIndex: 7 },
+                  ]}
+                />
+                <button className={story.prototypeButton} type="button" onClick={()=>setActivePrototype("pro")}>See prototype ↗</button>
+              </section>
+              <section className={story.purchaseFlow} aria-labelledby="affina-web-title">
+                <h3 className={`${story.panelTitle} ${story.subIdeaHeading}`} id="affina-web-title"><span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={15} /></span><span>Self-service · Web App</span></h3>
+                <p className={styles.intro}>Customers can choose a plan, add family members, and review the policy themselves.</p>
+                <FlowScreens
+                  screens={selfServiceArtwork}
+                  phases={[
+                    { label: "Customer selects plan", startIndex: 0 },
+                    { label: "Customer fills data", startIndex: 3 },
+                    { label: "Customer completes info", startIndex: 5 },
+                    { label: "Payment", startIndex: 6 },
+                  ]}
+                  web
+                />
+                <button className={story.prototypeButton} type="button" onClick={()=>setActivePrototype("web")}>See prototype ↗</button>
+              </section>
+            </div>
           </section>
         </section>
         <section className={`${styles.impact} ${story.liveData}`} aria-labelledby="affina-impact-title">
           <span className="project-section-marker">Live product data</span>
           <div className={styles.impactHeader}>
             <h2 className={styles.heading} id="affina-impact-title">30-day web funnel snapshot</h2>
-            <p>Measured on the earlier live web flow. These figures do not measure the newer screens shown above.</p>
+            <p>Measured on the earlier live web flow.</p>
           </div>
           <dl className={`${styles.impactNumbers} ${story.metrics}`}>
             <div><dd>2,046</dd><dt>Sessions</dt></div>

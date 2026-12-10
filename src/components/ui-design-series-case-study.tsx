@@ -120,7 +120,7 @@ function CaseImage({
   const [width, height] = assetDimensions[src] ?? [1440, 810];
 
   return (
-    <CaseStudyBubbleCard staticFilm className="overflow-hidden">
+    <CaseStudyBubbleCard staticFilm radiusRole="media" className="overflow-hidden">
       <ImageZoom>
         <ResponsiveMotionImage
           src={src}
@@ -208,7 +208,7 @@ function NextProjectCard({
 
 export function UiDesignSeriesCaseStudy() {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#f7f7f8] font-sans text-[#08090a]">
+    <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f7f7f8] font-sans text-[#08090a]">
       <SeriesStickyIndicator />
 
       <ProjectCaseStudyHero
@@ -233,8 +233,8 @@ export function UiDesignSeriesCaseStudy() {
         titleLines={["Mingg Challenge —", "One Landing Page a Week"]}
       />
 
-      <section className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-32 px-5 pb-24 pt-[120px] sm:gap-40 sm:px-8 lg:pb-36">
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="series-context">
+      <section className="cs-measure cs-stack relative z-10 pb-24 lg:pb-36">
+        <CaseStudyRevealSection className="cs-section" id="series-context">
 
 
           <CaseStudyStatementReveal className="tracking-[-1px]" text="One landing page per week, shaped by a different brief." />
@@ -251,8 +251,8 @@ export function UiDesignSeriesCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="max-w-[860px] scroll-mt-24" id="series-brief">
-          <p className="text-base italic leading-[1.8] text-[#62666b] sm:text-[17px]">
+        <CaseStudyRevealSection className="cs-section" id="series-brief">
+          <p className="cs-body italic text-[#62666b]">
             For one week of the Mingg UI Design Challenge, the competition brief
             was to design a fundraising-ready landing page for a pre-MVP AI
             design partner, under the theme “Design faster, think smarter with an
@@ -266,12 +266,12 @@ export function UiDesignSeriesCaseStudy() {
           </p>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="series-process">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="series-process">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Design Process
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               My Design Process during Chande
             </h2>
           </div>
@@ -296,25 +296,27 @@ export function UiDesignSeriesCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="series-picks">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="series-picks">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Top Picks
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Top Picks from the Challenge
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               Please check the screen size note — there was limited time for full responsiveness.
             </p>
           </div>
 
+          <div className="cs-media-breakout">
           <CaseStudyImageGallery label="UI Design Series top picks" linkPreviewLabel="Open prototype"
             images={topPicks.map(item => ({ src: item.image, alt: item.title, href: item.href,
               title: item.title,
               width: assetDimensions[item.image]?.[0] ?? 1440,
               height: assetDimensions[item.image]?.[1] ?? 810,
             }))} />
+          </div>
         </CaseStudyRevealSection>
 
         <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-8 sm:gap-10" id="series-next">

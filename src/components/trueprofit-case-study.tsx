@@ -120,7 +120,7 @@ function CaseImage({
   const [width, height] = assetDimensions[src] ?? [1440, 810];
 
   return (
-    <CaseStudyBubbleCard staticFilm className="overflow-hidden">
+    <CaseStudyBubbleCard staticFilm radiusRole="media" className="overflow-hidden">
       <ImageZoom>
         <ResponsiveMotionImage
           src={src}
@@ -211,7 +211,7 @@ function NextProjectCard({
 
 export function TrueProfitCaseStudy() {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#f7f7f8] font-sans text-[#08090a]">
+    <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f7f7f8] font-sans text-[#08090a]">
       <TrueProfitStickyIndicator />
 
       <ProjectCaseStudyHero
@@ -236,8 +236,8 @@ export function TrueProfitCaseStudy() {
         titleLines={["TrueProfit — Rethinking", "Shopify Onboarding"]}
       />
 
-      <section className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-32 px-5 pb-24 pt-[120px] sm:gap-40 sm:px-8 lg:pb-36">
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="trueprofit-work">
+      <section className="cs-measure cs-stack relative z-10 pb-24 lg:pb-36">
+        <CaseStudyRevealSection className="cs-section" id="trueprofit-work">
 
 
           <CaseStudyStatementReveal className="tracking-[-1px]" text="Translate abstract product goals into clear visual storytelling while staying aligned with the existing design system and marketing direction." />
@@ -246,12 +246,12 @@ export function TrueProfitCaseStudy() {
 
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Project scope
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Two design tasks
             </h2>
           </div>
@@ -287,12 +287,12 @@ export function TrueProfitCaseStudy() {
           </CaseStudyBubbleCard>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="trueprofit-task-01">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="trueprofit-task-01">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Task 01
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Landing Page Support
             </h2>
           </div>
@@ -341,15 +341,15 @@ export function TrueProfitCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="trueprofit-task-02">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="trueprofit-task-02">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Task 02
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Onboarding Illustrations
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               The existing onboarding flow felt disconnected from the branding
               on trueprofit.io. A high skip rate and low survey completion gave
               the internal team less insight, while the illustrations focused too

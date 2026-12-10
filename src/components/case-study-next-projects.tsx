@@ -30,8 +30,8 @@ function NextProjectCard({ project, featured = false }: { project: RelatedProjec
 export function CaseStudyNextProjects({ currentHref, id }: { currentHref: string; id: string }) {
   const projects = getNextProjects(DATA.projects, currentHref);
   return (
-    <section id={id} className="flex scroll-mt-24 flex-col gap-8 sm:gap-10">
-      <div className="flex flex-col gap-5"><span className={caseStudyStyles.eyebrow}>Next projects</span><h2 className={caseStudyStyles.sectionTitle}>Keep exploring the work</h2></div>
+    <section id={id} className="cs-section">
+      <div className="cs-heading-group"><span className={caseStudyStyles.eyebrow}>Next projects</span><h2 className={caseStudyStyles.sectionTitle}>Keep exploring the work</h2></div>
       {projects[0] && <NextProjectCard project={projects[0]} featured />}
       <div className="grid gap-6 md:grid-cols-2">{projects.slice(1).map(project => <NextProjectCard project={project} key={project.href} />)}</div>
     </section>

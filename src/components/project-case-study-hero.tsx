@@ -3,11 +3,20 @@
 import { ExternalLink, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { ProjectMockupBackground } from "@/components/affina-mockup-hero";
-import { cn } from "@/lib/utils";
-
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useLayoutEffect, useRef, useState } from "react";
+import {
+  HeroRippleContext,
+  HeroRippleOpacityContext,
+  ProjectMockupBackground,
+} from "@/components/affina-mockup-hero";
+import { useCaseStudyUiRules } from "@/components/case-study-ui-rules-provider";
 import { Icons } from "@/components/icons";
 
 export type ProjectHeroLink = {
@@ -20,17 +29,17 @@ export type ProjectHeroLink = {
 type ProjectCaseStudyHeroProps = {
   id: string;
   title: string;
-  titleLines: readonly [string, string];
-  role: string;
-  scope: string;
-  status: string;
-  outcome: string;
-  colors: string[];
+  titleLines?: readonly [string, string];
+  role?: string;
+  scope?: string;
+  status?: string;
+  outcome?: string;
+  colors?: string[];
   links?: readonly ProjectHeroLink[];
   previousPart?: Pick<ProjectHeroLink, "href" | "label">;
   delay?: number;
   summary?: React.ReactNode;
-  summaryLines?: readonly [string, string, string];
+  summaryLines?: readonly string[];
   background?: React.ReactNode;
   backgroundSrc?: string;
   posterSrc?: string;
@@ -54,7 +63,6 @@ function LinkIcon({ icon }: { icon: ProjectHeroLink["icon"] }) {
 export function ProjectCaseStudyHero({
   id,
   title,
-  titleLines,
   role,
   scope,
   status,
@@ -64,108 +72,366 @@ export function ProjectCaseStudyHero({
   background,
   backgroundSrc,
   posterSrc,
-  appearance = "light",
-  desktopTitleSize = 52,
-  glassTone = "silver",
   links = [],
   previousPart,
-  alignHeroContent = false,
-  metadataWidth = "standard",
 }: ProjectCaseStudyHeroProps) {
+  const { rules } = useCaseStudyUiRules();
   const reduceMotion = useReducedMotion();
   const hasBackground = Boolean(background || backgroundSrc);
-  const isLight = hasBackground && appearance === "light";
   const isAnimated = Boolean(backgroundSrc?.match(/\.gif(?:[?#]|$)/i));
-  const mediaSrc = isAnimated && !reduceMotion ? backgroundSrc : posterSrc || backgroundSrc;
-  const heading = useRef<HTMLHeadingElement>(null);
-  const [titleSize, setTitleSize] = useState<number>();
+  const mediaSrc =
+    isAnimated && !reduceMotion ? backgroundSrc : posterSrc || backgroundSrc;
 
-  useEffect(() => {
-    const element = heading.current;
-    if (!element) return;
-    const fit = () => {
-      const base = window.matchMedia("(min-width: 640px)").matches ? desktopTitleSize : 36;
-      const current = parseFloat(getComputedStyle(element).fontSize);
-      const widest = Math.max(...Array.from(element.children, (line) => line.getBoundingClientRect().width));
-      if (!widest || !element.clientWidth) return;
-      setTitleSize(Math.floor(Math.min(base, element.clientWidth * current / widest) * 100) / 100);
+  const runwayRef = useRef<HTMLElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [geometry, setGeometry] = useState<{
+    fullW: number;
+    fullH: number;
+    targetW: number;
+    targetScale: number;
+    scaledH: number;
+    topMargin: number;
+    shrinkScroll: number;
+    deadSpace: number;
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    if (!hasBackground) return;
+
+    const measure = () => {
+      const runway = runwayRef.current;
+      const targetBox = measureRef.current;
+      if (!runway || !targetBox) return;
+
+      const fullW = runway.clientWidth || window.innerWidth;
+      const fullH = Math.max(
+        440,
+        Math.round(window.innerHeight * (rules.heroInitialHeightVh / 100))
+      );
+      const targetW = Math.min(
+        fullW,
+        targetBox.clientWidth || Math.min(fullW - 40, 680)
+      );
+      const targetScale = fullW > 0 ? Math.min(1, targetW / fullW) : 1;
+      const scaledH = Math.round(fullH * targetScale);
+      const topMargin = Math.min(
+        rules.heroTopMarginPx,
+        Math.max(48, fullH - scaledH - 24)
+      );
+      const deadSpace = Math.max(0, fullH - topMargin - scaledH);
+      const shrinkScroll = Math.max(rules.heroShrinkScrollPx, deadSpace + 24);
+
+      setGeometry({
+        fullW,
+        fullH,
+        targetW,
+        targetScale,
+        scaledH,
+        topMargin,
+        shrinkScroll,
+        deadSpace,
+      });
     };
-    const observer = new ResizeObserver(fit);
-    observer.observe(element);
-    let mounted = true;
-    void document.fonts.ready.then(() => { if (mounted) fit(); });
-    fit();
-    return () => { mounted = false; observer.disconnect(); };
-  }, [titleLines, desktopTitleSize]);
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (runwayRef.current) observer.observe(runwayRef.current);
+    if (measureRef.current) observer.observe(measureRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [
+    hasBackground,
+    rules.contentSpan,
+    rules.tabletContentSpan,
+    rules.gridColumns,
+    rules.gridGutter,
+    rules.gridMaxWidth,
+    rules.gridMarginDesktop,
+    rules.gridMarginMobile,
+    rules.heroInitialHeightVh,
+    rules.heroTopMarginPx,
+    rules.heroShrinkScrollPx,
+  ]);
+
+  const { scrollYProgress } = useScroll({
+    target: runwayRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.3,
+    restDelta: 0.001,
+  });
+
+  const targetScale = geometry?.targetScale ?? 1;
+  const topMargin = geometry?.topMargin ?? rules.heroTopMarginPx;
+
+  const scale = useTransform(smoothProgress, [0, 1], [1, targetScale]);
+  const y = useTransform(smoothProgress, [0, 1], [0, topMargin]);
+  const borderRadius = useTransform(
+    smoothProgress,
+    [0, 1],
+    [
+      rules.heroInitialRadiusPx,
+      targetScale > 0 ? rules.heroShrunkRadiusPx / targetScale : rules.heroShrunkRadiusPx,
+    ]
+  );
+  const borderOpacity = useTransform(smoothProgress, [0, 0.25, 1], [0, 0.5, 1]);
+  const rippleThreshold = Math.max(0.06, rules.heroDisableRippleThreshold);
+  const rippleOpacity = useTransform(smoothProgress, [0, rippleThreshold], [1, 0]);
+  const titleOpacity = useTransform(smoothProgress, [0.3, 0.92], [0.2, 1]);
+  const titleY = useTransform(smoothProgress, [0.3, 1], [18, 0]);
+
+  const metaItems = [
+    ["Role", role],
+    ["Scope", scope],
+    ["Status", status],
+  ].filter((entry): entry is [string, string] => Boolean(entry[1]));
+
+  const hasMetadata = metaItems.length > 0 || Boolean(outcome);
+
+  const runwayStyle =
+    reduceMotion
+      ? {
+          height: geometry
+            ? `${geometry.topMargin + geometry.scaledH}px`
+            : "auto",
+          paddingTop: geometry ? `${geometry.topMargin}px` : "var(--cs-hero-top-margin, 112px)",
+        }
+      : {
+          height: geometry
+            ? `${geometry.fullH + geometry.shrinkScroll}px`
+            : "var(--cs-hero-initial-h, 92dvh)",
+          minHeight: "440px",
+        };
 
   return (
     <>
-    <header id={id} data-project-hero="true" className={hasBackground ? cn("relative isolate flex h-[100dvh] w-full items-end overflow-hidden", isLight ? "bg-white text-[#111827]" : "bg-black text-white") : "text-[#1d1d1d]"}>
-      {hasBackground && (
-        <>
-          {background || (mediaSrc && (
-            <div className={isLight ? "absolute inset-x-0 top-0 h-[55%] [mask-image:linear-gradient(to_bottom,#000_0%,#000_70%,transparent_100%)] sm:inset-0 sm:h-full sm:[mask-image:none]" : "contents"}>
-              {isAnimated
-                ? <Image src={mediaSrc} alt="" fill unoptimized priority sizes="100vw" className="pointer-events-none select-none object-cover object-center" />
-                : <ProjectMockupBackground src={mediaSrc} />}
+      {hasBackground ? (
+        <header
+          ref={runwayRef}
+          id={id}
+          data-project-hero="true"
+          className="relative w-full"
+          style={runwayStyle}
+        >
+          {reduceMotion ? (
+            <div
+              className="mx-auto relative overflow-hidden bg-[#eef3f8]"
+              style={{
+                width: geometry ? `${geometry.targetW}px` : "var(--cs-content-w)",
+                height: geometry ? `${geometry.scaledH}px` : "480px",
+                borderRadius: `${rules.heroShrunkRadiusPx}px`,
+                boxShadow: rules.heroShowBorder
+                  ? "inset 0 0 0 1px rgba(15, 23, 42, 0.1)"
+                  : undefined,
+              }}
+            >
+              <HeroRippleContext.Provider value={false}>
+                {background ||
+                  (mediaSrc &&
+                    (isAnimated ? (
+                      <Image
+                        src={mediaSrc}
+                        alt={title}
+                        fill
+                        unoptimized
+                        priority
+                        sizes="100vw"
+                        className="pointer-events-none select-none object-cover object-center"
+                      />
+                    ) : (
+                      <ProjectMockupBackground
+                        src={mediaSrc}
+                        alt={title}
+                        rippleActive={false}
+                      />
+                    )))}
+              </HeroRippleContext.Provider>
             </div>
-          ))}
-          {isLight ? (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(255,255,255,0.70)_0%,rgba(255,255,255,0.28)_36%,transparent_68%),radial-gradient(ellipse_75%_48%_at_0%_85%,rgba(255,255,255,0.82),transparent),linear-gradient(180deg,rgba(255,255,255,0.42)_0%,rgba(255,255,255,0.18)_34%,rgba(255,255,255,0.38)_58%,rgba(255,255,255,0.95)_100%)]" />
           ) : (
-            <>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-black/60" />
-              <div aria-hidden="true" className="project-hero-reading-backdrop pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[min(85%,560px)]" />
-              <div aria-hidden="true" className="project-hero-noise pointer-events-none absolute inset-0 z-[2]" />
-            </>
+            <div
+              className="sticky top-0 flex w-full items-start justify-center overflow-hidden"
+              style={{
+                height: geometry
+                  ? `${geometry.fullH}px`
+                  : "var(--cs-hero-initial-h, 92dvh)",
+              }}
+            >
+              <HeroRippleOpacityContext.Provider value={rippleOpacity}>
+                <motion.div
+                  style={
+                    geometry
+                      ? {
+                          width: "100%",
+                          height: `${geometry.fullH}px`,
+                          scale,
+                          y,
+                          borderRadius,
+                          transformOrigin: "center top",
+                        }
+                      : {
+                          width: "100%",
+                          height: "100%",
+                          borderRadius: `${rules.heroInitialRadiusPx}px`,
+                        }
+                  }
+                  className="relative overflow-hidden bg-[#eef3f8] will-change-transform"
+                >
+                  {background ||
+                    (mediaSrc &&
+                      (isAnimated ? (
+                        <Image
+                          src={mediaSrc}
+                          alt={title}
+                          fill
+                          unoptimized
+                          priority
+                          sizes="100vw"
+                          className="pointer-events-none select-none object-cover object-center"
+                        />
+                      ) : (
+                        <ProjectMockupBackground src={mediaSrc} alt={title} />
+                      )))}
+                  {rules.heroShowBorder && (
+                    <motion.div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-10"
+                      style={{
+                        opacity: borderOpacity,
+                        boxShadow: "inset 0 0 0 1px rgba(15, 23, 42, 0.12)",
+                      }}
+                    />
+                  )}
+                </motion.div>
+              </HeroRippleOpacityContext.Provider>
+            </div>
           )}
-        </>
+        </header>
+      ) : (
+        <div
+          id={id}
+          data-project-hero="true"
+          style={{ height: "var(--cs-hero-top-margin, 112px)" }}
+        />
       )}
-      <div className={cn("relative z-10 mx-auto grid w-full grid-cols-1 items-end gap-8 px-5 sm:px-8", hasBackground ? (isLight ? "pb-32 pt-24 lg:px-12 lg:pb-32" : "pb-28 pt-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-12 lg:pb-12") : "max-w-[1040px] pb-10 pt-24 sm:pb-12 sm:pt-28", alignHeroContent && "project-hero-content--aligned")}>
-        <div className="min-w-0">
-        {previousPart && <Link href={previousPart.href} className={cn("mb-4 inline-block text-sm underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4", isLight ? "text-[#334155] hover:text-[#111827]" : "text-current")}>
-          ← {previousPart.label}
-        </Link>}
-        <h1 ref={heading} aria-label={title} style={{ fontSize: titleSize }} className={cn("max-w-[1050px] font-[var(--font-heading)] text-[36px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[52px]", hasBackground && (isLight ? "text-[#111827]" : "text-white"))}>
-          {titleLines.map((line) => <span key={line} className="block w-max whitespace-nowrap">{line}</span>)}
-        </h1>
-        {(summary || summaryLines) && <p className={cn("mt-6 max-w-[46ch] text-sm leading-relaxed sm:text-base", hasBackground ? (isLight ? "text-[#334155]" : "text-white") : "text-[#626773]")}>{summaryLines ? summaryLines.map((line) => <span key={line} className="block whitespace-nowrap">{line}{" "}</span>) : summary}</p>}
-        </div>
+
+      <motion.div
+        ref={measureRef}
+        data-project-metadata="true"
+        className="cs-measure relative z-10 text-[#08090a]"
+        style={{
+          marginTop:
+            hasBackground && !reduceMotion && geometry
+              ? `-${geometry.deadSpace}px`
+              : "0px",
+          paddingTop: hasBackground
+            ? "var(--cs-hero-title-gap, 44px)"
+            : "24px",
+          paddingBottom: "var(--cs-meta-body-gap, 72px)",
+          ...(hasBackground && !reduceMotion && geometry
+            ? { opacity: titleOpacity, y: titleY }
+            : {}),
+        }}
+      >
+        {previousPart && (
+          <Link
+            href={previousPart.href}
+            className="mb-4 inline-flex items-center gap-1.5 text-sm text-[#626773] underline underline-offset-4 transition-colors hover:text-[#08090a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3BA0FF]"
+          >
+            ← {previousPart.label}
+          </Link>
+        )}
+
+        <h1 className="cs-h1 text-[#08090a]">{title}</h1>
+
+        {(summary || summaryLines) && (
+          <p
+            className="cs-subtitle max-w-[60ch] text-[#525b63]"
+            style={{ marginTop: "var(--cs-title-subtitle-gap, 18px)" }}
+          >
+            {summary ?? summaryLines?.join(" ")}
+          </p>
+        )}
+
         {links.length > 0 && (
-          <div className={cn("flex flex-wrap gap-3", !isLight && "lg:justify-self-end")}>
-            {links.map((link) => (
-              <a
-                aria-label={link.href.startsWith("/") || link.href.startsWith("#") ? `Go to ${link.label}` : `Open ${link.label} in a new tab`}
-                className={cn("inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4", hasBackground ? (isLight ? cn("project-hero-glass-link text-[#17324a] focus-visible:outline-[#3BA0FF]", glassTone === "silver" && "project-hero-glass-link--silver") : "border-white/40 text-white hover:bg-white/15 focus-visible:outline-white") : "border-black/15 hover:bg-black/5 focus-visible:outline-[#29303B]")}
-                href={link.href}
-                key={`${link.label}-${link.href}`}
-                rel={link.href.startsWith("/") || link.href.startsWith("#") ? undefined : "noreferrer"}
-                target={link.href.startsWith("/") || link.href.startsWith("#") ? undefined : "_blank"}
-              >
-                {link.emoji === "🇨🇳" || link.emoji === "🇯🇵"
-                  ? <Image src={`/assets/flags/${link.emoji === "🇨🇳" ? "china" : "japan"}.svg`} alt="" width={24} height={16} unoptimized className="h-4 w-6 shrink-0" />
-                  : link.emoji ? <span aria-hidden="true" className="shrink-0 text-lg leading-none">{link.emoji}</span> : <LinkIcon icon={link.icon} />}
-                {link.label}
-              </a>
-            ))}
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {links.map((link) => {
+              const isInternal =
+                link.href.startsWith("/") || link.href.startsWith("#");
+              return (
+                <a
+                  aria-label={
+                    isInternal
+                      ? `Go to ${link.label}`
+                      : `Open ${link.label} in a new tab`
+                  }
+                  className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 py-2 text-sm font-medium text-[#08090a] transition-colors hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3BA0FF]"
+                  href={link.href}
+                  key={`${link.label}-${link.href}`}
+                  rel={isInternal ? undefined : "noreferrer"}
+                  target={isInternal ? undefined : "_blank"}
+                >
+                  {link.emoji === "🇨🇳" || link.emoji === "🇯🇵" ? (
+                    <Image
+                      src={`/assets/flags/${link.emoji === "🇨🇳" ? "china" : "japan"}.svg`}
+                      alt=""
+                      width={24}
+                      height={16}
+                      unoptimized
+                      className="h-4 w-6 shrink-0"
+                    />
+                  ) : link.emoji ? (
+                    <span aria-hidden="true" className="shrink-0 text-base leading-none">
+                      {link.emoji}
+                    </span>
+                  ) : (
+                    <LinkIcon icon={link.icon} />
+                  )}
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
         )}
-      </div>
-    </header>
-    <div data-project-metadata="true" className={cn("mx-auto pt-16 text-[#1d1d1d] sm:pt-24", metadataWidth === "wide" ? "project-hero-metadata--vertical" : "w-full max-w-[1040px] px-5 sm:px-8")}>
-      <dl style={{ fontFamily: "var(--font-krub), sans-serif" }} className="flex max-w-[36rem] flex-col gap-8 sm:gap-10">
-        {[["Role", role], ["Scope", scope], ["Status", status], ["Outcome", outcome]].map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-base leading-6 text-[#626773]">{label}</dt>
-            <dd className="mt-1 text-base leading-relaxed sm:text-lg">
-              {label === "Status" && value === "Live" ? (
-                <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#16a34a]" />{value}</span>
-              ) : value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+
+        {hasMetadata && (
+          <dl
+            className="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-black/10 pt-6 sm:grid-cols-3"
+            style={{ marginTop: "var(--cs-subtitle-meta-gap, 32px)" }}
+          >
+            {metaItems.map(([label, value]) => (
+              <div key={label} className="min-w-0">
+                <dt className="cs-meta-label">{label}</dt>
+                <dd className="cs-meta-value mt-1 text-[#08090a]">
+                  {label === "Status" && value === "Live" ? (
+                    <span className="inline-flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="size-2 shrink-0 rounded-full bg-[#16a34a]"
+                      />
+                      {value}
+                    </span>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            ))}
+            {outcome && (
+              <div className="min-w-0 sm:col-span-3">
+                <dt className="cs-meta-label">Outcome</dt>
+                <dd className="cs-meta-value mt-1 text-[#08090a]">{outcome}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+      </motion.div>
     </>
   );
 }

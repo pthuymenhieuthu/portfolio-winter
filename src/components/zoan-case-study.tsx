@@ -176,7 +176,7 @@ function CaseImage({
   const [width, height] = zoanAssetDimensions[src] ?? [1440, 810];
 
   return (
-    <CaseStudyBubbleCard staticFilm className={cn("overflow-hidden", className)}>
+    <CaseStudyBubbleCard staticFilm radiusRole="media" className={cn("overflow-hidden", className)}>
       <ImageZoom>
         <ResponsiveMotionImage
           src={src}
@@ -265,7 +265,7 @@ function NextProjectCard({
 
 export function ZoanCaseStudy() {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#f7f7f8] font-sans text-[#08090a]">
+    <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f7f7f8] font-sans text-[#08090a]">
       <ZoanStickyIndicator />
 
       <ProjectCaseStudyHero
@@ -291,23 +291,23 @@ export function ZoanCaseStudy() {
         titleLines={["Zoan AI — Designing", "Clearer AI Workflows"]}
       />
 
-      <section className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-32 px-5 pb-24 pt-[120px] sm:gap-40 sm:px-8 lg:pb-36">
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-work">
+      <section className="cs-measure cs-stack relative z-10 pb-24 lg:pb-36">
+        <CaseStudyRevealSection className="cs-section" id="zoan-work">
 
 
           <CaseStudyStatementReveal className="tracking-[-1px]" text="I wasn’t being replaced by AI. I was designing the interface for an AI platform." />
 
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Overview
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               AI-generated interactive content across desktop and mobile
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               Zoan enables teams and partners to build AI-generated interactive
               content through <CaseStudyScrollHighlight>
                 unified desktop workflows and a mobile chat-to-creation experience
@@ -335,15 +335,15 @@ export function ZoanCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-foundations">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="zoan-foundations">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Phase 1 · Visual Challenges
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Rebuilding the system from the ground up
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               As an early-stage product, the interface lacked structure and brand
               consistency. This became the starting point for rebuilding the
               system from the ground up.
@@ -398,15 +398,15 @@ export function ZoanCaseStudy() {
           </p>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-platform">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="zoan-platform">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Phase 4 · Cross-Platform Application
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Desktop and mobile experiences
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               The same system was adapted for smaller screens while supporting
               dashboard and workflow management on desktop.
             </p>
@@ -460,15 +460,15 @@ export function ZoanCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-deployment">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="zoan-deployment">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Phase 5 · Deployment Dashboard
             </span>
-            <h2 className="max-w-[760px] font-[var(--font-heading)] text-[30px] font-normal leading-[1.2] tracking-[-1px] sm:text-[40px]">
+            <h2 className="cs-h2">
               Making every step from review to release visible
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               I mapped deployment as a state-driven workflow so teams could
               review changes, schedule a release, monitor publishing, and manage
               live projects without losing context.
@@ -524,15 +524,15 @@ export function ZoanCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="zoan-motion">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="zoan-motion">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Phase 6 · Motion &amp; Micro-Interaction Design
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Motion that guides attention and transitions
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               Motion was introduced to guide attention and transitions, reinforce
               hierarchy and interaction states, and elevate the experience beyond
               static UI. These animations were designed modularly to scale with

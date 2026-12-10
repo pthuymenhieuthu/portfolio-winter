@@ -1,6 +1,7 @@
 "use client";
 
 import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
+import { CaseStudySectionNavigation } from "@/components/case-study-section-navigation";
 import { AffinaMockupHero } from "@/components/affina-mockup-hero";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
@@ -13,8 +14,19 @@ import Image from "next/image";
 import { BeforeAfterSlider } from "@/components/motion/before-after-slider";
 import { AffinaTargetAudience } from "./affina-target-audience";
 
+const brandSections = [
+  { id: "affina-lead-title", label: "Founder" },
+  { id: "affina-brand-audience", label: "User persona" },
+  { id: "affina-identity-title", label: "Identity" },
+  { id: "affina-design-system", label: "Design system" },
+  { id: "affina-mascot-title", label: "Mascot" },
+  { id: "affina-application-title", label: "Application" },
+  { id: "affina-brand-next", label: "Next projects" },
+] as const;
+
 export function AffinaBrandCaseStudy() {
   return <main className={styles.page}>
+    <CaseStudySectionNavigation heroId="affina-brand-overview" sections={brandSections} />
     <ProjectCaseStudyHero metadataWidth="wide" id="affina-brand-overview" title="Affina — Brand Rebuild [P1]" titleLines={["Affina —", "Brand Rebuild [P1]"]} role="Brand & Product Designer" scope="Logo, brand guidelines, design system" status="Design exploration" outcome="Identity across app and website" colors={projectMeshPalettes.affina} background={<AffinaMockupHero/>} appearance="light" summary="I rebuilt Affina’s visual identity and design system as the company brought insurance, healthcare, and finance together under one brand. I designed the new logo, developed the brand guidelines, and worked with developers to carry the new identity into the product."/>
     <div className={styles.body}>
       <div className={styles.stack}>

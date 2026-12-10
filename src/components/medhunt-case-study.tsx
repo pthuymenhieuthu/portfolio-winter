@@ -1,8 +1,8 @@
 import Image from "next/image";
 import styles from "./medhunt-case-study.module.css";
 import { MedhuntPrototype } from "./medhunt-prototype";
-import { Icons } from "@/components/icons";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
+import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 
 /** Crops the original product capture in CSS, preserving the source for later motion. */
 function ProductCrop({ src, alt, crop, priority = false }: {
@@ -87,23 +87,13 @@ function TeamStoryVisual({ scene }: { scene: typeof teamStory[number]["image"] }
 
 export function MedhuntCaseStudy() {
   return <main className={styles.page}>
-    <header className={styles.hero} id="medhunt-hero" data-project-hero="true">
-      <Image src="/assets/project-thumbnails/medhunt-monitor-en.png" alt="" fill priority unoptimized
-        sizes="100vw" className={styles.heroImage} aria-hidden="true" />
-      <div className={styles.heroOverlay} aria-hidden="true" />
-      <div className={styles.heroContent}>
-        <h1>MedHunt — Making the next hiring step visible</h1>
-        <p className={styles.intro}>A healthcare recruitment dashboard that shows recruiters where each candidate stands and what comes next.</p>
-        <div className={styles.heroActions}>
-          <a href="https://medhunts.com/" target="_blank" rel="noreferrer"
-            aria-label="Open Live project in a new tab"
-            className="project-hero-glass-link project-hero-glass-link--silver inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium text-[#17324a] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3BA0FF]">
-            <Icons.globe className="size-4 shrink-0" aria-hidden="true" />
-            Live project
-          </a>
-        </div>
-      </div>
-    </header>
+    <ProjectCaseStudyHero
+      id="medhunt-hero"
+      title="MedHunt — Making the next hiring step visible"
+      summary="A healthcare recruitment dashboard that shows recruiters where each candidate stands and what comes next."
+      backgroundSrc="/assets/project-thumbnails/medhunt-monitor-en.png"
+      links={[{ href: "https://medhunts.com/", label: "Live project", icon: "website" }]}
+    />
     <div className={styles.container}>
       <div className={styles.showcases}>
         <section className={styles.showcase} id="medhunt-pipeline" aria-labelledby="medhunt-pipeline-title">
@@ -147,7 +137,9 @@ export function MedhuntCaseStudy() {
         </section>
       </div>
 
-      <MedhuntPrototype />
+      <div className="cs-media-breakout">
+        <MedhuntPrototype />
+      </div>
 
       <section className={styles.learning} id="medhunt-team" aria-labelledby="medhunt-team-title">
         <div className={styles.learningHeading}>
@@ -164,7 +156,7 @@ export function MedhuntCaseStudy() {
         </div>
       </section>
 
-      <div className="mx-auto mt-28 max-w-[1040px] sm:mt-40">
+      <div className="mt-20 pb-24 sm:mt-28 lg:pb-32">
         <CaseStudyNextProjects currentHref="/blog/medhunt" id="medhunt-next" />
       </div>
     </div>

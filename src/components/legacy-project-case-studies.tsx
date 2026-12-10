@@ -141,8 +141,8 @@ function CaseHero({
   theme: Theme;
 }) {
   return (
-    <header id="legacy-project-overview" className="mx-auto w-full max-w-[1040px] px-5 pb-10 pt-24 sm:px-8 sm:pt-28" style={{ color: theme.ink }}>
-      <h1 className="text-balance font-[var(--font-heading)] text-4xl font-medium leading-[1.12] tracking-[-0.035em] sm:text-[52px]">{title}</h1>
+    <header id="legacy-project-overview" className="cs-measure pb-10 pt-24 sm:pt-28" style={{ color: theme.ink }}>
+      <h1 className="cs-h1 text-balance">{title}</h1>
       <p className="mt-6 text-sm" style={{ color: theme.muted }}>{date}</p>
     </header>
   );
@@ -176,15 +176,11 @@ function CaseSection({
   theme: Theme;
 }) {
   return (
-    <CaseStudyRevealSection id={id} className={cn("flex scroll-mt-24 flex-col", id === "pizzy-prototype" || id.startsWith("zanzan-") ? "gap-8 sm:gap-10" : "gap-16 sm:gap-20")}>
-      <div className="flex flex-col gap-7">
+    <CaseStudyRevealSection id={id} className={cn("cs-section", (id === "pizzy-prototype" || id.startsWith("zanzan-")) && "gap-8 sm:gap-10")}>
+      <div className="cs-heading-group">
         {label && <SectionLabel theme={theme}>{label}</SectionLabel>}
         {title && (
-          <h2 className={cn(
-            "font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]",
-            (id.endsWith("-overview") || id === "pizzy-about" || id === "zanzan-context") &&
-              "tracking-[-1px]"
-          )}>
+          <h2 className="cs-h2">
             {title}
           </h2>
         )}
@@ -203,7 +199,7 @@ function BodyText({
 }) {
   return (
     <div
-      className="space-y-5 text-base leading-[1.6] sm:text-[17px]"
+      className="cs-body cs-prose space-y-5"
       style={{ color: theme.muted }}
     >
       {children}
@@ -219,7 +215,7 @@ function CaseImage({
   mobilePosterSrc,
 }: ImageItem) {
   return (
-    <CaseStudyBubbleCard staticFilm className="overflow-hidden">
+    <CaseStudyBubbleCard staticFilm radiusRole="media" className="overflow-hidden">
       <ImageZoom>
         <ResponsiveMotionImage
           src={src}
@@ -260,7 +256,7 @@ function GraphicArtwork({ src, alt, width, height }: {
   return (
     <ImageZoom>
       <Image src={src} alt={alt} width={width} height={height} unoptimized
-        className="block h-auto w-full rounded-[20px]" />
+        className="block h-auto w-full" style={{ borderRadius: "var(--cs-media-radius, 20px)" }} />
     </ImageZoom>
   );
 }
@@ -432,7 +428,7 @@ function CaseShell({
 }) {
   return (
     <main
-      className="min-h-screen w-full max-w-full overflow-x-hidden font-sans"
+      className="min-h-screen w-full max-w-full overflow-x-clip font-sans"
       style={{ backgroundColor: theme.page, color: theme.ink }}
     >
       <CaseStudySectionNavigation
@@ -451,7 +447,7 @@ function CaseShell({
         <CaseHero date={date} summary={summary} theme={theme} title={title} />
       )}
       <section
-        className={cn("relative z-10 mx-auto flex w-full max-w-[1040px] flex-col px-5 pb-24 sm:px-8 lg:pb-36", currentHref === "/blog/lollypop" ? "gap-20 pt-20 sm:gap-24" : "gap-32 pt-[120px] sm:gap-40")}
+        className="cs-measure cs-stack relative z-10 pb-24 lg:pb-36"
         style={{ backgroundColor: theme.page } as React.CSSProperties}
       >
         {children}

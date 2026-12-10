@@ -4,11 +4,10 @@
 .intro h2 { font:400 clamp(28px,3.2vw,44px)/1.15 var(--font-heading),sans-serif; letter-spacing:-.035em; margin:0 0 28px; }
 .intro p { font-size:17px; line-height:1.75; color:#737373; margin:0; }
 .phone { position:relative; width:100%; box-sizing:border-box; padding:3%; border-radius:15% / 7%; background:linear-gradient(110deg,#f7f7f7 0%,#b0b2b5 15%,#eceef0 40%,#a3a7ac 75%,#e4e6e8 100%); box-shadow:inset 0 0 0 1px #969a9f,0 16px 28px -20px #19202266; }
-.phoneScreen { overflow:auto; aspect-ratio:390/844; position:relative; border:clamp(2px,.35vw,5px) solid #17191c; border-radius:13% / 6%; background:white; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#8dc8ff transparent; }
+.phoneScreen { overflow:auto; aspect-ratio:390/844; position:relative; border:clamp(2px,.35vw,5px) solid #17191c; border-radius:13% / 6%; background:white; overscroll-behavior:contain; scrollbar-width:none; -ms-overflow-style:none; }
 .phoneScreen img { display:block; width:100%; height:auto; }
 .phoneScreen { clip-path:inset(0 round 13% / 6%); }
 .phoneScreenStatic { overflow:hidden; overscroll-behavior:auto; }
-.phoneScreen::-webkit-scrollbar-track { margin-block:28px; background:transparent; }
 .island { position:absolute; top:2.7%; left:35%; width:30%; height:2.5%; border-radius:999px; background:#111215; }
 .island::after { content:''; position:absolute; right:12%; top:26%; height:48%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%,#35506b,#11151e 70%); }
 .volume,.power { position:absolute; width:1.1%; background:linear-gradient(90deg,#a1a5aa,#e8eaec,#92969c); border-radius:2px; }
@@ -26,10 +25,8 @@
 .desktop::after { content:''; position:absolute; z-index:-1; bottom:-1%; left:20%; width:60%; height:5%; border-radius:50%; background:radial-gradient(ellipse,#19202238 0%,#19202210 50%,transparent 72%); filter:blur(14px); }
 .website { display:block; width:100%; height:100%; object-fit:contain; }
 .websiteFrame { display:block; width:1280px; height:720px; border:0; transform:scale(.475); transform-origin:top left; background:white; }
-.desktopContent { height:100%; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#8dc8ff transparent; }
-.phoneScreen::-webkit-scrollbar,.desktopContent::-webkit-scrollbar { width:5px; }
-.phoneScreen::-webkit-scrollbar-thumb,.desktopContent::-webkit-scrollbar-thumb { border-radius:999px; background:linear-gradient(#d4edff,#8dc8ff); border:1px solid #ffffffb3; }
-@supports selector(::-webkit-scrollbar) { .phoneScreen,.desktopContent { scrollbar-width:auto; scrollbar-color:auto; } }
+.desktopContent { height:100%; overflow:auto; overscroll-behavior:contain; scrollbar-width:none; -ms-overflow-style:none; }
+.phoneScreen::-webkit-scrollbar,.desktopContent::-webkit-scrollbar { display:none; width:0; height:0; }
 @media(max-width:1000px) {
   .showcase { --application-gap:16px; row-gap:40px; }
   .intro { margin:24px 0 0; }

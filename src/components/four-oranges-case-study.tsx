@@ -97,14 +97,14 @@ function CaseSection({
 }) {
   return (
     <section className={caseStudyStyles.sectionStack} id={id}>
-      <div className={cn(caseStudyStyles.headerStack, "max-w-[760px]", centered && "mx-auto items-center text-center")}>
+      <div className={cn(caseStudyStyles.headerStack, centered && "items-center text-center")}>
         <SectionLabel>{number}</SectionLabel>
         {title && (
-          <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal text-[#351303] sm:text-[30px]">
+          <h2 className="cs-h2 text-[#351303]">
             {title}
           </h2>
         )}
-        <p className="max-w-[680px] text-base leading-[1.6] text-[#754426] sm:text-[17px]">{copy}</p>
+        <p className="cs-body text-[#754426]">{copy}</p>
       </div>
       {children}
     </section>
@@ -369,7 +369,7 @@ function NextProjectCard({ project, featured = false }: { project: CaseProject; 
 
 export function FourOrangesCaseStudy() {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#f7f7f8] font-[var(--font-affina-body)] text-[#351303]">
+    <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f7f7f8] font-[var(--font-affina-body)] text-[#351303]">
       <ProjectNavigation />
 
       <ProjectCaseStudyHero
@@ -387,7 +387,7 @@ export function FourOrangesCaseStudy() {
         titleLines={["4Oranges — Turning", "QR Scans into Rewards"]}
       />
 
-      <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-32 px-5 pb-24 pt-[120px] sm:gap-40 sm:px-8 lg:pb-36">
+      <div className="cs-measure cs-stack pb-24 lg:pb-36">
         <section className="flex scroll-mt-24 flex-col gap-10" id="four-oranges-overview">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#9a7057]">Brands by 4Oranges</p>

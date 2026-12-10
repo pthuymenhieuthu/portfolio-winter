@@ -26,12 +26,12 @@ const stages = [
 ];
 
 function SectionHeading({ index, title }: { index: string; title: string }) {
-  return <div className="mb-8 flex flex-col items-start gap-5"><span className="project-section-marker">{index}</span><h2 className={styles.sectionTitle}>{title}</h2></div>;
+  return <div className="cs-heading-group"><span className="project-section-marker">{index}</span><h2 className={styles.sectionTitle}>{title}</h2></div>;
 }
 
 export function KioskCaseStudy() {
   return (
-    <main className="bg-white pb-32 text-[#08090a]">
+    <main className="overflow-x-clip bg-white pb-32 text-[#08090a]">
       <CaseStudySectionNavigation heroId="kiosk-hero" sections={sections} />
       <ProjectCaseStudyHero
         id="kiosk-hero"
@@ -47,34 +47,34 @@ export function KioskCaseStudy() {
         links={[{ href: "/classic#projects", label: "All projects", icon: "link" }]}
       />
 
-      <div className="mx-auto flex max-w-[1040px] flex-col gap-24 px-5 pt-[120px] sm:gap-32 sm:px-8">
-        <section id="kiosk-overview" className="scroll-mt-28">
+      <div className="cs-measure cs-stack pb-24 lg:pb-32">
+        <section id="kiosk-overview" className="cs-section">
           <SectionHeading index="01" title="Overview" />
-          <p className={`${styles.body} max-w-[800px]`}>This independent UX/UI project explores how McDonald’s kiosks can better support first-time and occasional users across three moments: finding food, comparing meal options, and understanding pickup instructions.</p>
-          <figure className="mt-12">
-            <div className="overflow-hidden rounded-xl border border-[#e5e5e5] bg-[#fafafa]"><KioskJourneyIllustration /></div>
-            <figcaption className="mt-4 text-xs leading-5 text-[#64604f]">Find → Choose → Collect · Three moments in the self-ordering journey.</figcaption>
+          <p className={styles.body}>This independent UX/UI project explores how McDonald’s kiosks can better support first-time and occasional users across three moments: finding food, comparing meal options, and understanding pickup instructions.</p>
+          <figure className="cs-media-breakout">
+            <div className="overflow-hidden border border-[#e5e5e5] bg-[#fafafa]" style={{ borderRadius: "var(--cs-media-radius, 12px)" }}><KioskJourneyIllustration /></div>
+            <figcaption className="cs-caption mt-4 text-[#64604f]">Find → Choose → Collect · Three moments in the self-ordering journey.</figcaption>
           </figure>
-          <div className="mt-9 grid gap-6 border-y border-[#e5e5e5] py-7 sm:grid-cols-3">
+          <div className="grid gap-6 border-y border-[#e5e5e5] py-7 sm:grid-cols-3">
             {stages.map((stage, index) => <div key={stage.name}><p className="flex items-center gap-3 text-sm"><span className="flex size-7 items-center justify-center rounded-full bg-[#ffdf70] text-xs">{index + 1}</span>{stage.name}</p><p className="mt-4 text-lg leading-snug">“{stage.question}”</p></div>)}
           </div>
         </section>
 
-        <section id="kiosk-problem" className="scroll-mt-28">
+        <section id="kiosk-problem" className="cs-section">
           <SectionHeading index="02" title="Problem statement" />
-          <p className={`${styles.body} max-w-[800px]`}>First-time and occasional kiosk users may struggle to find menu items, distinguish between similar meal options, and understand pickup instructions. These moments of uncertainty can make independent ordering more difficult and lead customers to seek staff assistance.</p>
-          <KioskCustomerJourney />
+          <p className={styles.body}>First-time and occasional kiosk users may struggle to find menu items, distinguish between similar meal options, and understand pickup instructions. These moments of uncertainty can make independent ordering more difficult and lead customers to seek staff assistance.</p>
+          <div className="cs-media-breakout"><KioskCustomerJourney /></div>
         </section>
 
-        <section id="kiosk-challenge" className="scroll-mt-28 border-l-4 border-[#ffc72c] pl-6 sm:pl-10">
+        <section id="kiosk-challenge" className="cs-section border-l-4 border-[#ffc72c] pl-6 sm:pl-10">
           <SectionHeading index="03" title="Design challenge" />
-          <p className="max-w-[880px] font-[var(--font-heading)] text-[28px] leading-[1.3] tracking-[-0.5px] sm:text-[40px]">How might we help first-time and occasional kiosk users find the right meal and understand what to do next?</p>
+          <p className="font-[var(--cs-font-heading,var(--font-heading))] text-[26px] leading-[1.3] tracking-[-0.5px] sm:text-[34px]">How might we help first-time and occasional kiosk users find the right meal and understand what to do next?</p>
         </section>
 
-        <section id="kiosk-research" className="scroll-mt-28">
+        <section id="kiosk-research" className="cs-section">
           <SectionHeading index="04" title="Research focus" />
-          <p className={`${styles.body} max-w-[800px]`}>Secondary research suggests three potential barriers to investigate in Vietnam. These are starting hypotheses to validate through local observation and usability testing.</p>
-          <HorizontalScreenGallery label="kiosk content gallery" viewportClassName="px-0 sm:px-0 pb-4" className="mt-9">
+          <p className={styles.body}>Secondary research suggests three potential barriers to investigate in Vietnam. These are starting hypotheses to validate through local observation and usability testing.</p>
+          <HorizontalScreenGallery label="kiosk content gallery" viewportClassName="px-0 sm:px-0 pb-4" className="cs-media-breakout">
             <CaseStudyBubbleCard staticFilm className="min-w-[620px] overflow-hidden">
             <table className="w-full min-w-[620px] text-left text-sm leading-relaxed">
               <caption className="sr-only">Potential barriers and research questions across the three ordering stages</caption>
@@ -83,21 +83,21 @@ export function KioskCaseStudy() {
             </table>
             </CaseStudyBubbleCard>
           </HorizontalScreenGallery>
-          <p className="mt-5 max-w-[800px] text-sm leading-relaxed text-[#737373]">The published case studies below provide context from other projects and markets. They do not establish how today’s kiosks perform in Vietnam.</p>
+          <p className="text-sm leading-relaxed text-[#737373]">The published case studies below provide context from other projects and markets. They do not establish how today’s kiosks perform in Vietnam.</p>
         </section>
 
-        <section id="kiosk-directions" className="scroll-mt-28">
+        <section id="kiosk-directions" className="cs-section">
           <SectionHeading index="05" title="Design directions" />
           <p className={styles.body}>Three directions brought together in a bilingual, interactive kiosk concept.</p>
-          <div className="mt-9">{stages.map((stage, index) => <article key={stage.name} className="grid gap-4 border-t border-[#dedede] py-8 sm:grid-cols-[160px_1fr]"><p className="text-sm text-[#737373]">0{index + 1} / {stage.name}</p><div><h3 className="font-[var(--font-heading)] text-2xl">{stage.title}</h3><p className={`${styles.body} mt-3 max-w-[640px]`}>{stage.direction}</p></div></article>)}</div>
-          <KioskPrototype />
+          <div>{stages.map((stage, index) => <article key={stage.name} className="grid gap-4 border-t border-[#dedede] py-8 sm:grid-cols-[140px_1fr]"><p className="text-sm text-[#737373]">0{index + 1} / {stage.name}</p><div><h3 className="cs-h3">{stage.title}</h3><p className={`${styles.body} mt-3`}>{stage.direction}</p></div></article>)}</div>
+          <div className="cs-media-breakout"><KioskPrototype /></div>
         </section>
 
-        <section id="kiosk-validation" className="scroll-mt-28">
+        <section id="kiosk-validation" className="cs-section">
           <SectionHeading index="06" title="Validation" />
-          <p className={`${styles.body} max-w-[800px]`}>Compare the current experience with the prototype using three tasks: find an item, choose a suitable meal, and explain the pickup process.</p>
-          <ol className="mt-8 grid gap-7 sm:grid-cols-3">{stages.map((stage, index) => <li key={stage.name} className="border-t-2 border-[#08090a] pt-5"><p className="text-xs text-[#737373]">Task 0{index + 1}</p><h3 className="mt-3 text-lg font-medium">{stage.task}</h3><p className="mt-3 text-sm leading-relaxed text-[#737373]">{stage.detail}</p></li>)}</ol>
-          <CaseStudyBubbleCard staticFilm className="mt-10 p-6 sm:p-8"><h3 className="text-lg font-medium">What to assess</h3><p className="mt-3 text-base leading-relaxed text-[#525252]">Task completion, errors, requests for assistance, and user confidence.</p><p className="mt-5 text-sm leading-relaxed text-[#737373]">Validation is planned. No participant results or measured improvements are reported at this stage.</p></CaseStudyBubbleCard>
+          <p className={styles.body}>Compare the current experience with the prototype using three tasks: find an item, choose a suitable meal, and explain the pickup process.</p>
+          <ol className="grid gap-7 sm:grid-cols-3">{stages.map((stage, index) => <li key={stage.name} className="border-t-2 border-[#08090a] pt-5"><p className="text-xs text-[#737373]">Task 0{index + 1}</p><h3 className="mt-3 text-lg font-medium">{stage.task}</h3><p className="mt-3 text-sm leading-relaxed text-[#737373]">{stage.detail}</p></li>)}</ol>
+          <CaseStudyBubbleCard staticFilm className="p-6 sm:p-8"><h3 className="text-lg font-medium">What to assess</h3><p className="mt-3 text-base leading-relaxed text-[#525252]">Task completion, errors, requests for assistance, and user confidence.</p><p className="mt-5 text-sm leading-relaxed text-[#737373]">Validation is planned. No participant results or measured improvements are reported at this stage.</p></CaseStudyBubbleCard>
         </section>
 
         <aside className="border-t border-[#dedede] pt-8">

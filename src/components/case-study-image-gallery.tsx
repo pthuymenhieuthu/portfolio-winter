@@ -31,13 +31,15 @@ export function CaseStudyImageGallery({ images, label = "Project screens", devic
       const preview = <Image src={/\.gif(?:\?|$)/i.test(image.src) && image.src.startsWith("/")
         ? image.mobilePosterSrc || image.src.replace(/\.gif(?=\?|$)/i, ".poster.webp") : image.src}
         alt={image.alt} width={image.width ?? 1440} height={image.height ?? 900}
-        unoptimized className="block h-auto w-full rounded-[20px]"
+        unoptimized className="block h-auto w-full"
+        style={{ borderRadius: "var(--cs-media-radius, 20px)" }}
         sizes={device === "mobile" ? "(max-width: 1024px) 45vw, 320px" : "(max-width: 768px) 90vw, 1100px"} />;
       return <figure key={image.src} className="min-w-0">
       {image.href ? linkPreviewLabel
         ? <PrototypePreview href={image.href} label={linkPreviewLabel}>{preview}</PrototypePreview>
         : <a href={image.href} target="_blank" rel="noopener noreferrer"
-          className="block rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{preview}</a> : preview}
+          className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          style={{ borderRadius: "var(--cs-media-radius, 20px)" }}>{preview}</a> : preview}
       {(image.title || image.description) && <figcaption className="mt-5 space-y-2 text-base leading-relaxed">
         {image.title && (image.href && !linkPreviewLabel
           ? <a href={image.href} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">{image.title}</a>

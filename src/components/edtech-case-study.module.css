@@ -1,4 +1,6 @@
-/* Match the content width and responsive gutters in affina-showcase.module.css. */
-.content { width:min(1320px,calc(100% - 112px)); margin-inline:auto; }
-@media(max-width:900px) { .content { width:calc(100% - 48px); } }
-@media(max-width:600px) { .content { width:calc(100% - 40px); } }
+.content {
+  width: var(--cs-content-w, min(100%, 720px));
+  max-width: calc(100% - var(--cs-grid-margin, 24px) * 2);
+  margin-inline: auto;
+  overflow-x: clip;
+}

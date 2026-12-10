@@ -109,7 +109,7 @@ function CaseImage({
   const [width, height] = assetDimensions[src] ?? [1440, 810];
 
   return (
-    <CaseStudyBubbleCard staticFilm className="overflow-hidden">
+    <CaseStudyBubbleCard staticFilm radiusRole="media" className="overflow-hidden">
       <ImageZoom>
         <ResponsiveMotionImage
           src={src}
@@ -221,8 +221,8 @@ export function EdTechCaseStudy() {
         titleLines={["Language Learning Apps", "UI & Motion"]}
       />
 
-      <section className={cn(styles.content, "relative z-10 flex flex-col gap-32 pb-24 pt-[120px] sm:gap-40 lg:pb-36")}>
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-work">
+      <section className={cn(styles.content, "cs-stack relative z-10 pb-24 lg:pb-36")}>
+        <CaseStudyRevealSection className="cs-section" id="edtech-work">
 
 
           <CaseStudyStatementReveal className="tracking-[-1px]" text="Clarity, motivation, and friendly interaction for language learning apps used by global learners every day." />
@@ -233,22 +233,22 @@ export function EdTechCaseStudy() {
 
         <EdTechLearningJourneys />
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-motion">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="edtech-motion">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               Motion Showcase
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Motion isn&apos;t just for delight — it motivates progress and supports learning
             </h2>
-            <p className="max-w-[720px] text-base leading-[1.6] text-[#737373] sm:text-[17px]">
+            <p className="cs-body text-[#737373]">
               Splash &amp; Mascot Motion. The level-up concept helps learners feel
               that they <CaseStudyScrollHighlight>continuously level up as they practice</CaseStudyScrollHighlight>,
               improving engagement and time-on-task.
             </p>
           </div>
 
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+          <div className="relative aspect-video w-full overflow-hidden bg-black" style={{ borderRadius: "var(--cs-media-radius, 16px)" }}>
             <iframe
               src="https://www.youtube-nocookie.com/embed/OpQZOhNLEPk"
               title="Speak Chinese — Splash and Mascot Motion Showcase"
@@ -272,35 +272,35 @@ export function EdTechCaseStudy() {
           </div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-speak">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="edtech-speak">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               UI Showcase
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               <a href={appLinks[0].href} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-[#245d83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Speak Chinese - Learn Mandarin</a>
             </h2>
           </div>
 
           <CaseImage src={assets.hsk} alt="Speak Chinese app banner" />
-          <EdTechScreenGallery />
-          <div className="flex flex-col gap-4">
+          <div className="cs-media-breakout"><EdTechScreenGallery /></div>
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               UI Showcase
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               <a href={appLinks[1].href} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-[#245d83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Goi</a>
             </h2>
           </div>
-          <EdTechScreenGallery app="goi" />
+          <div className="cs-media-breakout"><EdTechScreenGallery app="goi" /></div>
         </CaseStudyRevealSection>
 
-        <CaseStudyRevealSection className="flex scroll-mt-24 flex-col gap-16 sm:gap-20" id="edtech-graphics">
-          <div className="flex flex-col gap-7">
+        <CaseStudyRevealSection className="cs-section" id="edtech-graphics">
+          <div className="cs-heading-group">
             <span className="project-section-marker">
               App Store Graphics
             </span>
-            <h2 className="font-[var(--font-heading)] text-[26px] font-normal leading-[1.2] tracking-normal sm:text-[30px]">
+            <h2 className="cs-h2">
               Promotional visuals designed to improve conversion and clarify product value
             </h2>
           </div>

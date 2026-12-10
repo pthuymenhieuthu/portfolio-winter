@@ -16,11 +16,10 @@ export function AffinaTargetAudience({ part }: { part: "brand" | "product" }) {
 }
 
 function AudienceNumbers() {
-  return <div>
+  return (
     <dl className={styles.audienceNumbers}>
       <div><dt>Median buyer age</dt><dd>{affinaCaseContext.retail.medianBuyerAge}</dd></div>
       <div><dt>Insured under 18</dt><dd>{affinaCaseContext.retail.insuredUnder18Percent}%</dd></div>
     </dl>
-    <small className={styles.source}>{affinaCaseContext.retail.source} · {affinaCaseContext.retail.asOf}</small>
-  </div>;
+  );
 }

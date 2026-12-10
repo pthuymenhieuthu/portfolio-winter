@@ -15,7 +15,6 @@ export function AffinaTokenComparison() {
         <img src="/assets/affina/brand-rebuild/token-table-capture.png" alt="Original Figma capture of brand and accent text tokens, their usage, and color references" width={1095} height={439} loading="lazy"/>
         {tokens.map((token,index)=><button key={token.figmaName} type="button" className={styles.captureRow} style={{top:`${(117+index*76)/421*100}%`,height:`${76/421*100}%`}} aria-label={`Preview ${token.figmaName}`} aria-pressed={selected===index} onPointerEnter={()=>setSelected(index)} onFocus={()=>setSelected(index)} onClick={()=>setSelected(index)} data-capture-row={index}/>)}
       </div>
-      <figcaption>Figma</figcaption>
       <div className={styles.valuePreview} id="affina-token-value-preview" aria-live="polite" aria-atomic="true">
         <code className={styles.activeName}>{active.figmaName}</code>
         <div className={styles.valuePair}>
@@ -23,7 +22,6 @@ export function AffinaTokenComparison() {
           <div><span className={styles.swatch} style={{background:active.export.value}} aria-hidden="true"/><div><span className={styles.valueSource}>JSON export</span><code>{active.export.value}</code></div></div>
         </div>
       </div>
-      <p className={styles.versionNote}>The token names correspond; the color values differ between these sources.</p>
     </figure>
     <figure className={styles.json}>
       <div className={styles.codeHeader}>figma-export.json</div>
@@ -34,7 +32,6 @@ export function AffinaTokenComparison() {
         </button>)}
         <span className={styles.bracket}>]</span>
       </div>
-      <figcaption>JSON export · Excerpts</figcaption>
     </figure>
   </div>;
 }
