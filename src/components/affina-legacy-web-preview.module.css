@@ -1,1 +1,8 @@
-.artwork { display:block; width:100%; height:100%; object-fit:contain; }
+/* Clip without creating a scroll container: focus/resize must not add a
+   native scroll offset on top of the artwork's animated translation. */
+.viewport { position:relative; width:100%; height:100%; overflow:clip; background:#fff; }
+.artwork { display:block; width:100%; height:auto; }
+.playback { position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:32px; height:32px; padding:0; border:1px solid #d4dce4; border-radius:50%; background:#fffffff0; color:#173b4b; cursor:pointer; box-shadow:0 2px 8px #173b4b18; }
+.playback:hover { background:#fff; }
+.playback:focus-visible { outline:2px solid #2c86ff; outline-offset:2px; }
+@media(prefers-reduced-motion:reduce) { .viewport { overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }.viewport::-webkit-scrollbar { display:none; } }

@@ -43,5 +43,6 @@
   .lower { grid-column:1/-1; grid-row:3; width:calc((700% - var(--application-gap) * 5) / 12); margin-top:0; margin-left:0; padding-right:calc((700% - var(--application-gap) * 5) / 60); }
   .mascot { width:66%; right:-27%; }
   .desktop { grid-row:4; margin-top:8px; }
+  .websiteShowcase { width:100%; }
   .desktopTrigger { grid-row:4; margin-top:8px; width:100%; }
 }

@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import styles from "./affina-brand-application.module.css";
 import device from "./medhunt-prototype.module.css";
 import { AffinaLegacyWebPreview } from "./affina-legacy-web-preview";
-import { PrototypePreview } from "./prototype-preview";
 
 export function SilverDesktop({children,className="",screenLabel="Scroll the Web App review"}:{children?:ReactNode;className?:string;screenLabel?:string}) {
   const container = useRef<HTMLDivElement>(null);
@@ -52,6 +51,6 @@ export function AffinaBrandApplication() {
       <div><SilverPhone src="/assets/affina/ai-journey/01-insurance-type.webp" alt="Affina mobile insurance consultation"/></div>
       <img className={styles.mascot} src="/assets/affina/brand-rebuild/mascot-nova.png" alt="" width={1500} height={1800} loading="lazy"/>
     </div>
-    <PrototypePreview className={styles.desktopTrigger} href="https://www.affina.com.vn/" label="Explore Affina website"><SilverDesktop/></PrototypePreview>
+    <SilverDesktop className={styles.websiteShowcase}/>
   </div>;
 }
