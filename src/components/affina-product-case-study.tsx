@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, CornerDownRight, Pause, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, CornerDownRight, Eye, MousePointerClick, Pause, Play, Star, Target, UserPlus, Users } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CaseStudyBubbleIconButton } from "./case-study-bubble-icon-button";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -37,6 +37,7 @@ type FlowPhase = {
 };
 
 type FlowScreenItem = {
+  sampleData?: boolean;
   src: string;
   title: string;
   description?: string;
@@ -302,7 +303,9 @@ function FlowScreens({
                     />
                   </SilverPhone>
                 )}
-                <figcaption className={story.slideCaption}>{screen.title}</figcaption>
+                <figcaption className={story.slideCaption}>
+                  {screen.title}{screen.sampleData && <span className={styles.sample}>Sample data</span>}
+                </figcaption>
               </figure>
             ))}
           </motion.div>
@@ -371,12 +374,12 @@ const consultationUrl = "https://www.affina.com.vn/ai/goi-y-bao-hiem/buoc-1/?pla
 
 // Display original review artwork and avoid duplicating image footers in HTML.
 const salesAssistedArtwork = salesAssistedFlow.map(({ stickyFooterHeight: _footer, ...screen }, index) =>
-  index === 6 ? { ...screen, src: "/assets/affina/product-review/family-mobile-original.png", width: 1170, height: 2913 } : screen);
+  index === 6 ? { ...screen, sampleData: true, src: "/assets/affina/product-review/family-mobile-original.png", width: 1170, height: 2913 } : screen);
 const selfServiceArtwork = selfServiceFlow.map(({ stickyFooterHeight: _footer, ...screen }, index) =>
-  index === 5 ? { ...screen, src: "/assets/affina/product-review/family-web-original.png", width: 1280, height: 2504 } : screen);
+  index === 5 ? { ...screen, sampleData: true, src: "/assets/affina/product-review/family-web-original.png", width: 1280, height: 2504 } : screen);
 
 function FamilyJourney() {
-  return <figure className={styles.familyJourney} aria-label="Family insurance purchase journey">
+  return <figure className={styles.familyJourney} data-no-reveal="" aria-label="Family insurance purchase journey">
     <div className={styles.journeyStart}>Buy for multiple members</div>
     <div className={styles.journeyPaths}>
       <div><h3>Affina Pro</h3><p>Sales-assisted</p><span>Sales fills data</span><span>Sales prepares order</span><span>Customer confirms</span></div>
@@ -459,8 +462,7 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <span className="project-section-marker">03 · Family purchase</span>
             <h2 className={styles.heading} id="affina-family-title">Family insurance purchase</h2>
             <p className={styles.intro}>One family policy needed to work across assisted sales and self-service.</p>
-            <details className={story.disclosure}><summary>Compare the two purchase journeys</summary><div className={story.expanded}><FamilyJourney /></div></details>
-            <p className={styles.source}>Sample data</p>
+            <FamilyJourney />
             <div className={story.familySubFlows}>
               <section className={story.purchaseFlow} aria-labelledby="affina-pro-title">
                 <h3 className={`${story.panelTitle} ${story.subIdeaHeading}`} id="affina-pro-title"><span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={15} /></span><span>Sales-assisted · Affina Pro</span></h3>
@@ -500,18 +502,20 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <h2 className={styles.heading} id="affina-impact-title">30-day web funnel snapshot</h2>
             <p>Measured on the earlier live web flow.</p>
           </div>
-          <dl className={`${styles.impactNumbers} ${story.metrics}`}>
-            <div><dd>2,046</dd><dt>Sessions</dt></div>
-            <div><dd>29</dd><dt>Leads</dt></div>
-            <div><dd>1.42%</dd><dt>Lead conversion</dt></div>
-          </dl>
-          <details className={story.disclosure}><summary>More funnel data</summary><div className={story.expanded}>
-          <dl className={`${styles.impactNumbers} ${story.extraMetrics}`}><div><dd>1,567</dd><dt>Users</dt></div><div><dd>3,078</dd><dt>Page views</dt></div></dl>
-          <div className={styles.impactContinuation}>
-            <strong>61.4%</strong>
-            <p>of sessions that reached recommendations continued to <span>Buy Now</span>.</p>
+          <div className={styles.report} data-no-reveal="">
+            <dl className={styles.impactNumbers}>
+              <div><dt><Users aria-hidden="true"/>Users</dt><dd>1,567</dd></div>
+              <div><dt><MousePointerClick aria-hidden="true"/>Sessions</dt><dd>2,046</dd></div>
+              <div><dt><Eye aria-hidden="true"/>Page views</dt><dd>3,078</dd></div>
+              <div><dt><UserPlus aria-hidden="true"/>Leads</dt><dd>29</dd></div>
+              <div><dt><Target aria-hidden="true"/>Lead conversion</dt><dd>1.42%</dd></div>
+            </dl>
+            <div className={styles.impactContinuation}>
+              <strong>61.4%</strong>
+              <p>of sessions that reached recommendations continued to <span>Buy Now</span>.</p>
+              <div className={styles.continuationBar} aria-hidden="true"><span style={{ width: "61.4%" }} /></div>
+            </div>
           </div>
-          </div></details>
         </section>
       </div>
       {!embedded && <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>}
