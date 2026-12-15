@@ -1,3 +1,4 @@
+import { CaseStudyScrollHighlight } from "./case-study-scroll-highlight";
 import styles from "./affina-showcase.module.css";
 import persona from "./affina-persona-board.module.css";
 
@@ -51,30 +52,41 @@ export function CollaborationScene() {
   </svg>;
 }
 
-export function FounderVisionScene() {
-  return <div className={styles.founderVision} role="img" aria-label="The Affina founder's vision for AI-assisted insurance selection">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/assets/affina/brand-rebuild/lead.png" alt="" className={styles.visionPortrait}/>
-    <svg className={styles.sketch} viewBox="0 0 720 410" aria-hidden="true">
-      <defs>
-        <filter id="affina-founder-sticker" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="outline"/>
-          <feFlood floodColor="white" result="paper"/>
-          <feComposite in="paper" in2="outline" operator="in" result="whiteOutline"/>
-          <feMerge><feMergeNode in="whiteOutline"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <g stroke="#192022" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none">
-        <path d="M265 190q31-38 69-18m-13-14l15 15-21 4"/>
-        <path d="M353 87l282 14-11 218-282-14z" fill="white" stroke="none"/>
-        <path d="M373 118l238 12-8 145-238-12zM373 143l236 12M385 131l7 0m6 1l7 0M392 166l39 2-3 66-39-2zM453 169l39 2-3 66-39-2zM514 172l61 3-3 66-61-3zM527 194l11 12 21-26M397 180l22 1m-23 10l17 1m38-9l22 1m-22 10l15 1M466 283l67 3m-31-13l-1 13"/>
-        <path d="M262 342q125 34 251-13" strokeDasharray="5 10"/>
-        <path d="M502 324l14 4-9 11"/>
-        <path d="M666 44l3 10m-16-3l10 5m17-11l-6 9"/>
+function FounderVisionScene() {
+  return <>
+    <div className={persona.founder}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={persona.portrait} src="/assets/affina/brand-rebuild/lead.png" alt="" />
+      <span>Affina founder</span>
+    </div>
+    <h3 className={persona.outcome}>
+      <CaseStudyScrollHighlight>AI-assisted</CaseStudyScrollHighlight>{" "}
+      <span>insurance flow</span>
+    </h3>
+    <svg className={persona.screen} viewBox="0 0 172 138" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="6" y="10" width="154" height="103" rx="5" fill="white"/>
+        <path d="M6 28h154M16 19h3m6 0h3m54 94v13m-24 0h49"/>
+        <path d="M19 43h32v53H19zM66 43h33v53H66zM26 54h17m-17 8h12m35-8h18m-18 8h11"/>
+        <rect x="112" y="39" width="36" height="61" rx="2" fill="#ffe58a"/>
+        <path d="m120 67 8 8 13-18" strokeWidth="2"/>
       </g>
-      <g fill="#192022" fontFamily="var(--font-krub),sans-serif" fontSize="24"><text x="50" y="67" transform="rotate(-4 50 67)">Affina founder</text><text x="366" y="70" transform="rotate(3 366 70)">AI-assisted selection</text></g>
     </svg>
-  </div>;
+    <svg className={persona.links} viewBox="0 0 720 460" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
+      <g opacity=".4">
+        <path d="M223 59C235 44 253 41 273 48M265 40q4 5 8 8l-12 2"/>
+        <path d="M410 150C431 165 471 163 496 142M484 144l12-2-4 11"/>
+        <path d="M478 405c29 8 55 6 81-10" strokeDasharray="3 6"/>
+        <path d="M548 395l11-1-5 10"/>
+      </g>
+      <path opacity=".78" d="M560 199C544 250 460 216 430 279M428 265l2 14 12-7M165 349C179 332 202 331 223 342M217 332l6 10-13 1"/>
+      <path opacity=".65" d="M470 289l4-10m4 15 10-6m-27 0-2-8"/>
+    </svg>
+    <svg className={persona.mobileLinks} viewBox="0 0 340 504" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.2" aria-hidden="true">
+      <path opacity=".45" d="M125 89C134 68 150 57 172 62M166 56l6 6-9 2M237 107q6 16 26 22m-5-7 5 7-9 1M286 398q18 15 5 35m-1-9 1 9 8-4"/>
+      <path opacity=".78" d="M263 264q-2 19-26 33m4-9-4 9 10-1M99 333q11-17 35-8m-5-7 5 7-9 1"/>
+    </svg>
+  </>;
 }
 
 export function LeadScene() {
@@ -110,7 +122,7 @@ export function LeadScene() {
 }
 
 export function AudienceScene({ brand = true }: { brand?: boolean }) {
-  return <div className={persona.board} aria-label="User persona illustration and notes">
+  return <div className={brand ? persona.board : persona.flow} aria-label="User persona illustration and notes">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className={persona.portrait} src="/assets/affina/brand-rebuild/audience-family-cutout.png" alt="An older woman beside a mother and child, in grayscale with a white sticker outline" />
     <div className={persona.notes}>
@@ -130,8 +142,8 @@ export function AudienceScene({ brand = true }: { brand?: boolean }) {
         {brand && <div className={persona.swatch}><i aria-hidden="true"/><span>Vivid pink</span><span>#FF51FF</span></div>}
       </div>
     </div>
-    <svg className={persona.arrows} viewBox="0 0 700 420" fill="none" aria-hidden="true">
+    {brand ? <svg className={persona.arrows} viewBox="0 0 700 420" fill="none" aria-hidden="true">
       <path d="M284 140Q295 75 361 87M350 77l13 10-15 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    </svg> : <FounderVisionScene />}
   </div>;
 }

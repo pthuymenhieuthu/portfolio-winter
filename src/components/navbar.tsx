@@ -13,6 +13,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { requestPageTransition } from "@/lib/page-transition";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./navbar.module.css";
@@ -111,7 +112,8 @@ export default function Navbar() {
   const goToProjects = useCallback((tab: "work" | "experiments") => {
     setIsMobileMenuOpen(false);
     if (!isHome) {
-      router.push(tab === "experiments" ? "/?collection=experiments#projects" : "/#projects", { scroll: false });
+      const href = tab === "experiments" ? "/?collection=experiments#projects" : "/#projects";
+      if (!requestPageTransition(href)) router.push(href, { scroll: false });
       return;
     }
     document.getElementById(`projects-tab-${tab}`)?.click();

@@ -3,6 +3,12 @@
 import { useSyncExternalStore } from "react";
 
 let active = false;
+export const pageNavigationEvent = "portfolio:navigate";
+
+export function requestPageTransition(href: string) {
+  const event = new CustomEvent(pageNavigationEvent, { detail: href, cancelable: true });
+  return !window.dispatchEvent(event);
+}
 const listeners = new Set<() => void>();
 
 export function setPageTransitionActive(value: boolean) {

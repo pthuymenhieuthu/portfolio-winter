@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Play, Shapes } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 const TABS = [
   { id: "work", label: "Work" },
@@ -142,6 +142,22 @@ function ExperimentCard({ experiment }: { experiment: Experiment }) {
   );
 }
 
+function GalleryCard({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      data-no-reveal=""
+      className="min-w-0"
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+      transition={{ duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function ProjectGallery({ children }: { children: ReactNode }) {
   const [activeTab, setActiveTab] = useState<TabId>("work");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -171,6 +187,7 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
     <div className="mx-auto w-full max-w-[800px] px-4 sm:px-0">
       <div className="mb-8 flex justify-center sm:mb-10">
         <SoapBubbleSurface role="tablist" aria-label="Project collections" data-theme="light"
+          style={{ background: "white" }}
           radius={9999} environment="soft" interactive={false} paused
           tint="#ffffff00" opacity={0} clearCenter={1} glass={0.6} bevel={8}
           iridescence={0.85} oilOpacity={0.25} soapShadeColor="#a7c8df"
@@ -214,14 +231,9 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
         className="rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#0096F7]"
       >
         {activeTab === "work" && (
-          <motion.div
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.24 }}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-          >
-            {children}
-          </motion.div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {Children.map(children, child => <GalleryCard>{child}</GalleryCard>)}
+          </div>
         )}
       </div>
 
@@ -244,17 +256,10 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
               <span className="text-xs text-[#697686]">{EXPERIMENTS.length} experiments & counting</span>
             </motion.div>
             <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2">
-              {EXPERIMENTS.map((experiment, index) => (
-                <motion.div
-                  key={experiment.id}
-                  variants={{
-                    hidden: { opacity: 0, y: reduceMotion ? 0 : 14 },
-                    visible: { opacity: 1, y: 0 },
-                  }}
-                  transition={{ duration: reduceMotion ? 0 : 0.32, delay: reduceMotion ? 0 : 0.04 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                >
+              {EXPERIMENTS.map(experiment => (
+                <GalleryCard key={experiment.id}>
                   <ExperimentCard experiment={experiment} />
-                </motion.div>
+                </GalleryCard>
               ))}
             </div>
           </motion.div>

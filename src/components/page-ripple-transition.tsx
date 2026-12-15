@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { setPageTransitionActive } from "@/lib/page-transition";
+import { pageNavigationEvent, setPageTransitionActive } from "@/lib/page-transition";
 
 type NativeViewTransition = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
 type ViewTransitionDocument = Document & {
@@ -108,7 +108,7 @@ export function PageRippleTransition() {
 
   useEffect(() => {
     const prefetched = new Set<string>();
-    const skipEffect = window.matchMedia("(max-width: 767px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)");
+    const skipEffect = window.matchMedia("(prefers-reduced-motion: reduce)");
     const internalLink = (target: EventTarget | null) => {
       const anchor = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!anchor || anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return null;
@@ -126,16 +126,35 @@ export function PageRippleTransition() {
       const link = internalLink(event.target);
       if (!link || skipEffect.matches) return;
       event.preventDefault(); event.stopPropagation();
+      transitionTo(link.url);
+    };
+    const onNavigate = (event: Event) => {
+      if (skipEffect.matches || !(event instanceof CustomEvent)) return;
+      const url = new URL(event.detail, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      event.preventDefault();
+      transitionTo(url, false);
+    };
+    const transitionTo = (url: URL, scroll = true) => {
       if (finishRef.current) return;
-      const { anchor, url } = link;
-      const bounds = anchor.getBoundingClientRect();
-      const x = Math.max(0, Math.min(innerWidth, event.detail ? event.clientX : bounds.left + bounds.width / 2));
-      const y = Math.max(0, Math.min(innerHeight, event.detail ? event.clientY : bounds.top + bounds.height / 2));
-      const radius = Math.max(Math.hypot(x, y), Math.hypot(innerWidth - x, y), Math.hypot(x, innerHeight - y), Math.hypot(innerWidth - x, innerHeight - y)) + 40;
       const destination = url.pathname + url.search + url.hash;
       destinationRef.current = url.pathname;
       let snapshot: HTMLElement | null = null;
-      let animation: Animation | null = null;
+      const animations: Animation[] = [];
+      const slide = (outgoing: Element, incoming: Element | null, usePseudo = false) => {
+        const exit = outgoing.animate(
+          { transform: ["translateY(0)", "translateY(-100%)"] },
+          { duration: 700, easing: "ease-in-out", fill: "both",
+            pseudoElement: usePseudo ? "::view-transition-old(root)" : null }
+        );
+        animations.push(exit);
+        if (incoming) animations.push(incoming.animate(
+          { transform: ["translateY(100vh)", "translateY(0)"] },
+          { duration: 600, easing: "ease", fill: "both",
+            pseudoElement: usePseudo ? "::view-transition-new(root)" : null }
+        ));
+        return exit;
+      };
       let native: NativeViewTransition | null = null;
       let release: (() => void) | null = null;
       let pushed = false;
@@ -146,7 +165,7 @@ export function PageRippleTransition() {
         clearTimeout(timer);
         readyRef.current = null;
         release?.(); release = null;
-        animation?.cancel();
+        animations.forEach(animation => animation.cancel());
         snapshot?.remove();
         setPageTransitionActive(false);
         finishRef.current = null;
@@ -155,7 +174,7 @@ export function PageRippleTransition() {
       const timer = window.setTimeout(() => { native?.skipTransition(); finish(); }, 8000);
       const navigate = () => {
         pushed = true;
-        router.push(destination);
+        router.push(destination, { scroll });
       };
       const startViewTransition = (document as ViewTransitionDocument).startViewTransition;
       if (startViewTransition) {
@@ -168,13 +187,7 @@ export function PageRippleTransition() {
           }));
           native.ready.then(() => {
             if (finished) return;
-            animation = document.documentElement.animate(
-              {
-                clipPath: [`circle(12px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
-                opacity: [0.86, 1],
-              },
-              { duration: 620, easing: "cubic-bezier(0.33, 0, 0.2, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" } as KeyframeAnimationOptions & { pseudoElement: string },
-            );
+            slide(document.documentElement, document.documentElement, true);
           }).catch(() => { if (!pushed) navigate(); finish(); });
           native.finished.then(finish, finish);
         } catch { navigate(); finish(); }
@@ -184,20 +197,7 @@ export function PageRippleTransition() {
       setPageTransitionActive(true);
       readyRef.current = () => { void destinationReady().then(() => {
         if (finished || !snapshot) return;
-        // Animate a fixed mask in the browser, rather than rebuilding a gradient on every JS frame.
-        const diameter = radius * 2;
-        snapshot.style.maskImage = "linear-gradient(#000,#000),radial-gradient(closest-side,#000 calc(100% - 28px),transparent 100%)";
-        snapshot.style.webkitMaskImage = snapshot.style.maskImage;
-        snapshot.style.maskComposite = "exclude";
-        snapshot.style.webkitMaskComposite = "xor";
-        snapshot.style.maskRepeat = "no-repeat";
-        snapshot.style.webkitMaskRepeat = "no-repeat";
-        animation = snapshot.animate({
-          maskSize: ["100% 100%,1px 1px", `100% 100%,${diameter}px ${diameter}px`],
-          maskPosition: [`0 0,${x - 0.5}px ${y - 0.5}px`, `0 0,${x - radius}px ${y - radius}px`],
-          webkitMaskSize: ["100% 100%,1px 1px", `100% 100%,${diameter}px ${diameter}px`],
-          webkitMaskPosition: [`0 0,${x - 0.5}px ${y - 0.5}px`, `0 0,${x - radius}px ${y - radius}px`],
-        }, { duration: 620, easing: "cubic-bezier(0.33, 0, 0.2, 1)", fill: "forwards" });
+        const animation = slide(snapshot, document.querySelector("[data-page-content]"));
         animation.finished.then(finish, finish);
       }, finish); };
       navigate();
@@ -210,12 +210,14 @@ export function PageRippleTransition() {
     document.addEventListener("touchstart", prefetch, { passive: true });
     document.addEventListener("click", onClick, true);
     window.addEventListener("popstate", cancel);
+    window.addEventListener(pageNavigationEvent, onNavigate);
     return () => {
       document.removeEventListener("pointerover", prefetch);
       document.removeEventListener("focusin", prefetch);
       document.removeEventListener("touchstart", prefetch);
       document.removeEventListener("click", onClick, true);
       window.removeEventListener("popstate", cancel);
+      window.removeEventListener(pageNavigationEvent, onNavigate);
       skipEffect.removeEventListener("change", onEffectPreferenceChange);
       finishRef.current?.();
     };

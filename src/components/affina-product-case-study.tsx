@@ -9,7 +9,6 @@ import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { CaseStudySectionNavigation } from "@/components/case-study-section-navigation";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
-import { FounderVisionScene } from "./affina-showcase-scenes";
 import { AffinaHealthcareShowcase } from "./affina-healthcare-showcase";
 import { AffinaPrototypeModal } from "./affina-prototype-modal";
 import { SilverDesktop, SilverPhone } from "./affina-brand-application";
@@ -402,13 +401,9 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <div><h2 className={styles.heading} id="affina-background-title">Helping people choose insurance</h2><p className={styles.intro}>The founder wanted to use AI to help people choose insurance and improve the overall customer experience. This was a new direction for Affina.</p></div>
             <div className={story.contribution}><h3>My design contribution</h3><p>AI-assisted insurance consultation, healthcare discovery, and family insurance purchase across app and web.</p><p>I mapped the consultation flow with Product, AI and IT, designed the screens, and refined the UI in code.</p></div>
           </div>
-          <details className={story.disclosure}>
-            <summary>Audience &amp; direction</summary>
-            <div className={story.expanded}>
-              <AffinaTargetAudience part="product" />
-              <div className={story.founder}><FounderVisionScene /></div>
-            </div>
-          </details>
+          <div className={story.audience} data-no-reveal="">
+            <AffinaTargetAudience part="product" />
+          </div>
         </section>
         <section className={`${styles.context} ${story.feedback}`} aria-labelledby="affina-context-title">
           <span className="project-section-marker">CS feedback</span>

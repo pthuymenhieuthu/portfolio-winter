@@ -13,3 +13,60 @@
 .swatch i { width:18px; height:18px; flex:none; background:#ff51ff; border-radius:2px; }
 .arrows { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; color:#626773; }
 @media(max-width:600px) { .board { gap:7%; padding:16px 0; }.notes { gap:20px; padding-right:4px; }.note { padding:16px 13px; }.eyebrow { gap:6px; font-size:12px; margin-bottom:9px; }.eyebrow svg { width:21px; height:21px; }.text,.domains { font-size:14px; }.swatch { font-size:10px; gap:5px; }.arrows { display:none; } }
+
+.flow {
+  position:relative;
+  container-type:inline-size;
+  width:100%;
+  color:#192022;
+}
+.flow::before { content:""; display:block; aspect-ratio:720/460; }
+.flow > .portrait { position:absolute; left:1%; width:33%; top:12%; }
+.flow .notes { position:absolute; inset:0; display:block; padding:0; }
+.flow .note { position:absolute; width:27%; max-width:none; padding:2.5cqw; }
+.flow .family { top:4%; left:40%; }
+.flow .focus { top:9%; right:1%; }
+.flow .eyebrow { font-size:2cqw; margin-bottom:1.25cqw; gap:1cqw; }
+.flow .eyebrow svg { width:3cqw; height:3cqw; }
+.flow .text,.flow .domains { font-size:2.3cqw; line-height:1.45; }
+.founder {
+  position:absolute;
+  bottom:3%;
+  left:0;
+  width:24%;
+  text-align:center;
+  font:500 2.5cqw/1.4 var(--font-krub),sans-serif;
+  transform:rotate(-3deg);
+}
+.founder img { margin-bottom:1.6cqw; }
+.flow .outcome {
+  position:absolute;
+  top:76%;
+  left:51%;
+  transform:translate(-50%,-50%) rotate(-2deg);
+  font:500 5.45cqw/1.17 var(--font-heading),sans-serif;
+  letter-spacing:-.045em;
+  color:#121820;
+  text-align:center;
+  white-space:nowrap;
+  margin:0;
+}
+.outcome > span:last-child { display:block; }
+.screen { position:absolute; width:24%; right:0; top:59%; transform:rotate(5deg); }
+.links,.mobileLinks { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.mobileLinks { display:none; }
+@container (max-width:540px) {
+  .flow::before { aspect-ratio:340/504; }
+  .flow > .portrait { width:47%; top:22%; }
+  .flow .note { width:44%; padding:3.6cqw; }
+  .flow .family { top:2%; left:54%; }
+  .flow .focus { top:28%; right:2%; }
+  .flow .eyebrow { font-size:3.5cqw; margin-bottom:1.7cqw; gap:1.5cqw; }
+  .flow .eyebrow svg { width:5cqw; height:5cqw; }
+  .flow .text,.flow .domains { font-size:4cqw; line-height:1.35; }
+  .founder { width:36%; bottom:16%; left:0; font-size:4cqw; }
+  .flow .outcome { top:69%; left:69%; font-size:8.3cqw; }
+  .screen { width:37%; top:79%; right:15%; }
+  .links { display:none; }
+  .mobileLinks { display:block; }
+}

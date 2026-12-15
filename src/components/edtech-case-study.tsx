@@ -2,6 +2,8 @@
 import { CaseStudyBubbleCard, CaseStudyBubbleLink } from "@/components/case-study-bubble-card";
 
 import Image from "next/image";
+import { useRef } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { DATA } from "@/data/resume";
 import { getNextProjects } from "@/lib/next-projects";
 import { cn } from "@/lib/utils";
@@ -50,8 +52,10 @@ const sections = [
 ];
 
 const assets = {
-  hero: "/assets/edtech/splash-original-frame.png",
-  leftRight: "/assets/edtech/left-right-original-frame.png",
+  hero: "/Phone_shocase_lxj9ih.gif",
+  heroPoster: "/assets/edtech/splash-original-frame.png",
+  leftRight: "/Copy_of_Phone_shocase_e6nh4i.gif",
+  leftRightPoster: "/assets/edtech/left-right-original-frame.png",
   speakChinese: "/speak_chinese_z1dzwv.png",
   hsk: "/HSK_soiciu.png",
   androidBanner: "/assets/edtech/goi/banner.png",
@@ -60,7 +64,7 @@ const assets = {
 };
 
 const assetDimensions: Record<string, [number, number]> = {
-  [assets.hero]: [1920, 1080],
+  [assets.leftRightPoster]: [1920, 1080],
   [assets.leftRight]: [1920, 1080],
   [assets.speakChinese]: [4167, 2326],
   [assets.hsk]: [5501, 2686],
@@ -99,6 +103,20 @@ const nextProjects = getNextProjects(
   "/blog/edtechapp"
 );
 
+function MascotMotion() {
+  const container = useRef<HTMLDivElement>(null);
+  const nearby = useInView(container, { margin: "300px 0px" });
+  const reduceMotion = useReducedMotion();
+  return (
+    <div ref={container}>
+      <CaseImage
+        src={nearby && !reduceMotion ? assets.leftRight : assets.leftRightPoster}
+        alt="Speak Chinese mascot moving left and right"
+      />
+    </div>
+  );
+}
+
 function CaseImage({
   src,
   alt,
@@ -116,6 +134,7 @@ function CaseImage({
           alt={alt}
           width={width}
           height={height}
+          preserveAnimation
           unoptimized
           className="h-auto w-full object-contain"
           sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), (max-width: 1432px) calc(100vw - 112px), 1320px"
@@ -202,6 +221,7 @@ export function EdTechCaseStudy() {
       <ProjectCaseStudyHero
         summaryLines={["Building clearer, friendlier learning", "through mobile UI, motion, and", "App Store graphics."]}
         backgroundSrc={assets.hero}
+        posterSrc={assets.heroPoster}
         summary={<>
           This showcase focuses on <CaseStudyScrollHighlight>
                 clarity, motivation, and friendly interaction
@@ -227,7 +247,7 @@ export function EdTechCaseStudy() {
 
           <CaseStudyStatementReveal className="tracking-[-1px]" text="Clarity, motivation, and friendly interaction for language learning apps used by global learners every day." />
 
-          <CaseImage src={assets.hero} alt="Speak Chinese splash and mascot motion" />
+          <MascotMotion />
 
         </CaseStudyRevealSection>
 

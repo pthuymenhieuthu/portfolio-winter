@@ -291,11 +291,17 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
 }
 
 ::view-transition-old(root) {
-  z-index: 1;
+  z-index: 2;
 }
 
 ::view-transition-new(root) {
-  z-index: 2;
+  z-index: 1;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal-pending] {
+    opacity: 0;
+  }
 }
 
 .project-section-marker {

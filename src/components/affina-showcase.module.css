@@ -128,8 +128,6 @@
 .audienceNumbers dd,.contextNumbers dd { font:400 42px var(--font-heading),sans-serif; letter-spacing:-.03em; margin:0; }
 .contextNumbers { gap:96px; margin-top:40px; }
 .contextNumbers { flex-wrap:wrap; }
-.founderVision { position:relative; }
-.visionPortrait { position:absolute; z-index:1; left:6%; bottom:17%; width:29%; height:73%; object-fit:contain; object-position:bottom; filter:grayscale(1) url("#affina-founder-sticker") drop-shadow(0 5px 8px #1920221a); }
 .healthHome { position:relative; width:100%; max-width:350px; justify-self:center; overflow:hidden; border-radius:var(--cs-device-radius, 24px); }
 .healthHome img { display:block; width:100%; height:auto; }
 .originalReview { position:relative; container-type:inline-size; overflow:hidden; border-radius:var(--cs-media-radius, 18px); }

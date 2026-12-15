@@ -12,6 +12,7 @@ import { BackToTopButton } from "@/components/back-to-top-button";
 import { RouteScrollRestoration } from "@/components/route-scroll-restoration";
 import PortfolioAnalytics from "@/components/portfolio-analytics";
 import { PageRippleTransition } from "@/components/page-ripple-transition";
+import { ScrollTextReveal } from "@/components/scroll-text-reveal";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   useLenis();
@@ -49,6 +50,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <GridBackground className="fixed inset-0 -z-10 opacity-20 dark:opacity-10" />
           )}
           <div
+            data-page-content=""
             className={cn(
               "relative min-h-[100dvh] max-w-full overflow-x-clip",
               isFullBleed
@@ -57,6 +59,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             )}
           >
             {children}
+            {!isExperiment && <ScrollTextReveal key={pathname} />}
           </div>
           {isFullBleed && !isHome && !isKioskDemo && <BackToTopButton bubble={isCaseStudy} />}
           {!isKioskDemo && <Navbar />}
