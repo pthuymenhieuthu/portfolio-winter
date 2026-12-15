@@ -150,7 +150,7 @@ export function ScreenFocusCarousel({ screens, label, device = "mobile", fit = "
           animate={{ x, scale: distance === 0 ? 1 : sideScale, opacity: distance > 1 ? 0.65 : 1 }}
           transition={{ duration: reducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}>
           <ScreenPreview screen={screen} active={offset === 0} fit={fit} onImageSize={imageSize} />
-          {offset !== 0 && <button type="button" className="absolute inset-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#0293f4]"
+          {offset !== 0 && <button type="button" className="absolute inset-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--portfolio-blue)]"
             tabIndex={-1} aria-label={`Show ${screenTitle(screen.title)}`} onClick={() => { if (!dragged.current) select(position); }} />}
         </motion.div>;
       })}
@@ -169,12 +169,12 @@ export function ScreenFocusCarousel({ screens, label, device = "mobile", fit = "
         {screens.map((screen, screenIndex) => (
           <div key={`${screen.src}-${screenIndex}`} className={`col-start-1 row-start-1 ${screenIndex === index ? "" : "invisible"}`}
             aria-hidden={screenIndex !== index || undefined}>
-            <h3 className="font-[var(--font-affina-heading)] text-xl font-medium leading-7 text-[#173b4b]">
-              {screens.length > 1 && <span className="mr-3 inline-block align-middle text-xs font-normal tabular-nums text-[#526677]"
+            <h3 className="font-[var(--font-affina-heading)] text-xl font-medium leading-7 text-[#192022]">
+              {screens.length > 1 && <span className="mr-3 inline-block align-middle text-xs font-normal tabular-nums text-[#525b63]"
                 aria-label={`Screen ${screenIndex + 1} of ${screens.length}`}>{screenIndex + 1}/{screens.length}</span>}
               <span>{screenTitle(screen.title)}</span>
             </h3>
-            {screen.description && <p className="mt-2 text-sm leading-6 text-[#526677]">{screen.description}</p>}
+            {screen.description && <p className="mt-2 text-sm leading-6 text-[#525b63]">{screen.description}</p>}
           </div>
         ))}
       </div>

@@ -3,9 +3,9 @@
 .shell { display:flex; flex-direction:column; max-height:calc(100dvh - 32px); min-height:0; }
 .bar { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 20px; border-bottom:1px solid #dce4eb; background:#f7f7f8; }
 .bar h2 { margin:0; font:400 22px/1.2 var(--font-heading),sans-serif; }
-.bar button { display:grid; place-items:center; width:40px; height:40px; border:0; border-radius:50%; background:#e8f2fa; color:#173b4b; cursor:pointer; }
-.bar button:hover { background:#d6eafb; }
-.bar button:focus-visible { outline:2px solid #2c86ff; outline-offset:3px; }
+.bar button { display:grid; place-items:center; width:40px; height:40px; border:0; border-radius:50%; background:#eaf5ff; color:var(--portfolio-blue); cursor:pointer; }
+.bar button:hover { background:#d6ebff; }
+.bar button:focus-visible { outline:2px solid var(--portfolio-blue); outline-offset:3px; }
 .content { min-height:0; overflow:auto; overscroll-behavior:contain; padding:24px; }
 .content iframe { display:block; width:100%; height:calc(100dvh - 160px); min-height:0; border:0; border-radius:14px; background:#fff; }
 .dialog:has(.content > iframe) { width:min(960px,88vw); max-height:82dvh; }

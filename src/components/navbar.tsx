@@ -173,7 +173,7 @@ export default function Navbar() {
                     <social.icon className="size-4" />
                   </NavButton>
                 ))}
-              <ContactButton className="ml-1 inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#3BA0FF] px-4 text-sm font-bold text-white transition hover:bg-[#238fe8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA0FF]/35" />
+              <ContactButton className="ml-1 inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--portfolio-blue)] px-4 text-sm font-bold text-white transition hover:bg-[#238fe8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3BA0FF]/35" />
             </div>
             <button
               type="button"
@@ -210,7 +210,7 @@ export default function Navbar() {
                         </NavButton>
                       ))}
                   </div>
-                  <ContactButton className="inline-flex h-10 items-center justify-center rounded-full bg-[#3BA0FF] px-4 text-sm font-bold text-white hover:bg-[#238fe8]" />
+                  <ContactButton className="inline-flex h-10 items-center justify-center rounded-full bg-[var(--portfolio-blue)] px-4 text-sm font-bold text-white hover:bg-[#238fe8]" />
                 </div>
               </motion.div>
             )}

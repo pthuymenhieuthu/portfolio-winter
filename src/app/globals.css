@@ -67,6 +67,7 @@
 
 @layer base {
     :root {
+      --portfolio-blue: #3BA0FF;
       --page: 0 0% 100%;
       --ink: 210 11% 4%;
       --ink-soft: 0 0% 45%;

@@ -11,7 +11,7 @@
 .caption small { min-height:22px; font:14px/1.5 var(--font-affina-body),sans-serif; color:#737373; }
 .viewport { aspect-ratio:390/844; overflow-y:auto; overflow-x:hidden; position:relative; border:3px solid #17191c; border-radius:13% / 6%; background:white; scrollbar-width:none; -ms-overflow-style:none; overscroll-behavior:contain; }
 .viewportStatic { overflow:hidden; overscroll-behavior:auto; }
-.viewport:focus-visible { outline:2px solid #2c86ff; outline-offset:4px; }
+.viewport:focus-visible { outline:2px solid var(--portfolio-blue); outline-offset:4px; }
 .viewport::-webkit-scrollbar { display:none; width:0; height:0; }
 .artwork { display:block; width:100%; height:auto; }
 @media(max-width:700px) { .pair { gap:24px; }.caption { font-size:20px; }.caption small { font-size:12px; } }
