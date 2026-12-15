@@ -390,6 +390,7 @@ function FamilyJourney() {
 }
 
 export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolean } = {}) {
+  const clipId = useId();
   const [activePrototype, setActivePrototype] = useState<"healthcare"|"pro"|"web"|null>(null);
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   const Container = embedded ? "div" : "main";
@@ -414,6 +415,21 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
           <p className={styles.intro}>Customer feedback collected by Affina’s CS team showed a 4.13/5 average, but almost 1 in 10 ratings were still 1–2 stars.</p>
           <dl className={styles.contextNumbers}><div><dt>Rated responses</dt><dd>{affinaCaseContext.experience.responses.toLocaleString("en-US")}</dd></div><div><dt>Average rating</dt><dd className={styles.ratingValue}><Star className={styles.ratingStar} aria-hidden="true"/>{affinaCaseContext.experience.mean}<small>/5</small></dd></div><div><dt className={styles.ratingLabel} aria-label="Rated 1–2 stars">Rated 1–2 <Star aria-hidden="true"/></dt><dd>{affinaCaseContext.experience.dissatisfiedPercent}%</dd></div></dl>
           <div className={story.findings}>
+            <svg className={story.noteClip} aria-hidden="true" viewBox="0 0 24 40" fill="none" strokeLinecap="round">
+              <defs>
+                <linearGradient id={clipId} x1="0" y1="0" x2="0.35" y2="1">
+                  <stop stopColor="#747d89" />
+                  <stop offset=".24" stopColor="#e4e7ed" />
+                  <stop offset=".46" stopColor="#929ba7" />
+                  <stop offset=".73" stopColor="#f5f6f8" />
+                  <stop offset="1" stopColor="#7c8591" />
+                </linearGradient>
+                <path id={`${clipId}-wire`} d="M20 11V29a8 8 0 0 1-16 0V9a6 6 0 0 1 12 0v18a4 4 0 0 1-8 0V12" />
+              </defs>
+              <use href={`#${clipId}-wire`} stroke="#737b86" strokeWidth="2.3" />
+              <use href={`#${clipId}-wire`} stroke={`url(#${clipId})`} strokeWidth="1.6" />
+              <use href={`#${clipId}-wire`} stroke="white" strokeOpacity=".75" strokeWidth=".55" transform="translate(-.35 -.35)" />
+            </svg>
             <div>
               <h3 className={story.subIdeaHeading}><span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={14} /></span><span>Where the friction appeared</span></h3>
               <p>Performance, bank details and verification were the three most frequent issue themes. Complex steps and language were a smaller, recurring theme.</p>

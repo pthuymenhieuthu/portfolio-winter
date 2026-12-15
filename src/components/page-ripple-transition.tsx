@@ -4,6 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { pageNavigationEvent, setPageTransitionActive } from "@/lib/page-transition";
 
+const isProjectPage = (path: string) => /^\/(blog|experiments)\/[^/]+/.test(path);
+type HistoryNavigation = EventTarget & { currentEntry?: { index: number } };
+type TraverseEvent = Event & {
+  navigationType: string;
+  destination: { url: string; index: number; sameDocument: boolean };
+};
+
 type NativeViewTransition = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => Promise<void>) => NativeViewTransition;
@@ -97,8 +104,10 @@ export function PageRippleTransition() {
   const readyRef = useRef<(() => void) | null>(null);
   const destinationRef = useRef("");
   const finishRef = useRef<(() => void) | null>(null);
+  const currentPath = useRef(pathname);
 
   useEffect(() => {
+    currentPath.current = pathname;
     if (pathname === destinationRef.current) {
       const ready = readyRef.current;
       readyRef.current = null;
@@ -126,30 +135,31 @@ export function PageRippleTransition() {
       const link = internalLink(event.target);
       if (!link || skipEffect.matches) return;
       event.preventDefault(); event.stopPropagation();
-      transitionTo(link.url);
+      transitionTo(link.url, { back: link.anchor.relList.contains("prev") });
     };
     const onNavigate = (event: Event) => {
       if (skipEffect.matches || !(event instanceof CustomEvent)) return;
       const url = new URL(event.detail, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       event.preventDefault();
-      transitionTo(url, false);
+      transitionTo(url, { scroll: false });
     };
-    const transitionTo = (url: URL, scroll = true) => {
+    const transitionTo = (url: URL, { scroll = true, back = false, traversal = false } = {}) => {
       if (finishRef.current) return;
+      const fromTop = !back && isProjectPage(url.pathname);
       const destination = url.pathname + url.search + url.hash;
       destinationRef.current = url.pathname;
       let snapshot: HTMLElement | null = null;
       const animations: Animation[] = [];
       const slide = (outgoing: Element, incoming: Element | null, usePseudo = false) => {
         const exit = outgoing.animate(
-          { transform: ["translateY(0)", "translateY(-100%)"] },
+          { transform: ["translateY(0)", fromTop ? "translateY(100%)" : "translateY(-100%)"] },
           { duration: 700, easing: "ease-in-out", fill: "both",
             pseudoElement: usePseudo ? "::view-transition-old(root)" : null }
         );
         animations.push(exit);
         if (incoming) animations.push(incoming.animate(
-          { transform: ["translateY(100vh)", "translateY(0)"] },
+          { transform: [fromTop ? "translateY(-100vh)" : "translateY(100vh)", "translateY(0)"] },
           { duration: 600, easing: "ease", fill: "both",
             pseudoElement: usePseudo ? "::view-transition-new(root)" : null }
         ));
@@ -176,10 +186,13 @@ export function PageRippleTransition() {
         pushed = true;
         router.push(destination, { scroll });
       };
-      const startViewTransition = (document as ViewTransitionDocument).startViewTransition;
+      // History traversal already started. Capture the outgoing DOM synchronously
+      // before Next restores the route, without adding another history entry.
+      const startViewTransition = !traversal && (document as ViewTransitionDocument).startViewTransition;
       if (startViewTransition) {
         try {
           native = startViewTransition.call(document, () => new Promise<void>(resolve => {
+            if (finished) return resolve();
             setPageTransitionActive(true);
             release = resolve;
             readyRef.current = () => { void destinationReady().then(resolve, resolve); };
@@ -188,7 +201,7 @@ export function PageRippleTransition() {
           native.ready.then(() => {
             if (finished) return;
             slide(document.documentElement, document.documentElement, true);
-          }).catch(() => { if (!pushed) navigate(); finish(); });
+          }).catch(() => { if (!finished && !pushed) navigate(); finish(); });
           native.finished.then(finish, finish);
         } catch { navigate(); finish(); }
         return;
@@ -200,23 +213,38 @@ export function PageRippleTransition() {
         const animation = slide(snapshot, document.querySelector("[data-page-content]"));
         animation.finished.then(finish, finish);
       }, finish); };
-      navigate();
+      if (!traversal) navigate();
     };
     const cancel = () => finishRef.current?.();
+    // The Navigation API fires before Next can replace the outgoing page.
+    const navigation = (window as Window & { navigation?: HistoryNavigation }).navigation;
+    const traverse = (url: URL, back: boolean) => {
+      cancel();
+      if (url.pathname === currentPath.current || skipEffect.matches) return;
+      transitionTo(url, { back, traversal: true });
+    };
+    const onTraverse = (event: Event) => {
+      const { navigationType, destination } = event as TraverseEvent;
+      if (navigationType !== "traverse" || !destination.sameDocument) return;
+      traverse(new URL(destination.url), destination.index < (navigation?.currentEntry?.index ?? Infinity));
+    };
+    const onPopState = () => traverse(new URL(location.href), true);
     const onEffectPreferenceChange = () => { if (skipEffect.matches) cancel(); };
     skipEffect.addEventListener("change", onEffectPreferenceChange);
     document.addEventListener("pointerover", prefetch, { passive: true });
     document.addEventListener("focusin", prefetch);
     document.addEventListener("touchstart", prefetch, { passive: true });
     document.addEventListener("click", onClick, true);
-    window.addEventListener("popstate", cancel);
+    if (navigation) navigation.addEventListener("navigate", onTraverse);
+    else window.addEventListener("popstate", onPopState, true);
     window.addEventListener(pageNavigationEvent, onNavigate);
     return () => {
       document.removeEventListener("pointerover", prefetch);
       document.removeEventListener("focusin", prefetch);
       document.removeEventListener("touchstart", prefetch);
       document.removeEventListener("click", onClick, true);
-      window.removeEventListener("popstate", cancel);
+      navigation?.removeEventListener("navigate", onTraverse);
+      window.removeEventListener("popstate", onPopState, true);
       window.removeEventListener(pageNavigationEvent, onNavigate);
       skipEffect.removeEventListener("change", onEffectPreferenceChange);
       finishRef.current?.();

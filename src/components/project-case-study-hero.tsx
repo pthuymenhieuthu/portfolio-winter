@@ -342,6 +342,7 @@ export function ProjectCaseStudyHero({
         {previousPart && (
           <Link
             href={previousPart.href}
+            rel="prev"
             className="mb-4 inline-flex items-center gap-1.5 text-sm text-[#626773] underline underline-offset-4 transition-colors hover:text-[#08090a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3BA0FF]"
           >
             ← {previousPart.label}

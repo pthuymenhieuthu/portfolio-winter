@@ -1,110 +1,68 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./medhunt-prototype.module.css";
 import { PrototypePreview } from "./prototype-preview";
 import { AffinaPrototypeModal } from "./affina-prototype-modal";
 
 export function MedhuntPrototype() {
   const container = useRef<HTMLDivElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
-  const iframe = useRef<HTMLIFrameElement>(null);
   const pointer = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [open, setOpen] = useState(false);
 
+  const pointerEnabled = scale > 0 && !open;
+
   useEffect(() => {
     const area = section.current;
-    const frame = iframe.current;
     const cursor = pointer.current;
-    if (!area || !frame || !cursor) return;
+    if (!pointerEnabled || !area || !cursor) return;
+
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let lastPosition: { x: number; y: number } | null = null;
-    const hide = () => { delete cursor.dataset.visible; delete cursor.dataset.pressed; };
-    const move = (event: PointerEvent, insideFrame = false) => {
-      if (!finePointer.matches || event.pointerType === "touch") return hide();
-      const box = frame.getBoundingClientRect();
-      const x = insideFrame ? box.left + event.clientX * box.width / frame.clientWidth : event.clientX;
-      const y = insideFrame ? box.top + event.clientY * box.height / frame.clientHeight : event.clientY;
-      lastPosition = { x, y };
+    const hide = () => {
+      delete area.dataset.customCursor;
+      delete cursor.dataset.visible;
+      delete cursor.dataset.pressed;
+    };
+    const update = (target: EventTarget | null) => {
+      if (!lastPosition || !finePointer.matches || !(target instanceof Node) || !area.contains(target)) {
+        hide();
+        return;
+      }
+      const { x, y } = lastPosition;
       cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       cursor.dataset.visible = "true";
-      cursor.dataset.flip = String(x > window.innerWidth - 170);
+      cursor.dataset.flip = String(x > window.innerWidth - 90);
+      area.dataset.customCursor = "true";
     };
-    const parentMove = (event: PointerEvent) => {
-      if (!finePointer.matches || event.pointerType === "touch") {
-        lastPosition = null;
-        return hide();
-      }
-      lastPosition = { x: event.clientX, y: event.clientY };
-      if (event.target instanceof Node && area.contains(event.target)) move(event);
-      else hide();
+    const move = (event: PointerEvent) => {
+      lastPosition = event.pointerType === "touch" ? null : { x: event.clientX, y: event.clientY };
+      update(event.target);
     };
-    const frameMove = (event: PointerEvent) => move(event, true);
-    // Scrolling moves the content beneath the pointer, not the pointer itself.
-    // Keep it visible unless the playground has moved away from that position.
     const scroll = () => {
-      if (!lastPosition || !finePointer.matches) return;
-      const target = document.elementFromPoint(lastPosition.x, lastPosition.y);
-      if (target && area.contains(target)) {
-        cursor.style.transform = `translate3d(${lastPosition.x}px, ${lastPosition.y}px, 0)`;
-        cursor.dataset.visible = "true";
-        cursor.dataset.flip = String(lastPosition.x > window.innerWidth - 170);
-      } else hide();
+      if (lastPosition) update(document.elementFromPoint(lastPosition.x, lastPosition.y));
     };
     const press = () => { cursor.dataset.pressed = "true"; };
     const release = () => { delete cursor.dataset.pressed; };
-    // Focusing the embedded prototype blurs the outer window, but the pointer
-    // is still inside the playground and must remain visible during clicks.
-    const blur = () => { if (document.activeElement !== frame) hide(); };
-    const visibility = () => { if (document.hidden) hide(); };
-    let detachFrame = () => {};
-    const attachFrame = () => {
-      detachFrame();
-      const doc = frame.contentDocument;
-      if (!doc) return;
-      // Same-origin iframe events do not bubble into the portfolio. Translate its
-      // desktop coordinates through the scaled mockup without intercepting input.
-      const style = doc.createElement("style");
-      style.textContent = "@media (hover: hover) and (pointer: fine) { html, html * { cursor: none !important; } }";
-      doc.head.appendChild(style);
-      doc.addEventListener("pointermove", frameMove);
-      doc.addEventListener("pointerleave", hide);
-      doc.addEventListener("pointerdown", press);
-      doc.addEventListener("pointerup", release);
-      detachFrame = () => {
-        style.remove();
-        doc.removeEventListener("pointermove", frameMove);
-        doc.removeEventListener("pointerleave", hide);
-        doc.removeEventListener("pointerdown", press);
-        doc.removeEventListener("pointerup", release);
-      };
-    };
-    window.addEventListener("pointermove", parentMove);
-    area.addEventListener("pointerleave", hide);
-    area.addEventListener("pointerdown", press);
-    window.addEventListener("pointerup", release);
-    window.addEventListener("blur", blur);
-    document.addEventListener("visibilitychange", visibility);
-    window.addEventListener("scroll", scroll, true);
-    window.addEventListener("resize", hide);
-    finePointer.addEventListener("change", hide);
-    frame.addEventListener("load", attachFrame);
-    attachFrame();
-    return () => {
-      detachFrame();
-      window.removeEventListener("pointermove", parentMove);
-      area.removeEventListener("pointerleave", hide);
-      area.removeEventListener("pointerdown", press);
-      window.removeEventListener("pointerup", release);
-      window.removeEventListener("blur", blur);
-      document.removeEventListener("visibilitychange", visibility);
-      window.removeEventListener("scroll", scroll, true);
-      window.removeEventListener("resize", hide);
-      finePointer.removeEventListener("change", hide);
-      frame.removeEventListener("load", attachFrame);
-    };
-  }, []);
+    const reset = () => { lastPosition = null; hide(); };
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    window.addEventListener("pointermove", move, { signal });
+    area.addEventListener("pointerleave", hide, { signal });
+    area.addEventListener("pointerdown", press, { signal });
+    window.addEventListener("pointerup", release, { signal });
+    window.addEventListener("blur", reset, { signal });
+    document.addEventListener("visibilitychange", reset, { signal });
+    window.addEventListener("scroll", scroll, { capture: true, signal });
+    window.addEventListener("resize", scroll, { signal });
+    finePointer.addEventListener("change", reset, { signal });
+    return () => { controller.abort(); hide(); };
+  }, [pointerEnabled]);
 
   useLayoutEffect(() => {
     const element = container.current;
@@ -121,9 +79,9 @@ export function MedhuntPrototype() {
     <h2 id="medhunt-prototype-title" className={styles.title}>Prototype playground</h2>
     <div ref={container} className={styles.container}>
       <div className={styles.computer} style={{ transform: `scale(${scale})` }}>
-        <div className={styles.frame}>
+        <div ref={preview} className={styles.frame}>
           <PrototypePreview className={styles.screen} onOpen={()=>setOpen(true)}>
-            <iframe ref={iframe} src="/assets/medhunt/prototype/Main.dc.html" title="MedHunt interactive prototype"
+            <iframe src="/assets/medhunt/prototype/Main.dc.html" title="MedHunt interactive prototype"
               loading="lazy" tabIndex={-1} aria-hidden="true" className={`${styles.prototype} ${styles.previewFrame}`} />
           </PrototypePreview>
         </div>
@@ -131,7 +89,8 @@ export function MedhuntPrototype() {
         <div className={styles.foot} aria-hidden="true" />
       </div>
     </div>
-    <div ref={pointer} className={styles.pointer} aria-hidden="true">
+    {/* Keep client coordinates independent of transformed preview ancestors. */}
+    {pointerEnabled && createPortal(<div ref={pointer} className={styles.pointer} aria-hidden="true">
       <div className={styles.pointerBody}>
         <svg className={styles.pointerArrow} viewBox="0 0 24 24" width="28" height="28">
           <path className={styles.pointerEdge} d="M4.2 3.3 20.1 9.6 13.3 12.3 10.6 19.2Z" />
@@ -139,8 +98,8 @@ export function MedhuntPrototype() {
         </svg>
         <span className={styles.pointerLabel}>You</span>
       </div>
-    </div>
-    <AffinaPrototypeModal open={open} title="MedHunt" onClose={()=>setOpen(false)}>
+    </div>, document.body)}
+    <AffinaPrototypeModal open={open} title="MedHunt" previewRef={preview} onClose={()=>setOpen(false)}>
       {open && <iframe src="/assets/medhunt/prototype/Main.dc.html" title="MedHunt interactive prototype" className={styles.modalFrame}/>}
     </AffinaPrototypeModal>
   </section>;
