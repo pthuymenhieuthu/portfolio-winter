@@ -122,14 +122,10 @@
 .tokenHighlight { position:absolute; left:0; right:3%; top:43%; height:10%; border:2px solid #ee6be8; border-radius:5px; pointer-events:none; }
 .reviewCanvas { position:relative; }
 .webReview { aspect-ratio:1280/1000; }
-.audienceNumbers,.contextNumbers { display:flex; gap:48px; margin:32px 0 20px; }
-.audienceNumbers > div,.contextNumbers > div { display:flex; flex-direction:column-reverse; gap:12px; }
-.audienceNumbers { margin:20px 0 4px; }
-.audienceNumbers > div { gap:4px; }
-.audienceNumbers > div dd { line-height:1.05; }
+.audienceNumbers,.contextNumbers { display:flex; gap:48px; margin:20px 0 4px; }
+.audienceNumbers > div,.contextNumbers > div { display:flex; flex-direction:column-reverse; gap:4px; }
 .audienceNumbers dt,.contextNumbers dt { font-size:17px; color:#525b63; line-height:1.5; }
-.audienceNumbers dd,.contextNumbers dd { font:400 42px var(--font-heading),sans-serif; letter-spacing:-.03em; margin:0; }
-.contextNumbers { gap:96px; margin-top:40px; }
+.audienceNumbers dd,.contextNumbers dd { font:400 42px/1.05 var(--font-heading),sans-serif; letter-spacing:-.03em; margin:0; }
 .contextNumbers { flex-wrap:wrap; }
 .healthHome { position:relative; width:100%; max-width:350px; justify-self:center; overflow:hidden; border-radius:var(--cs-device-radius, 24px); }
 .healthHome img { display:block; width:100%; height:auto; }
@@ -181,7 +177,7 @@
   .impactContinuation { grid-template-columns:1fr; gap:12px; padding:20px 5cqw; }
   .impactContinuation p { font-size:15px; }
 }
-@media(max-width:600px) { .audienceNumbers,.contextNumbers { gap:24px; flex-wrap:wrap; }.contextNumbers dd { font-size:36px; }.contextNumbers { justify-content:space-between; } }
+@media(max-width:600px) { .audienceNumbers,.contextNumbers { gap:24px; flex-wrap:wrap; }.contextNumbers dd { font-size:36px; } }
 .tokenExcerpt { margin:0; min-height:280px; box-sizing:border-box; padding:30px 24px; border-radius:var(--cs-card-radius, 24px); background:#fff; color:#354145; font:12px/2 ui-monospace,SFMono-Regular,Consolas,monospace; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
 .tokenLine mark { background:#fbe0fa; color:#592254; border-radius:3px; padding:2px; }
 
