@@ -14,6 +14,18 @@
 .viewport:focus-visible { outline:2px solid var(--portfolio-blue); outline-offset:4px; }
 .viewport::-webkit-scrollbar { display:none; width:0; height:0; }
 .artwork { display:block; width:100%; height:auto; }
+.healthTab { position:relative; }
+/* The export leaves the middle mood blank. Anchor its face in the original 600 × 4096 coordinates. */
+.healthTab > svg {
+  position:absolute;
+  left:calc(276 / 600 * 100%);
+  top:calc(1082 / 4096 * 100%);
+  width:calc(44 / 600 * 100%);
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 25%, #ffe761, #ffbd29 54%, #de8911 78%, #b66405);
+  fill:#693006;
+  pointer-events:none;
+}
 @media(max-width:700px) { .pair { gap:24px; }.caption { font-size:20px; }.caption small { font-size:12px; } }
 @media(max-width:450px) { .pair { gap:16px; }.caption { font-size:18px; }.caption small { min-height:36px; }.viewport { border-width:2px; } }
 @media(max-width:600px) { .pairModal { grid-template-columns:1fr; max-width:330px; row-gap:36px; } .pairModal figure { display:block; } }

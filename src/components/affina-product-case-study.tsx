@@ -9,10 +9,9 @@ import { ProjectCaseStudyHero } from "@/components/project-case-study-hero";
 import { CaseStudySectionNavigation } from "@/components/case-study-section-navigation";
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
-import { AffinaHealthcareShowcase } from "./affina-healthcare-showcase";
 import { AffinaPrototypeModal } from "./affina-prototype-modal";
 import { SilverDesktop, SilverPhone } from "./affina-brand-application";
-import { ScreenFocusCarousel } from "./screen-focus-carousel";
+import { GuidedFlow, ScreenArtwork } from "./affina-guided-flow";
 import { salesAssistedFlow, selfServiceFlow } from "./affina-partner-flow-case-study";
 import styles from "./affina-showcase.module.css";
 import { affinaCaseContext } from "@/data/affina-case-context";
@@ -30,6 +29,22 @@ const consultationScreens = [
   ["06-recommendations", "Recommendations"],
   ["07-comparison", "Compare plans"],
 ].map(([image, title]) => ({src:`/assets/affina/ai-journey/${image}.webp`, title, width:image === "07-comparison" ? 1508 : 1533, height:image === "07-comparison" ? 4096 : 3317}));
+
+const webConsultationScreens = [
+  ["01-insurance-type", "Insurance type"],
+  ["02-insured-person", "Insured person"],
+  ["03-budget-benefits", "Monthly budget"],
+  ["04-extra-benefits-insurer", "Preferred insurers"],
+  ["05-loading", "Matching"],
+  ["06-results", "Recommendations"],
+  ["07-compare-top", "Compare products"],
+  ["08-compare-details", "Benefit details"],
+].map(([image, title], index) => ({
+  src: "/assets/affina/survey-flow/" + image + ".png",
+  title,
+  width: index === 7 ? 1920 : 3840,
+  height: index === 7 ? 912 : 1824,
+}));
 
 type FlowPhase = {
   label: string;
@@ -184,6 +199,7 @@ function FlowScreens({
 
   const activeWindowScreens = stepScreens.slice(safeOffset, safeOffset + visibleCount);
   const windowTitles = activeWindowScreens.map((screen) => screen.title).join(" · ");
+  const range = visibleCount === 1 ? safeOffset + 1 : `${safeOffset + 1}–${safeOffset + visibleCount}`;
   const hasMultipleSlides = screens.length > 1;
 
   return (
@@ -240,7 +256,7 @@ function FlowScreens({
           </h4>
           <p className={story.screenDescription}>
             {stepScreens.length > 1
-              ? `${windowTitles} (${safeOffset + 1}–${Math.min(stepScreens.length, safeOffset + visibleCount)} of ${stepScreens.length} screens)`
+              ? `${windowTitles} (${range} of ${stepScreens.length} screens)`
               : activeWindowScreens[0]?.description || windowTitles}
           </p>
         </div>
@@ -287,20 +303,13 @@ function FlowScreens({
                       height={screen.height}
                       unoptimized
                       className={story.deviceArtwork}
+                      style={screen.src.includes("/survey-flow/") ? { height: "100%", objectFit: "cover" } : undefined}
                       sizes="(max-width:600px) 80vw, 480px"
                     />
                   </SilverDesktop>
                 ) : (
                   <SilverPhone className={story.flowPhone} alt={screen.title}>
-                    <Image
-                      src={screen.src}
-                      alt={screen.title}
-                      width={screen.width}
-                      height={screen.height}
-                      unoptimized
-                      className={story.deviceArtwork}
-                      sizes="220px"
-                    />
+                    <ScreenArtwork screen={screen} />
                   </SilverPhone>
                 )}
                 <figcaption className={story.slideCaption}>
@@ -331,7 +340,7 @@ function FlowScreens({
           <div className={story.pagination}>
             <span>
               {stepScreens.length > 1
-                ? `${safeOffset + 1}–${Math.min(stepScreens.length, safeOffset + visibleCount)} / ${stepScreens.length}`
+                ? `${range} / ${stepScreens.length}`
                 : `${safeStepIndex + 1} / ${resolvedSteps.length}`}
             </span>
             {maxOffset > 0 && (
@@ -373,8 +382,19 @@ function FlowScreens({
 const consultationUrl = "https://www.affina.com.vn/ai/goi-y-bao-hiem/buoc-1/?platform=webview&affina_set_lang=en";
 
 // Display original review artwork and avoid duplicating image footers in HTML.
-const salesAssistedArtwork = salesAssistedFlow.map(({ stickyFooterHeight: _footer, ...screen }, index) =>
-  index === 6 ? { ...screen, sampleData: true, src: "/assets/affina/product-review/family-mobile-original.png", width: 1170, height: 2913 } : screen);
+const healthcareArtwork = [
+  {src:"/assets/affina/product-review/home-affina-points.svg",title:"Affina Home",width:1054,height:4096},
+  {src:"/assets/affina/product-review/health-tab.png",title:"Health tab",width:600,height:4096},
+];
+const planDetails = salesAssistedFlow.find(screen => screen.src.endsWith("/mobile-02-product.png"));
+const salesAssistedArtwork = salesAssistedFlow
+  .filter(screen => screen !== planDetails)
+  .map(({ stickyFooterHeight: _footer, ...screen }) => {
+    if (screen.src.endsWith("/mobile-07-summary.png")) {
+      return { ...screen, sampleData: true, src: "/assets/affina/product-review/family-mobile-original.png", width: 1170, height: 2913 };
+    }
+    return screen.src.endsWith("/mobile-08-payment.png") ? { ...screen, details: planDetails } : screen;
+  });
 const selfServiceArtwork = selfServiceFlow.map(({ stickyFooterHeight: _footer, ...screen }, index) =>
   index === 5 ? { ...screen, sampleData: true, src: "/assets/affina/product-review/family-web-original.png", width: 1280, height: 2504 } : screen);
 
@@ -391,7 +411,7 @@ function FamilyJourney() {
 
 export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolean } = {}) {
   const clipId = useId();
-  const [activePrototype, setActivePrototype] = useState<"healthcare"|"pro"|"web"|null>(null);
+  const [activePrototype, setActivePrototype] = useState<"consultation"|"healthcare"|"pro"|"web"|null>(null);
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   const Container = embedded ? "div" : "main";
   return <Container className={styles.page}>
@@ -453,25 +473,41 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
             <span className="project-section-marker">01 · AI consultation</span>
             <h2 className={styles.heading} id="affina-ai-title">AI-assisted insurance consultation</h2>
             <p className={styles.intro}>Four focused questions about the coverage the customer needs, followed by recommendations and a side-by-side plan comparison.</p>
-            <FlowScreens
-              screens={consultationScreens}
-              phases={[
-                { label: "Survey", startIndex: 0 },
-                { label: "Matching", startIndex: 5 },
-                { label: "Recommend", startIndex: 6 },
-                { label: "Compare", startIndex: 7 },
-              ]}
-            />
-            <a className={story.prototypeButton} href={consultationUrl} target="_blank" rel="noopener noreferrer">See prototype ↗</a>
+            <div className={story.familySubFlows}>
+              {["Mobile", "Web"].map(platform => {
+                const web = platform === "Web";
+                const matching = web ? 4 : 5;
+                return (
+                  <section key={platform} className={story.purchaseFlow} aria-label={platform}>
+                    <h3 className={`${story.panelTitle} ${story.subIdeaHeading}`}>
+                      <span className={story.subIdeaSign} aria-hidden="true"><CornerDownRight size={15} /></span>
+                      {platform}
+                    </h3>
+                    <FlowScreens
+                      screens={web ? webConsultationScreens : consultationScreens}
+                      phases={[
+                        { label: "Survey", startIndex: 0 },
+                        { label: "Matching", startIndex: matching },
+                        { label: "Recommend", startIndex: matching + 1 },
+                        { label: "Compare", startIndex: matching + 2 },
+                      ]}
+                      web={web}
+                    />
+                    {web ? (
+                      <a className={story.prototypeButton} href={consultationUrl} target="_blank" rel="noopener noreferrer">See prototype ↗</a>
+                    ) : (
+                      <button className={story.prototypeButton} type="button" onClick={() => setActivePrototype("consultation")}>See prototype ↗</button>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
           </section>
           <section id="affina-healthcare" className={story.flowSection} aria-labelledby="affina-healthcare-title">
             <span className="project-section-marker">02 · Healthcare</span>
             <h2 className={styles.heading} id="affina-healthcare-title">Healthcare e-commerce</h2>
             <p className={styles.intro}>I explored how to organise Affina’s healthcare services using familiar shopping patterns.</p>
-            <FlowScreens screens={[
-              {src:"/assets/affina/product-review/home-prelogin.png",title:"Affina Home",width:1054,height:4096},
-              {src:"/assets/affina/product-review/health-tab.png",title:"Health tab",width:600,height:4096},
-            ]}/>
+            <FlowScreens screens={healthcareArtwork}/>
             <button className={story.prototypeButton} type="button" onClick={()=>setActivePrototype("healthcare")}>See prototype ↗</button>
           </section>
           <section id="affina-family" className={story.flowSection} aria-labelledby="affina-family-title">
@@ -487,9 +523,9 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
                   screens={salesAssistedArtwork}
                   phases={[
                     { label: "Sales fills data", startIndex: 0 },
-                    { label: "Sales prepares order", startIndex: 5 },
-                    { label: "Customer confirms", startIndex: 6 },
-                    { label: "Payment", startIndex: 7 },
+                    { label: "Sales prepares order", startIndex: 4 },
+                    { label: "Customer confirms", startIndex: 5 },
+                    { label: "Payment", startIndex: 6 },
                   ]}
                 />
                 <button className={story.prototypeButton} type="button" onClick={()=>setActivePrototype("pro")}>See prototype ↗</button>
@@ -536,10 +572,11 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
       </div>
       {!embedded && <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>}
     </div>
-    <AffinaPrototypeModal open={activePrototype!==null} title={activePrototype==="healthcare"?"Healthcare e-commerce":activePrototype==="pro"?"Affina Pro":"Web App"} onClose={closePrototype}>
-      {activePrototype==="healthcare" && <AffinaHealthcareShowcase interactive modal/>}
-      {activePrototype==="pro" && <ScreenFocusCarousel screens={salesAssistedArtwork} device="mobile" fit="scroll" autoplay={false} label="Affina Pro screens" />}
-      {activePrototype==="web" && <ScreenFocusCarousel screens={selfServiceArtwork} device="web" fit="scroll" autoplay={false} label="Affina Web App screens" />}
+    <AffinaPrototypeModal open={activePrototype!==null} title={activePrototype==="consultation"?"AI consultation · Mobile":activePrototype==="healthcare"?"Healthcare e-commerce":activePrototype==="pro"?"Affina Pro":"Web App"} onClose={closePrototype}>
+      {activePrototype==="consultation" && <GuidedFlow screens={consultationScreens} />}
+      {activePrototype==="healthcare" && <GuidedFlow screens={healthcareArtwork} />}
+      {activePrototype==="pro" && <GuidedFlow screens={salesAssistedArtwork} />}
+      {activePrototype==="web" && <GuidedFlow screens={selfServiceArtwork} web />}
     </AffinaPrototypeModal>
   </Container>;
 }

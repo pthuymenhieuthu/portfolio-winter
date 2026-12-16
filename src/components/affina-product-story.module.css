@@ -83,7 +83,7 @@
 .screenTabs button span { font-size:11px; }
 .screenTabs button[aria-pressed="true"] { background:#fff; border-color:var(--portfolio-blue); color:#192022; }
 .screenViewport { position:relative; margin-top:16px; border-radius:var(--cs-media-radius, 20px); background:#f2f8ff; padding:20px 44px; }
-.screenTrack { width:100%; overflow:hidden; }
+.screenTrack { --flow-phone-columns:3; container-type:inline-size; width:100%; overflow:hidden; }
 .screenTrackInner { display:flex; align-items:flex-start; will-change:transform; }
 .screenSlide { display:flex; flex-direction:column; align-items:center; gap:10px; min-width:0; margin:0; padding-inline:8px; box-sizing:border-box; }
 .slideCaption { margin:0; text-align:center; color:#475569; font-size:13px; font-weight:500; line-height:1.4; }
@@ -91,7 +91,7 @@
 .navArrowRight { position:absolute; top:50%; z-index:10; transform:translateY(-50%); }
 .navArrowLeft { left:10px; }
 .navArrowRight { right:10px; }
-.flowStage .flowPhone { width:min(210px,100%,calc((100dvh - 280px) * 390 / 844)); min-width:110px; padding:5px; }
+.flowStage .flowPhone { width:min(210px,calc(100cqw / var(--flow-phone-columns) - 16px),calc((100dvh - 280px) * 390 / 844)); flex-shrink:0; padding:5px; }
 .flowStage .flowPhone > div { border-width:2px; }
 .flowStage .flowDesktop { width:min(480px,100%); }
 .screenControls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:14px; color:#525b63; font-size:13px; }
@@ -99,9 +99,10 @@
 .pagination > span { flex:none; width:42px; text-align:center; white-space:nowrap; }
 .screenDots { display:flex; align-items:center; justify-content:center; }
 .screenDots button { display:grid; place-items:center; width:24px; height:32px; padding:0; border:0; background:transparent; cursor:pointer; }
-.screenDots button span { width:6px; height:6px; border-radius:50%; background:#b4c5d4; }
+.screenDots button span { width:6px; height:6px; border-radius:50%; background:#bacce0; }
 .screenDots button[aria-current="true"] span { width:8px; height:8px; background:var(--portfolio-blue); }
 .screenDots button:focus-visible { outline:2px solid var(--portfolio-blue); outline-offset:0; border-radius:12px; }
+@media(max-width:639px) { .screenTrack { --flow-phone-columns:1; } }
 @media(max-width:600px) { .flowStage { padding:16px; border-radius:var(--cs-card-radius, 20px); }.screenViewport { padding:16px 36px; }.navArrowLeft { left:4px; }.navArrowRight { right:4px; }.screenCaption { font-size:15px; }.screenTabs { gap:6px; }.screenTabs button { padding:9px 12px; } }
 .webScreens { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .flowRoute { display:flex; flex-wrap:wrap; gap:12px 24px; margin:28px 0 0; padding:0; list-style:none; color:#525b63; font-size:14px; line-height:1.6; }
