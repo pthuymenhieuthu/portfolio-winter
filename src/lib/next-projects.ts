@@ -5,12 +5,12 @@ type ProjectLink = {
 
 export function getVisibleProjects<T extends ProjectLink>(projects: readonly T[]): T[] {
   const projectOrder: Record<string, number> = {
-    "/blog/affina": 0,
-    "/blog/affina-product-design": 1,
-    "/blog/medhunt": 2,
-    "/blog/4oranges": 4,
-    "/blog/zoan": 5,
-    "/blog/chande": 6,
+    "/blog/zoan": 0,
+    "/blog/chande": 1,
+    "/blog/affina": 2,
+    "/blog/affina-product-design": 3,
+    "/blog/medhunt": 4,
+    "/blog/4oranges": 5,
   };
   const priority = (project: ProjectLink) =>
     projectOrder[project.href ?? ""] ?? 7;
