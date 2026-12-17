@@ -1,7 +1,16 @@
 /* Silver iMac adapted from Devices.css, Copyright (c) 2017 Yan Zhu, MIT.
    Source: https://github.com/picturepan2/devices.css/blob/1184624/src/_imac.scss
    Full notice: /assets/medhunt/prototype/DEVICES-CSS-LICENSE.txt */
-.section { position: relative; margin-top: 144px; padding: 64px 48px 40px; border-radius: 32px; background: #e9edf5; }
+.section {
+  --inset: 48px;
+  position: relative;
+  width: 100%;
+  margin-top: 144px;
+  padding-block: 64px 40px;
+  padding-inline: calc(max(var(--cs-grid-margin, 24px), (100% - var(--cs-media-w, 720px)) / 2) + var(--inset));
+  border-radius: 0;
+  background: #e9edf5;
+}
 .section > :global(.project-section-marker) { display:flex; margin:0 auto 24px; }
 .title { margin-bottom: 48px; font-family: var(--font-heading), sans-serif; font-size: 36px; font-weight: 400; line-height: 1.25; letter-spacing: -.02em; text-align: center; color: #111827; }
 .container { position: relative; width: 100%; max-width: 1120px; aspect-ratio: 640 / 540; margin-inline: auto; }
@@ -66,6 +75,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .pointerBody, .pointerArrow { transition: none; } }
 @media (max-width: 767px) {
-  .section { margin-top: 80px; padding: 36px 12px 24px; border-radius: 24px; }
+  .section { --inset: 12px; margin-top: 80px; padding-block: 36px 24px; }
   .title { margin-bottom: 28px; font-size: 28px; }
 }

@@ -137,10 +137,11 @@ export function MedhuntCaseStudy() {
         </section>
       </div>
 
-      <div className="cs-media-breakout">
-        <MedhuntPrototype />
-      </div>
+    </div>
 
+    <MedhuntPrototype />
+
+    <div className={styles.container}>
       <section className={styles.learning} id="medhunt-team" aria-labelledby="medhunt-team-title">
         <div className={styles.learningHeading}>
           <span className="project-section-marker">05 · Teamwork</span>
