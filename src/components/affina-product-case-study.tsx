@@ -10,6 +10,7 @@ import { CaseStudySectionNavigation } from "@/components/case-study-section-navi
 import { projectMeshPalettes } from "@/components/project-mesh-gradient";
 import { CaseStudyNextProjects } from "@/components/case-study-next-projects";
 import { AffinaPrototypeModal } from "./affina-prototype-modal";
+import { AffinaWebSurvey } from "./affina-web-survey";
 import { SilverDesktop, SilverPhone } from "./affina-brand-application";
 import { GuidedFlow, ScreenArtwork } from "./affina-guided-flow";
 import { salesAssistedFlow, selfServiceFlow } from "./affina-partner-flow-case-study";
@@ -294,7 +295,10 @@ function FlowScreens({
                 style={{ flex: `0 0 ${100 / visibleCount}%` }}
                 aria-label={`${index + 1}. ${screen.title}`}
               >
-                {web ? (
+                {screen.src.includes("/survey-flow/") ? (
+                  <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height}
+                    unoptimized className={story.deviceArtwork} />
+                ) : web ? (
                   <SilverDesktop className={story.flowDesktop} screenLabel={`Scroll ${screen.title}`}>
                     <Image
                       src={screen.src}
@@ -303,7 +307,6 @@ function FlowScreens({
                       height={screen.height}
                       unoptimized
                       className={story.deviceArtwork}
-                      style={screen.src.includes("/survey-flow/") ? { height: "100%", objectFit: "cover" } : undefined}
                       sizes="(max-width:600px) 80vw, 480px"
                     />
                   </SilverDesktop>
@@ -379,8 +382,6 @@ function FlowScreens({
   );
 }
 
-const consultationUrl = "https://www.affina.com.vn/ai/goi-y-bao-hiem/buoc-1/?platform=webview&affina_set_lang=en";
-
 // Display original review artwork and avoid duplicating image footers in HTML.
 const healthcareArtwork = [
   {src:"/assets/affina/product-review/home-affina-points.svg",title:"Affina Home",width:1054,height:4096},
@@ -411,7 +412,7 @@ function FamilyJourney() {
 
 export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolean } = {}) {
   const clipId = useId();
-  const [activePrototype, setActivePrototype] = useState<"consultation"|"healthcare"|"pro"|"web"|null>(null);
+  const [activePrototype, setActivePrototype] = useState<"consultation"|"survey"|"healthcare"|"pro"|"web"|null>(null);
   const closePrototype = useCallback(() => setActivePrototype(null), []);
   const Container = embedded ? "div" : "main";
   return <Container className={styles.page}>
@@ -493,11 +494,8 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
                       ]}
                       web={web}
                     />
-                    {web ? (
-                      <a className={story.prototypeButton} href={consultationUrl} target="_blank" rel="noopener noreferrer">See prototype ↗</a>
-                    ) : (
-                      <button className={story.prototypeButton} type="button" onClick={() => setActivePrototype("consultation")}>See prototype ↗</button>
-                    )}
+                    <button className={story.prototypeButton} type="button" aria-haspopup="dialog"
+                      onClick={() => setActivePrototype(web ? "survey" : "consultation")}>See prototype ↗</button>
                   </section>
                 );
               })}
@@ -572,7 +570,8 @@ export function AffinaProductCaseStudy({ embedded = false }: { embedded?: boolea
       </div>
       {!embedded && <div className={styles.footer}><CaseStudyNextProjects currentHref="/blog/affina-product-design" id="affina-product-next"/></div>}
     </div>
-    <AffinaPrototypeModal open={activePrototype!==null} title={activePrototype==="consultation"?"AI consultation · Mobile":activePrototype==="healthcare"?"Healthcare e-commerce":activePrototype==="pro"?"Affina Pro":"Web App"} onClose={closePrototype}>
+    <AffinaPrototypeModal open={activePrototype!==null} title={activePrototype==="survey"?"AI consultation · Web":activePrototype==="consultation"?"AI consultation · Mobile":activePrototype==="healthcare"?"Healthcare e-commerce":activePrototype==="pro"?"Affina Pro":"Web App"} onClose={closePrototype}>
+      {activePrototype==="survey" && <AffinaWebSurvey screens={webConsultationScreens} />}
       {activePrototype==="consultation" && <GuidedFlow screens={consultationScreens} />}
       {activePrototype==="healthcare" && <GuidedFlow screens={healthcareArtwork} />}
       {activePrototype==="pro" && <GuidedFlow screens={salesAssistedArtwork} />}

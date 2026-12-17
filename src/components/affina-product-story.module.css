@@ -107,7 +107,7 @@
 .webScreens { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .flowRoute { display:flex; flex-wrap:wrap; gap:12px 24px; margin:28px 0 0; padding:0; list-style:none; color:#525b63; font-size:14px; line-height:1.6; }
 .flowRoute li:not(:last-child)::after { content:"→"; margin-left:24px; color:#82909b; }
-.prototypeButton { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin-top:28px; padding:12px 22px; border:1px solid #192022; border-radius:999px; background:transparent; color:#192022; font:500 15px/1.4 var(--font-affina-body),sans-serif; text-decoration:none; cursor:pointer; }
+.prototypeButton { display:flex; width:fit-content; max-width:100%; margin-inline:auto; align-items:center; justify-content:center; min-height:46px; margin-top:18px; padding:12px 22px; border:1px solid #192022; border-radius:999px; background:transparent; color:#192022; font:500 15px/1.4 var(--font-affina-body),sans-serif; text-decoration:none; cursor:pointer; }
 .prototypeButton:hover { background:#eaf5ff; }
 .prototypeButton:focus-visible { outline:2px solid var(--portfolio-blue); outline-offset:4px; }
 .familySubFlows { display:flex; flex-direction:column; gap:40px; margin-top:32px; padding-left:22px; border-left:2px solid #d5dde7; }
